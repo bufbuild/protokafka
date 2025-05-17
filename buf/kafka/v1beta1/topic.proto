@@ -17,11 +17,29 @@ syntax = "proto3";
 package buf.kafka.v1beta1;
 
 import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // A Kafka topic.
-message Topic {}
+message Topic {
+  // The id of the Topic.
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.tuuid = true
+  ];
+  // The time the Topic was created.
+  google.protobuf.Timestamp create_time = 2 [(buf.validate.field).required = true];
+  // The last time the Topic was updated.
+  google.protobuf.Timestamp update_time = 3 [(buf.validate.field).required = true];
+  // The name of the Topic.
+  //
+  // Unique within a given Cluster.
+  string name = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 249
+  }];
+}
 
 // A reference to a Topic, either an id or a fully-qualified name.
 message TopicRef {
