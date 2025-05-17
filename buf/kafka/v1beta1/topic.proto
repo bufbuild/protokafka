@@ -39,6 +39,11 @@ message Topic {
     min_len: 1
     max_len: 249
   }];
+  // The id of the Cluster that contains the Topic.
+  string cluster_id = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.tuuid = true
+  ];
 }
 
 // A reference to a Topic, either an id or a fully-qualified name.
