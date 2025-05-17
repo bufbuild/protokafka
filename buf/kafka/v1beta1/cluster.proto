@@ -14,10 +14,24 @@
 
 syntax = "proto3";
 
-package buf.stream.topic.v1beta1;
+package buf.kafka.v1beta1;
 
-//import "buf/validate/validate.proto";
+import "buf/validate/validate.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/topic/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-service TopicService {}
+// A cluster within a given deployment.
+//
+// There can be many clusters within a Bufstream instance.
+message Cluster {}
+
+// A reference to a Cluster, either an id or a name.
+message ClusterRef {
+  oneof value {
+    option (buf.validate.oneof).required = true;
+    // The id of the Cluster.
+    string id = 1 [(buf.validate.field).string.tuuid = true];
+    // The name of the Cluster.
+    string name = 2;
+  }
+}
