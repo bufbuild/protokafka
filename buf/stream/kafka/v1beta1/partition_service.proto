@@ -14,42 +14,43 @@
 
 syntax = "proto3";
 
-package buf.kafka.v1beta1;
+package buf.stream.kafka.v1beta1;
 
-import "buf/kafka/v1beta1/cluster.proto";
+import "buf/stream/kafka/v1beta1/partition.proto";
+import "buf/stream/kafka/v1beta1/topic.proto";
 import "buf/validate/validate.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// Operate on Clusters.
-service ClusterService {
-  // Get Clusters by ID or name.
-  rpc GetClusters(GetClustersRequest) returns (GetClustersResponse) {
+// Operate on Partitions.
+service PartitionService {
+  // Get Partitions by ID or name.
+  rpc GetPartitions(GetPartitionsRequest) returns (GetPartitionsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // List Clusters for a specific Topic.
-  rpc ListClusters(ListClustersRequest) returns (ListClustersResponse) {
+  // List Partitions for a specific Topic.
+  rpc ListPartitions(ListPartitionsRequest) returns (ListPartitionsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 }
 
-message GetClustersRequest {
-  // The Clusters to request.
-  repeated ClusterRef cluster_refs = 1 [
+message GetPartitionsRequest {
+  // The Partitions to request.
+  repeated PartitionRef partition_refs = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
 }
 
-message GetClustersResponse {
-  // The retreived Clusters in the same order as requested.
-  repeated Cluster clusters = 1 [
+message GetPartitionsResponse {
+  // The retreived Partitions in the same order as requested.
+  repeated Partition partitions = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
 }
 
-message ListClustersRequest {
+message ListPartitionsRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
@@ -58,15 +59,17 @@ message ListClustersRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
+  // The specific Topic to list partitions for.
+  TopicRef topic_ref = 3 [(buf.validate.field).required = true];
 }
 
-message ListClustersResponse {
+message ListPartitionsResponse {
   // The next page token.
   //
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
-  // The listed Clusters.
-  repeated Cluster clusters = 2 [
+  // The listed Partitions.
+  repeated Partition partitions = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];

@@ -14,14 +14,14 @@
 
 syntax = "proto3";
 
-package buf.kafka.v1beta1;
+package buf.stream.kafka.v1beta1;
 
-import "buf/kafka/v1beta1/partition.proto";
-import "buf/kafka/v1beta1/record.proto";
-import "buf/kafka/v1beta1/topic.proto";
+import "buf/stream/kafka/v1beta1/partition.proto";
+import "buf/stream/kafka/v1beta1/record.proto";
+import "buf/stream/kafka/v1beta1/topic.proto";
 import "buf/validate/validate.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 // Operate on Records.
 service RecordService {
