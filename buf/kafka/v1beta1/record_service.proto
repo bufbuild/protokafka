@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package buf.kafka.v1beta1;
 
+import "buf/kafka/v1beta1/partition.proto";
 import "buf/kafka/v1beta1/record.proto";
 import "buf/kafka/v1beta1/topic.proto";
 import "buf/validate/validate.proto";
@@ -25,6 +26,9 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 // Operate on Records.
 service RecordService {
   rpc ProduceRecords(ProduceRecordsRequest) returns (ProduceRecordsResponse);
+  rpc StreamProduceRecords(stream StreamProduceRecordsRequest) returns (stream StreamProduceRecordsResponse);
+  rpc ConsumeRecords(ConsumeRecordsRequest) returns (ConsumeRecordsResponse);
+  rpc StreamConsumeRecords(stream StreamConsumeRecordsRequest) returns (stream StreamConsumeRecordsResponse);
 }
 
 // A strategy to use to decide on what partition to write to, in lieu of
@@ -38,16 +42,34 @@ enum PartitionStrategy {
   PARTITION_STRATEGY_HASH = 2;
 }
 
+// A TopicRef and a PartitionStrategy.
+//
+// Used when producing records where the Partition ID is not specified.
+message TopicRefPartitionStrategy {
+  // The Topic.
+  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  // The PartitionStrategy.
+  PartitionStrategy partition_strategy = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
+
 message ProduceRecordsRequest {
   // An individual request to produce a record.
   message Value {
-    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
     // Information on how to choose what partition to write to.
     oneof partition {
-      // The specific partition ID to write to.
-      uint32 partition_id = 2;
-      // A strategy to use to decide on what partition to write to.
-      PartitionStrategy partition_strategy = 3;
+      option (buf.validate.oneof).required = true;
+
+      // The Topic to write to without any specific Partiton or PartitionStrategy.
+      //
+      // The round-robin strategy will be used.
+      TopicRef topic_ref = 1;
+      // The Topic to write to with a PartitionStrategy.
+      TopicRefPartitionStrategy topic_ref_partition_strategy = 2;
+      // The specific Partition to write to.
+      PartitionRef partition_ref = 3;
     }
     Record record = 4 [(buf.validate.field).required = true];
   }
@@ -61,10 +83,11 @@ message ProduceRecordsRequest {
 message ProduceRecordsResponse {
   // Information on an individual produced Record.
   message Value {
-    // The partition that the Record was written to.
-    //
-    // If a specific partition ID was given in the request, this will just mirror that value.
-    uint32 partition_id = 1;
+    // The ID of the Partition that the Record was written to.
+    string partition_id = 1 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).string.tuuid = true
+    ];
     // The offset of the Record.
     uint32 offset = 2;
   }
@@ -74,3 +97,38 @@ message ProduceRecordsResponse {
     (buf.validate.field).repeated.max_items = 250
   ];
 }
+
+message StreamProduceRecordsRequest {
+  // Information on how to choose what partition to write to.
+  oneof partition {
+    option (buf.validate.oneof).required = true;
+
+    // The Topic to write to without any specific Partiton or PartitionStrategy.
+    //
+    // The round-robin strategy will be used.
+    TopicRef topic_ref = 1;
+    // The Topic to write to with a PartitionStrategy.
+    TopicRefPartitionStrategy topic_ref_partition_strategy = 2;
+    // The specific Partition to write to.
+    PartitionRef partition_ref = 3;
+  }
+  Record record = 4 [(buf.validate.field).required = true];
+}
+
+message StreamProduceRecordsResponse {
+  // The ID of the Partition that the Record was written to.
+  string partition_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.tuuid = true
+  ];
+  // The offset of the Record.
+  uint32 offset = 2;
+}
+
+message ConsumeRecordsRequest {}
+
+message ConsumeRecordsResponse {}
+
+message StreamConsumeRecordsRequest {}
+
+message StreamConsumeRecordsResponse {}

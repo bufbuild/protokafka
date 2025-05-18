@@ -1,0 +1,90 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.kafka.v1beta1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
+
+// A Kafka partition.
+//
+// This is really a Topart.
+message Partition {
+  // The ID of the Partition.
+  //
+  // This is a UUID. This differs from the Kafka ID, which is the integer between
+  // 0 and (num_partitions - 1) that most are used to.
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.tuuid = true
+  ];
+  // The time the Partition was created.
+  google.protobuf.Timestamp create_time = 2 [(buf.validate.field).required = true];
+  // The last time the Partition was updated.
+  google.protobuf.Timestamp update_time = 3 [(buf.validate.field).required = true];
+  // The Kafka ID of the Partition.
+  //
+  // This is the integer ID that most Kafka consumers are typically used to.
+  // This differs from the UUID of the Partition entity.
+  // Kafka IDs are between 0 and (num_partitions - 1).
+  //
+  // Unique within a given Topic.
+  uint32 kafka_id = 4;
+  // The id of the Cluster that contains the Partition.
+  string cluster_id = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.tuuid = true
+  ];
+  // The id of the Topic that contains the Partition.
+  string topic_id = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.tuuid = true
+  ];
+}
+
+// A reference to a Partition, either an id or a fully-qualified name.
+message PartitionRef {
+  // The fully-qualified name of a Partition within a BSR instance.
+  //
+  // A Name uniquely identifies a Partition.
+  // This encompasses the cluster name, topic name, and partition kafka ID.
+  message Name {
+    // The name of the cluster of the Partition.
+    string cluster = 1 [(buf.validate.field).string = {
+      min_len: 1
+      max_len: 249
+    }];
+    // The name of the Topic of the Partition.
+    string topic = 2 [(buf.validate.field).string = {
+      min_len: 1
+      max_len: 249
+    }];
+    // The kafka ID of the Partition.
+    //
+    // This is the integer ID that most Kafka consumers are typically used to.
+    uint32 kafka_id = 3;
+  }
+
+  oneof value {
+    option (buf.validate.oneof).required = true;
+    // The id of the Partition.
+    string id = 1 [(buf.validate.field).string.tuuid = true];
+    // The fully-qualified name of the Partition.
+    Name name = 2;
+  }
+}
