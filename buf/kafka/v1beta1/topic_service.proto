@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package buf.kafka.v1beta1;
 
+import "buf/kafka/v1beta1/cluster.proto";
 import "buf/kafka/v1beta1/topic.proto";
 import "buf/validate/validate.proto";
 
@@ -76,12 +77,17 @@ message ListTopicsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the cluster.
-  string cluster_id = 3 [(buf.validate.field).required = true];
+  // The specific Cluster to list topics for.
+  ClusterRef cluster_ref = 3 [(buf.validate.field).required = true];
 }
 
 message ListTopicsResponse {
-  repeated Topic topics = 1 [
+  // The next page token.
+  //
+  // If empty, there are no more pages.
+  string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
+  // The listed Topics.
+  repeated Topic topics = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
