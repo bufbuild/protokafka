@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
+import "buf/stream/kafka/v1beta1/partition.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -82,4 +83,17 @@ message TopicRef {
     // The fully-qualified name of the Topic.
     Name name = 2;
   }
+}
+
+// A TopicRef and a PartitionStrategy.
+//
+// Used when producing records where the Partition ID is not specified.
+message TopicRefPartitionStrategy {
+  // The Topic.
+  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  // The PartitionStrategy.
+  PartitionStrategy partition_strategy = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
 }

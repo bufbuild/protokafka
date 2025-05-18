@@ -31,30 +31,6 @@ service RecordService {
   rpc StreamConsumeRecords(stream StreamConsumeRecordsRequest) returns (stream StreamConsumeRecordsResponse);
 }
 
-// A strategy to use to decide on what partition to write to, in lieu of
-// specifying a specific partition ID.
-enum PartitionStrategy {
-  PARTITION_STRATEGY_UNSPECIFIED = 0;
-  // Write to partitions in a round-robin fashion.
-  PARTITION_STRATEGY_ROUND_ROBIN = 1;
-  // Hash the key and use the result modulo the number of partitions to decide
-  // which partition to write to.
-  PARTITION_STRATEGY_HASH = 2;
-}
-
-// A TopicRef and a PartitionStrategy.
-//
-// Used when producing records where the Partition ID is not specified.
-message TopicRefPartitionStrategy {
-  // The Topic.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
-  // The PartitionStrategy.
-  PartitionStrategy partition_strategy = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-}
-
 message ProduceRecordsRequest {
   // An individual request to produce a record.
   message Value {
@@ -96,6 +72,8 @@ message ProduceRecordsResponse {
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
+  // The transaction ID, if this should be done within a transaction.
+  string transaction_id = 2 [(buf.validate.field).string.tuuid = true];
 }
 
 message StreamProduceRecordsRequest {
@@ -113,6 +91,8 @@ message StreamProduceRecordsRequest {
     PartitionRef partition_ref = 3;
   }
   Record record = 4 [(buf.validate.field).required = true];
+  // The transaction ID, if this should be done within a transaction.
+  string transaction_id = 5 [(buf.validate.field).string.tuuid = true];
 }
 
 message StreamProduceRecordsResponse {

@@ -95,3 +95,14 @@ message PartitionRef {
     Name name = 2;
   }
 }
+
+// A strategy to use to decide on what partition to write to, in lieu of
+// specifying a specific partition ID.
+enum PartitionStrategy {
+  PARTITION_STRATEGY_UNSPECIFIED = 0;
+  // Write to partitions in a round-robin fashion.
+  PARTITION_STRATEGY_ROUND_ROBIN = 1;
+  // Hash the key and use the result modulo the number of partitions to decide
+  // which partition to write to.
+  PARTITION_STRATEGY_HASH = 2;
+}
