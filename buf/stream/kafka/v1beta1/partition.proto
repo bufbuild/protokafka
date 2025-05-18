@@ -23,7 +23,14 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // A Kafka partition.
 //
-// This is really a Topart.
+// TODO: Is this overkill? Or do we want this for future flexibility? The Confluent REST Proxy
+// has this because Partitions have information about leaders, replicas, etc, which likely
+// isn't relevant in Bufstream world. In making this entity, we take on an additional confusion
+// point: our concept of ID does not match up with the well-known partition ID concept in Kafka,
+// which means we call the latter the "Kafka ID". Additionally, a Partition is really a Topart
+// as the Kafka world thinks about it. This may be entity overkill, but the answer somewhat
+// depends on whether we think we need more information on Partitions, and how much we want
+// this API to be Bufstream-specific vs Kafka.
 message Partition {
   // The ID of the Partition.
   //

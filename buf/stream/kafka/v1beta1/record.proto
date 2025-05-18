@@ -21,20 +21,31 @@ import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
+// An individual record that is consumed or produced.
 message Record {
+  // A Record header.
   message Header {
+    // The header key.
     string key = 1 [
       (buf.validate.field).string.min_len = 1,
+      // TODO: What is a reasonable max length?
       (buf.validate.field).string.max_len = 250
     ];
+    // The header value.
     bytes value = 2 [
       (buf.validate.field).bytes.min_len = 1,
+      // TODO: What is a reasonable max length?
       (buf.validate.field).bytes.max_len = 250
     ];
   }
 
-  repeated Header headers = 1;
+  // The headers for the Record.
+  repeated Header headers = 1 [(buf.validate.field).repeated.max_items = 4096];
+  // The key for the Record.
   bytes key = 2 [(buf.validate.field).bytes.min_len = 1];
+  // The value for the Record.
   bytes value = 3 [(buf.validate.field).bytes.min_len = 1];
+  // The time at which the Record should be considered to be produced/
+  // TODO: What is this?
   google.protobuf.Timestamp time = 4 [(buf.validate.field).required = true];
 }
