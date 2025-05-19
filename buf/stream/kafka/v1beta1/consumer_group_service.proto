@@ -1,0 +1,143 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/cluster.proto";
+import "buf/stream/kafka/v1beta1/consumer_group.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// Operate on ConsumerGroups.
+service ConsumerGroupService {
+  // Get ConsumerGroups by ID or name.
+  rpc GetConsumerGroups(GetConsumerGroupsRequest) returns (GetConsumerGroupsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // List ConsumerGroups, usually for a specific Cluster.
+  rpc ListConsumerGroups(ListConsumerGroupsRequest) returns (ListConsumerGroupsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // Create new ConsumerGroups.
+  //
+  // This operation is atomic. Either all ConsumerGroups are created or an error is returned.
+  rpc CreateConsumerGroups(CreateConsumerGroupsRequest) returns (CreateConsumerGroupsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Update existing ConsumerGroups.
+  //
+  // This operation is atomic. Either all ConsumerGroups are updated or an error is returned.
+  rpc UpdateConsumerGroups(UpdateConsumerGroupsRequest) returns (UpdateConsumerGroupsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Delete existing ConsumerGroups.
+  //
+  // This operation is atomic. Either all ConsumerGroups are deleted or an error is returned.
+  rpc DeleteConsumerGroups(DeleteConsumerGroupsRequest) returns (DeleteConsumerGroupsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
+message GetConsumerGroupsRequest {
+  // The ConsumerGroups to request.
+  repeated ConsumerGroupRef consumer_group_refs = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message GetConsumerGroupsResponse {
+  // The retreived ConsumerGroups in the same order as requested.
+  repeated ConsumerGroup consumer_groups = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message ListConsumerGroupsRequest {
+  // The maximum number of items to return.
+  //
+  // The default value is 10.
+  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 250];
+  // The page to start from.
+  //
+  // If empty, the first page is returned.
+  string page_token = 2 [(buf.validate.field).string.max_len = 4096];
+  // The specific Cluster to list consumergroups for.
+  ClusterRef cluster_ref = 3 [(buf.validate.field).required = true];
+}
+
+message ListConsumerGroupsResponse {
+  // The next page token.
+  //
+  // If empty, there are no more pages.
+  string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
+  // The listed ConsumerGroups.
+  repeated ConsumerGroup consumergroups = 2 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message CreateConsumerGroupsRequest {
+  // An individual request to create a ConsumerGroup.
+  message Value {}
+  // The ConsumerGroups to create.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message CreateConsumerGroupsResponse {
+  // The created ConsumerGroups in the same order as given on the request.
+  repeated ConsumerGroup consumergroups = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message UpdateConsumerGroupsRequest {
+  // An individual request to update a ConsumerGroup.
+  message Value {
+    // The ConsumerGroup to update.
+    ConsumerGroupRef consumer_group_ref = 1 [(buf.validate.field).required = true];
+  }
+  // The ConsumerGroups to update.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message UpdateConsumerGroupsResponse {
+  // The updated ConsumerGroups in the same order as given on the request.
+  repeated ConsumerGroup consumer_groups = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message DeleteConsumerGroupsRequest {
+  // The ConsumerGroups to delete.
+  repeated ConsumerGroupRef consumer_group_refs = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message DeleteConsumerGroupsResponse {}
