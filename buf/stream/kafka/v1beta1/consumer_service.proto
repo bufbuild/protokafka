@@ -1,0 +1,143 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/consumer.proto";
+import "buf/stream/kafka/v1beta1/consumer_group.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// Operate on Consumers.
+service ConsumerService {
+  // Get Consumers by ID or name.
+  rpc GetConsumers(GetConsumersRequest) returns (GetConsumersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // List Consumers, usually for a specific Cluster.
+  rpc ListConsumers(ListConsumersRequest) returns (ListConsumersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // Create new Consumers.
+  //
+  // This operation is atomic. Either all Consumers are created or an error is returned.
+  rpc CreateConsumers(CreateConsumersRequest) returns (CreateConsumersResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Update existing Consumers.
+  //
+  // This operation is atomic. Either all Consumers are updated or an error is returned.
+  rpc UpdateConsumers(UpdateConsumersRequest) returns (UpdateConsumersResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Delete existing Consumers.
+  //
+  // This operation is atomic. Either all Consumers are deleted or an error is returned.
+  rpc DeleteConsumers(DeleteConsumersRequest) returns (DeleteConsumersResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
+message GetConsumersRequest {
+  // The Consumers to request.
+  repeated ConsumerRef consumer_refs = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message GetConsumersResponse {
+  // The retreived Consumers in the same order as requested.
+  repeated Consumer consumers = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message ListConsumersRequest {
+  // The maximum number of items to return.
+  //
+  // The default value is 10.
+  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 250];
+  // The page to start from.
+  //
+  // If empty, the first page is returned.
+  string page_token = 2 [(buf.validate.field).string.max_len = 4096];
+  // The specific ConsumerGroup to list Consumers for.
+  ConsumerGroupRef consumer_group_ref = 3 [(buf.validate.field).required = true];
+}
+
+message ListConsumersResponse {
+  // The next page token.
+  //
+  // If empty, there are no more pages.
+  string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
+  // The listed Consumers.
+  repeated Consumer consumers = 2 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message CreateConsumersRequest {
+  // An individual request to create a Consumer.
+  message Value {}
+  // The Consumers to create.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message CreateConsumersResponse {
+  // The created Consumers in the same order as given on the request.
+  repeated Consumer consumers = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message UpdateConsumersRequest {
+  // An individual request to update a Consumer.
+  message Value {
+    // The Consumer to update.
+    ConsumerRef consumer_ref = 1 [(buf.validate.field).required = true];
+  }
+  // The Consumers to update.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message UpdateConsumersResponse {
+  // The updated Consumers in the same order as given on the request.
+  repeated Consumer consumer_s = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message DeleteConsumersRequest {
+  // The Consumers to delete.
+  repeated ConsumerRef consumer_refs = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message DeleteConsumersResponse {}
