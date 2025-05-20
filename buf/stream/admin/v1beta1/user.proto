@@ -1,0 +1,87 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.admin.v1beta1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/admin/v1beta1";
+
+// A user on the BSR.
+//
+// A name uniquely identifies a User, however name is mutable.
+message User {
+  // The id for the User.
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.tuuid = true
+  ];
+  // The time the User was created.
+  google.protobuf.Timestamp create_time = 2 [(buf.validate.field).required = true];
+  // The last time the User was updated.
+  google.protobuf.Timestamp update_time = 3 [(buf.validate.field).required = true];
+  // The name of the User.
+  //
+  // A name uniquely identifies a User, however name is mutable.
+  string name = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 2,
+    (buf.validate.field).string.max_len = 32,
+    (buf.validate.field).string.pattern = "^[a-z][a-z0-9-]*[a-z0-9]$"
+  ];
+  // The type of the User.
+  UserType type = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The state of the User.
+  UserState state = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
+
+// The type of a User.
+enum UserType {
+  USER_TYPE_UNSPECIFIED = 0;
+  // Users that are standard users.
+  USER_TYPE_STANDARD = 1;
+}
+
+// The state of the a User, either active or inactive.
+enum UserState {
+  USER_STATE_UNSPECIFIED = 0;
+  // The User is active.
+  USER_STATE_ACTIVE = 1;
+  // The User is inactive.
+  USER_STATE_INACTIVE = 2;
+}
+
+// UserRef is a reference to a User, either an ID or a name.
+message UserRef {
+  oneof value {
+    option (buf.validate.oneof).required = true;
+    // The ID of the User.
+    string id = 1 [(buf.validate.field).string.tuuid = true];
+    // The name of the User.
+    string name = 2 [
+      (buf.validate.field).string.min_len = 2,
+      (buf.validate.field).string.max_len = 32,
+      (buf.validate.field).string.pattern = "^[a-z][a-z0-9-]*[a-z0-9]$"
+    ];
+  }
+}

@@ -49,18 +49,18 @@ message ACL {
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-  string resource_name = 8 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 249
-  }];
-  string principal = 9 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 249
-  }];
-  string host = 10 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 249
-  }];
+  string resource_name = 8 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
+  ];
+  string principal = 9 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
+  ];
+  string host = 10 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
+  ];
 }
 
 enum ACLOperation {
