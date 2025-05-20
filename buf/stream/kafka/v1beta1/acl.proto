@@ -16,11 +16,32 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
-//import "buf/validate/validate.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-message ACL {}
+// A Kafka ACL.
+message ACL {
+  // The ID of the ACL.
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.tuuid = true
+  ];
+  // The time the ACL was created.
+  google.protobuf.Timestamp create_time = 2 [(buf.validate.field).required = true];
+  // The last time the ACL was updated.
+  google.protobuf.Timestamp update_time = 3 [(buf.validate.field).required = true];
+
+  ACLResourceType resource_type = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  ACLOperation operation = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
 
 enum ACLResourceType {
   ACL_RESOURCE_TYPE_UNSPECIFIED = 0;
