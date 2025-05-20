@@ -95,7 +95,11 @@ message ListConsumerGroupsResponse {
 
 message CreateConsumerGroupsRequest {
   // An individual request to create a ConsumerGroup.
-  message Value {}
+  message Value {
+    // The Cluster to create the topic on.
+    ClusterRef cluster_ref = 1 [(buf.validate.field).required = true];
+    // TODO
+  }
   // The ConsumerGroups to create.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
@@ -105,7 +109,7 @@ message CreateConsumerGroupsRequest {
 
 message CreateConsumerGroupsResponse {
   // The created ConsumerGroups in the same order as given on the request.
-  repeated ConsumerGroup consumergroups = 1 [
+  repeated ConsumerGroup consumer_groups = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
@@ -116,6 +120,7 @@ message UpdateConsumerGroupsRequest {
   message Value {
     // The ConsumerGroup to update.
     ConsumerGroupRef consumer_group_ref = 1 [(buf.validate.field).required = true];
+    // TODO
   }
   // The ConsumerGroups to update.
   repeated Value values = 1 [

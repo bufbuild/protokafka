@@ -52,7 +52,7 @@ message ClusterRef {
     option (buf.validate.oneof).required = true;
     // The id of the Cluster.
     string id = 1 [(buf.validate.field).string.tuuid = true];
-    // The Kafa ID of the Cluster.
+    // The Kafka ID of the Cluster.
     //
     // This is the cluster ID that most are used to.
     string kafka_id = 2;

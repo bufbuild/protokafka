@@ -95,7 +95,9 @@ message ListConsumersResponse {
 
 message CreateConsumersRequest {
   // An individual request to create a Consumer.
-  message Value {}
+  message Value {
+    // TODO
+  }
   // The Consumers to create.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
@@ -116,6 +118,7 @@ message UpdateConsumersRequest {
   message Value {
     // The Consumer to update.
     ConsumerRef consumer_ref = 1 [(buf.validate.field).required = true];
+    // TODO
   }
   // The Consumers to update.
   repeated Value values = 1 [
