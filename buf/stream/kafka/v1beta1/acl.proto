@@ -33,24 +33,22 @@ message ACL {
   // The last time the ACL was updated.
   google.protobuf.Timestamp update_time = 3 [(buf.validate.field).required = true];
 
-  ACLResourceType resource_type = 4 [
+  ACLOperation operation = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-  ACLOperation operation = 5 [
+  ACLPatternType pattern_type = 5 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-}
-
-enum ACLResourceType {
-  ACL_RESOURCE_TYPE_UNSPECIFIED = 0;
-  ACL_RESOURCE_TYPE_ANY = 1;
-  ACL_RESOURCE_TYPE_TOPIC = 2;
-  ACL_RESOURCE_TYPE_GROUP = 3;
-  ACL_RESOURCE_TYPE_CLUSTER = 4;
-  ACL_RESOURCE_TYPE_TRANSACTIONAL_ID = 5;
-  ACL_RESOURCE_TYPE_DELEGATION_TOKEN = 6;
+  ACLPermission permission = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  ACLResourceType resource_type = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
 }
 
 enum ACLOperation {
@@ -67,4 +65,29 @@ enum ACLOperation {
   ACL_OPERATION_DESCRIBE_CONFIGS = 10;
   ACL_OPERATION_ALTER_CONFIGS = 11;
   ACL_OPERATION_IDEMPOTENT_WRITE = 12;
+}
+
+enum ACLPatternType {
+  ACL_PATTERN_TYPE_UNSPECIFIED = 0;
+  ACL_PATTERN_TYPE_ANY = 1;
+  ACL_PATTERN_TYPE_MATCH = 2;
+  ACL_PATTERN_TYPE_LITERAL = 3;
+  ACL_PATTERN_TYPE_PREFIXED = 4;
+}
+
+enum ACLPermission {
+  ACL_PERMISSION_UNSPECIFIED = 0;
+  ACL_PERMISSION_ANY = 1;
+  ACL_PERMISSION_DENY = 2;
+  ACL_PERMISSION_ALLOW = 3;
+}
+
+enum ACLResourceType {
+  ACL_RESOURCE_TYPE_UNSPECIFIED = 0;
+  ACL_RESOURCE_TYPE_ANY = 1;
+  ACL_RESOURCE_TYPE_TOPIC = 2;
+  ACL_RESOURCE_TYPE_GROUP = 3;
+  ACL_RESOURCE_TYPE_CLUSTER = 4;
+  ACL_RESOURCE_TYPE_TRANSACTIONAL_ID = 5;
+  ACL_RESOURCE_TYPE_DELEGATION_TOKEN = 6;
 }
