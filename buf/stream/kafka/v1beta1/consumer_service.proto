@@ -24,39 +24,74 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // Operate on Consumers.
 service ConsumerService {
-  // Get Consumers by ID or name.
+  // Get a Consumer.
+  rpc GetConsumer(GetConsumerRequest) returns (GetConsumerResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // Get Consumers.
   rpc GetConsumers(GetConsumersRequest) returns (GetConsumersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // List Consumers, usually for a specific Cluster.
+  // List Consumers for a ConsumerGroup.
   rpc ListConsumers(ListConsumersRequest) returns (ListConsumersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Create new Consumers.
-  //
-  // This operation is atomic. Either all Consumers are created or an error is returned.
-  rpc CreateConsumers(CreateConsumersRequest) returns (CreateConsumersResponse) {
-    option idempotency_level = IDEMPOTENT;
-  }
-  // Update existing Consumers.
-  //
-  // This operation is atomic. Either all Consumers are updated or an error is returned.
-  rpc UpdateConsumers(UpdateConsumersRequest) returns (UpdateConsumersResponse) {
-    option idempotency_level = IDEMPOTENT;
-  }
-  // Delete existing Consumers.
-  //
-  // This operation is atomic. Either all Consumers are deleted or an error is returned.
-  rpc DeleteConsumers(DeleteConsumersRequest) returns (DeleteConsumersResponse) {
-    option idempotency_level = IDEMPOTENT;
-  }
+}
+
+message GetConsumerRequest {
+  // The ID of the Cluster the Consumer belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ID of the ConsumerGroup the Consumer belongs to.
+  string consumer_group_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ID of the Consumer.
+  string consumer_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+}
+
+message GetConsumerResponse {
+  // The retreived Consumer.
+  Consumer consumer = 1 [
+    (buf.validate.field).required = true
+  ];
 }
 
 message GetConsumersRequest {
+  // A Consumer to retreive.
+  message Value {
+    // The ID of the Cluster the Consumer belongs to.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The ID of the ConsumerGroup the Consumer belongs to.
+    string consumer_group_id = 2 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The ID of the Consumer.
+    string consumer_id = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
   // The Consumers to request.
-  repeated ConsumerRef consumer_refs = 1 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 250,
   ];
 }
 
@@ -77,8 +112,18 @@ message ListConsumersRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The specific ConsumerGroup to list Consumers for.
-  ConsumerGroupRef consumer_group_ref = 3 [(buf.validate.field).required = true];
+  // The ID of the Cluster the Consumer belongs to.
+  string cluster_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ID of the ConsumerGroup the Consumer belongs to.
+  string consumer_group_id = 4 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
 }
 
 message ListConsumersResponse {
@@ -87,60 +132,5 @@ message ListConsumersResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed Consumers.
-  repeated Consumer consumers = 2 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
+  repeated Consumer consumers = 2 [(buf.validate.field).repeated.max_items = 250];
 }
-
-message CreateConsumersRequest {
-  // An individual request to create a Consumer.
-  message Value {
-    // TODO
-  }
-  // The Consumers to create.
-  repeated Value values = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message CreateConsumersResponse {
-  // The created Consumers in the same order as given on the request.
-  repeated Consumer consumers = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message UpdateConsumersRequest {
-  // An individual request to update a Consumer.
-  message Value {
-    // The Consumer to update.
-    ConsumerRef consumer_ref = 1 [(buf.validate.field).required = true];
-    // TODO
-  }
-  // The Consumers to update.
-  repeated Value values = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message UpdateConsumersResponse {
-  // The updated Consumers in the same order as given on the request.
-  repeated Consumer consumer_s = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message DeleteConsumersRequest {
-  // The Consumers to delete.
-  repeated ConsumerRef consumer_refs = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message DeleteConsumersResponse {}

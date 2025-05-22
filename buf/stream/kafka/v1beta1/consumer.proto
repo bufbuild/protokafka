@@ -17,75 +17,38 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/validate/validate.proto";
-import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// A Kafka consumer .
+// A Kafka consumer.
+//
+// TODO: assignment, target_assignment, epoch, upgraded?
+// TODO instance_id/group_instance_id?
 message Consumer {
-  // The id of the Consumer.
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
-  ];
-  // The time the Consumer was created.
-  google.protobuf.Timestamp create_time = 2 [(buf.validate.field).required = true];
-  // The last time the Consumer was updated.
-  google.protobuf.Timestamp update_time = 3 [(buf.validate.field).required = true];
-  // The kafka ID of the Consumer.
+  // The ID of the Consumer.
   //
-  // This differs from the UUID of the Consumer entity.
-  string kafka_id = 4 [
+  // Unique within a ConsumerGroup.
+  string id = 1 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The id of the Cluster that contains the Consumer.
-  string cluster_id = 5 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
+  // The ID of the Cluster that contains the Consumer.
+  string cluster_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The id of the ConsumerGroup that contains the Consumer.
-  string consumer_group_id = 6 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
+  // The ID of the ConsumerGroup that contains the Consumer.
+  string consumer_group_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-}
-
-// A reference to a Consumer, either an id or a fully-qualified name.
-message ConsumerRef {
-  // The fully-qualified name of a Consumer within a BSR instance.
-  //
-  // A Name uniquely identifies a Consumer.
-  // This encompasses both the cluster name and the topi name.
-  message Name {
-    // The name of the cluster of the Consumer.
-    string cluster = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-    // The Kafka ID of the ConsumerGroup.
-    string group = 2 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-    // The Kafka ID of the Consumer.
-    //
-    // This differs from the UUID of the Consumer entity.
-    string consumer = 3 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-  }
-
-  oneof value {
-    option (buf.validate.oneof).required = true;
-    // The id of the Consumer.
-    string id = 1 [(buf.validate.field).string.tuuid = true];
-    // The fully-qualified name of the Consumer.
-    Name name = 2;
-  }
+  // The client ID.
+  string client_id = 4 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
 }

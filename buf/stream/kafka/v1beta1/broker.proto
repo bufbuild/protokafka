@@ -22,7 +22,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // A Kafka broker.
 //
-// TODO: Node?
+// TODO: Node? This is called Node in Kafka.
 // TODO: string rack?
 // TODO: bool is_fenced?
 message Broker {

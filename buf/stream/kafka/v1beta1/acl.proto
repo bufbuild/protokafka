@@ -19,6 +19,7 @@ package buf.stream.kafka.v1beta1;
 import "buf/stream/kafka/v1beta1/acl_operation.proto";
 import "buf/stream/kafka/v1beta1/acl_permission.proto";
 import "buf/stream/kafka/v1beta1/pattern_type.proto";
+import "buf/stream/kafka/v1beta1/resource_type.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
@@ -31,12 +32,12 @@ message ACL {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The ACL resource type.
-  ACLResourceType resource_type = 2 [
+  // The resource type.
+  ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-  // The ACL resource name.
+  // The resource name, or "*" for all resources of the given type.
   string resource_name = 3 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
@@ -66,15 +67,4 @@ message ACL {
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-}
-
-// A type of resource that an ACL can be applied to.
-enum ACLResourceType {
-  ACL_RESOURCE_TYPE_UNSPECIFIED = 0;
-  ACL_RESOURCE_TYPE_ANY = 1;
-  ACL_RESOURCE_TYPE_TOPIC = 2;
-  ACL_RESOURCE_TYPE_GROUP = 3;
-  ACL_RESOURCE_TYPE_CLUSTER = 4;
-  ACL_RESOURCE_TYPE_TRANSACTIONAL_ID = 5;
-  ACL_RESOURCE_TYPE_DELEGATION_TOKEN = 6;
 }

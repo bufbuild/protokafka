@@ -20,6 +20,7 @@ import "buf/stream/kafka/v1beta1/acl.proto";
 import "buf/stream/kafka/v1beta1/acl_operation.proto";
 import "buf/stream/kafka/v1beta1/acl_permission.proto";
 import "buf/stream/kafka/v1beta1/pattern_type.proto";
+import "buf/stream/kafka/v1beta1/resource_type.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
@@ -66,7 +67,7 @@ message ListACLsRequest {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The ACL resource type to limit to.
-  ACLResourceType resource_type = 4 [
+  ResourceType resource_type = 4 [
     (buf.validate.field).enum.defined_only = true
   ];
   // The ACL resource name to limit to.
@@ -114,7 +115,7 @@ message CreateACLRequest {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The ACL resource type.
-  ACLResourceType resource_type = 2 [
+  ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
@@ -165,7 +166,7 @@ message CreateACLsRequest {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
     // The ACL resource type.
-    ACLResourceType resource_type = 2 [
+    ResourceType resource_type = 2 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
     ];
@@ -223,7 +224,7 @@ message DeleteACLRequest {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The ACL resource type.
-  ACLResourceType resource_type = 2 [
+  ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
@@ -274,7 +275,7 @@ message DeleteACLsRequest {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
     // The ACL resource type.
-    ACLResourceType resource_type = 2 [
+    ResourceType resource_type = 2 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
     ];
