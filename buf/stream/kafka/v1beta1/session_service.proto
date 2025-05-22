@@ -30,25 +30,25 @@ service SessionService {
 message CreateSessionRequest {}
 
 message CreateSessionResponse {
-  string transaction_id = 1 [
+  string transactional_id = 1 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
+    (buf.validate.field).string.uuid = true
   ];
 }
 
 message CommitSessionRequest {
-  string transaction_id = 1 [
+  string transactional_id = 1 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
+    (buf.validate.field).string.uuid = true
   ];
 }
 
 message CommitSessionResponse {}
 
 message AbortSessionRequest {
-  string transaction_id = 1 [
+  string transactional_id = 1 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
+    (buf.validate.field).string.uuid = true
   ];
 }
 
