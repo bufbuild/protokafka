@@ -16,9 +16,7 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/partition.proto";
 import "buf/validate/validate.proto";
-import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
@@ -55,48 +53,5 @@ message Topic {
   uint32 partition_count = 8 [
     (buf.validate.field).uint32.gte = 1,
     (buf.validate.field).uint32.lte = 65536
-  ];
-}
-
-// A reference to a Topic, either an id or a fully-qualified name.
-message TopicRef {
-  // The fully-qualified name of a Topic within a BSR instance.
-  //
-  // A Name uniquely identifies a Topic.
-  // This encompasses both the cluster name and the topi name.
-  message Name {
-    // The name of the cluster of the Topic.
-    string cluster = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-    // The name of the Topic.
-    string topic = 2 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-  }
-
-  oneof value {
-    option (buf.validate.oneof).required = true;
-    // The id of the Topic.
-    string id = 1 [(buf.validate.field).string.tuuid = true];
-    // The fully-qualified name of the Topic.
-    Name name = 2;
-  }
-}
-
-// A TopicRef and a PartitionStrategy.
-//
-// Used when producing records where the Partition ID is not specified.
-message TopicRefPartitionStrategy {
-  // The Topic.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
-  // The PartitionStrategy.
-  PartitionStrategy partition_strategy = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
   ];
 }
