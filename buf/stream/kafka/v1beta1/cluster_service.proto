@@ -40,7 +40,7 @@ service ClusterService {
 
 message GetClusterRequest {
   // The ID of the Cluster to request.
-  string id = 1 [
+  string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
@@ -54,7 +54,7 @@ message GetClusterResponse {
 
 message GetClustersRequest {
   // The IDs of the Clusters to request.
-  repeated string ids = 1 [
+  repeated string cluster_ids = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250,
     (buf.validate.field).repeated.items.string.min_len = 1,
