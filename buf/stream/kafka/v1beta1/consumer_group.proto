@@ -23,6 +23,10 @@ import "buf/validate/validate.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 // A Kafka consumer group.
+//
+// TODO: Lag summary?
+// TODO: authorized_operations, group_epoch, target_assignment_epoch?
+// TODO: is_mixed_consumer_group? Only on REST proxy.
 message ConsumerGroup {
   // The ID of the ConsumerGroup.
   //

@@ -16,7 +16,6 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/cluster.proto";
 import "buf/stream/kafka/v1beta1/consumer_group.proto";
 import "buf/validate/validate.proto";
 
