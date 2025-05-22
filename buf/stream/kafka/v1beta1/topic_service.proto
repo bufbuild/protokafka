@@ -25,18 +25,33 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // Operate on Topics.
 service TopicService {
+  // Get a Topic by ID or name.
+  rpc GetTopic(GetTopicRequest) returns (GetTopicResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
   // Get Topics by ID or name.
   rpc GetTopics(GetTopicsRequest) returns (GetTopicsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+
   // List Topics, usually for a specific Cluster.
   rpc ListTopics(ListTopicsRequest) returns (ListTopicsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // Create a new Topic.
+  rpc CreateTopic(CreateTopicRequest) returns (CreateTopicResponse) {
+    option idempotency_level = IDEMPOTENT;
   }
   // Create new Topics.
   //
   // This operation is atomic. Either all Topics are created or an error is returned.
   rpc CreateTopics(CreateTopicsRequest) returns (CreateTopicsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+
+  // Update an existing Topic.
+  rpc UpdateTopic(UpdateTopicRequest) returns (UpdateTopicResponse) {
     option idempotency_level = IDEMPOTENT;
   }
   // Update existing Topics.
@@ -45,25 +60,69 @@ service TopicService {
   rpc UpdateTopics(UpdateTopicsRequest) returns (UpdateTopicsResponse) {
     option idempotency_level = IDEMPOTENT;
   }
+
+  // Delete an existing Topic.
+  rpc DeleteTopic(DeleteTopicRequest) returns (DeleteTopicResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   // Delete existing Topics.
   //
   // This operation is atomic. Either all Topics are deleted or an error is returned.
   rpc DeleteTopics(DeleteTopicsRequest) returns (DeleteTopicsResponse) {
     option idempotency_level = IDEMPOTENT;
   }
-  // List Properties for a specific Topic.
-  rpc ListTopicProperties(ListTopicPropertiesRequest) returns (ListTopicPropertiesResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
-  // Update Properties for a specific Topic.
-  rpc UpdateTopicProperties(UpdateTopicPropertiesRequest) returns (UpdateTopicPropertiesResponse) {
-    option idempotency_level = IDEMPOTENT;
+}
+
+message GetTopicRequest {
+  // The ID of the Cluster tha Topic belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
   }
 }
 
+message GetTopicResponse {
+  // The retreived Topic.
+  Topic topic = 1 [(buf.validate.field).required = true];
+}
+
 message GetTopicsRequest {
+  // A Topic to retreive.
+  message Value {
+    // The ID of the Cluster tha Topic belongs to.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+  }
   // The Topics to request.
-  repeated TopicRef topic_refs = 1 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
@@ -86,8 +145,12 @@ message ListTopicsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The specific Cluster to list topics for.
-  ClusterRef cluster_ref = 3 [(buf.validate.field).required = true];
+  // The ID orthe specific Cluster to list topics for.
+  string cluster_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
 }
 
 message ListTopicsResponse {
@@ -99,12 +162,51 @@ message ListTopicsResponse {
   repeated Topic topics = 2 [(buf.validate.field).repeated.max_items = 250];
 }
 
+message CreateTopicRequest {
+  // The ID of the Cluster to create the topic on.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The Topic name.
+  string topic_name = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The number of partitions.
+  uint32 partition_count = 8 [
+    (buf.validate.field).uint32.gte = 1,
+    (buf.validate.field).uint32.lte = 65536
+  ];
+}
+
+message CreateTopicResponse {
+  // The created Topic.
+  Topic topics = 1 [(buf.validate.field).required = true];
+}
+
 message CreateTopicsRequest {
   // An individual request to create a Topic.
   message Value {
-    // The Cluster to create the topic on.
-    ClusterRef cluster_ref = 1 [(buf.validate.field).required = true];
-    // TODO
+    // The ID of the Cluster to create the topic on.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The Topic name.
+    string topic_name = 2 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The number of partitions.
+    uint32 partition_count = 8 [
+      (buf.validate.field).uint32.gte = 1,
+      (buf.validate.field).uint32.lte = 65536
+    ];
   }
   // The Topics to create.
   repeated Value values = 1 [
@@ -121,19 +223,61 @@ message CreateTopicsResponse {
   ];
 }
 
+message UpdateTopicRequest {
+  // The ID of the Cluster tha Topic belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The number of partitions.
+  optional uint32 partition_count = 4 [
+    (buf.validate.field).uint32.gte = 1,
+    (buf.validate.field).uint32.lte = 65536
+  ];
+}
+
+message UpdateTopicResponse {
+  // The updated Topic.
+  Topic topic = 1 [(buf.validate.field).required = true];
+}
+
 message UpdateTopicsRequest {
   // An individual request to update a Topic.
   message Value {
-    // The Topic to update.
-    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
-    // The replication factor.
-    optional uint32 replication_factor = 6 [
-      (buf.validate.field).required = true,
-      (buf.validate.field).uint32.lte = 4096
+    // The ID of the Cluster tha Topic belongs to.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
     // The number of partitions.
-    optional uint32 partition_count = 7 [
-      (buf.validate.field).required = true,
+    optional uint32 partition_count = 4 [
+      (buf.validate.field).uint32.gte = 1,
       (buf.validate.field).uint32.lte = 65536
     ];
   }
@@ -152,68 +296,56 @@ message UpdateTopicsResponse {
   ];
 }
 
-message DeleteTopicsRequest {
-  // The Topics to delete.
-  repeated TopicRef topic_refs = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+message DeleteTopicRequest {
+  // The ID of the Cluster tha Topic belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-}
-
-message DeleteTopicsResponse {}
-
-message ListTopicPropertiesRequest {
-  // The maximum number of items to return.
-  //
-  // The default value is 10.
-  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 250];
-  // The page to start from.
-  //
-  // If empty, the first page is returned.
-  string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The Topic to list Properties for.
-  TopicRef topic_ref = 3 [(buf.validate.field).required = true];
-}
-
-message ListTopicPropertiesResponse {
-  // The next page token.
-  //
-  // If empty, there are no more pages.
-  string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
-  // The listed Properties.
-  repeated Property properties = 2 [(buf.validate.field).repeated.max_items = 250];
-}
-
-message UpdateTopicPropertiesRequest {
-  // An individual request to update a Property.
-  message Value {
-    // The Topic.
-    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
-    // The property key.
-    string key = 2 [(buf.validate.field).string = {
-      min_len: 1
-      max_len: 256
-      pattern: "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
-    }];
-    // The property value.
-    //
-    // If not set, this indicates to delete any dynamically-set property and to revert to
-    // the default.
-    //
-    // TODO: Is this the correct behavior?
-    optional PropertyValue value = 3;
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
   }
-  // The Properties to update.
+}
+
+message DeleteTopicResponse {}
+
+message DeleteTopicsRequest {
+  // A Topic to delete.
+  message Value {
+    // The ID of the Cluster tha Topic belongs to.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+  }
+  // The Topics to delete.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
 }
 
-message UpdateTopicPropertiesResponse {
-  // The updated Properties in the same order as given on the request.
-  repeated Property properties = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
+message DeleteTopicsResponse {}
