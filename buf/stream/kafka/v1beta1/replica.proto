@@ -21,6 +21,8 @@ import "buf/validate/validate.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 // A replica of a Partition.
+//
+// TODO: All the replica status stuff from the REST Proxy?
 message Replica {
   // The ID of the Cluster that contains the Partition.
   string cluster_id = 1 [
