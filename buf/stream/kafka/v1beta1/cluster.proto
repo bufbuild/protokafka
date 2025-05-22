@@ -21,6 +21,8 @@ import "buf/validate/validate.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 // A Kafka cluster.
+//
+// TODO: Broker controller?
 message Cluster {
   // The ID of the Cluster.
   string id = 1 [

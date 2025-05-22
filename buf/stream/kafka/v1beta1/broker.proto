@@ -21,6 +21,10 @@ import "buf/validate/validate.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 // A Kafka broker.
+//
+// TODO: Node?
+// TODO: string rack?
+// TODO: bool is_fenced?
 message Broker {
   // The ID of the Broker.
   //

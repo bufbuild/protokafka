@@ -1,0 +1,36 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// An operation for an ACL.
+enum ACLOperation {
+  ACL_OPERATION_UNSPECIFIED = 0;
+  ACL_OPERATION_ANY = 1;
+  ACL_OPERATION_ALL = 2;
+  ACL_OPERATION_READ = 3;
+  ACL_OPERATION_WRITE = 4;
+  ACL_OPERATION_CREATE = 5;
+  ACL_OPERATION_DELETE = 6;
+  ACL_OPERATION_ALTER = 7;
+  ACL_OPERATION_DESCRIBE = 8;
+  ACL_OPERATION_CLUSTER_ACTION = 9;
+  ACL_OPERATION_DESCRIBE_CONFIGS = 10;
+  ACL_OPERATION_ALTER_CONFIGS = 11;
+  ACL_OPERATION_IDEMPOTENT_WRITE = 12;
+}

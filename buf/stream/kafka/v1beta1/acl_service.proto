@@ -17,6 +17,9 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/stream/kafka/v1beta1/acl.proto";
+import "buf/stream/kafka/v1beta1/acl_operation.proto";
+import "buf/stream/kafka/v1beta1/acl_permission.proto";
+import "buf/stream/kafka/v1beta1/pattern_type.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
@@ -71,7 +74,7 @@ message ListACLsRequest {
     (buf.validate.field).string.max_len = 249
   ];
   // The ACL pattern type to limit to.
-  ACLPatternType pattern_type = 6 [
+  PatternType pattern_type = 6 [
     (buf.validate.field).enum.defined_only = true
   ];
   // The ACL principal to limit to.
@@ -121,7 +124,7 @@ message CreateACLRequest {
     (buf.validate.field).string.max_len = 249
   ];
   // The ACL pattern type.
-  ACLPatternType pattern_type = 4 [
+  PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
@@ -172,7 +175,7 @@ message CreateACLsRequest {
       (buf.validate.field).string.max_len = 249
     ];
     // The ACL pattern type.
-    ACLPatternType pattern_type = 4 [
+    PatternType pattern_type = 4 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
     ];
@@ -231,7 +234,7 @@ message DeleteACLRequest {
     (buf.validate.field).string.max_len = 249
   ];
   // The ACL pattern type.
-  ACLPatternType pattern_type = 4 [
+  PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
@@ -282,7 +285,7 @@ message DeleteACLsRequest {
       (buf.validate.field).string.max_len = 249
     ];
     // The ACL pattern type.
-    ACLPatternType pattern_type = 4 [
+    PatternType pattern_type = 4 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
     ];

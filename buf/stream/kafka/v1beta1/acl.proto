@@ -16,8 +16,10 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
+import "buf/stream/kafka/v1beta1/acl_operation.proto";
+import "buf/stream/kafka/v1beta1/acl_permission.proto";
+import "buf/stream/kafka/v1beta1/pattern_type.proto";
 import "buf/validate/validate.proto";
-import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
@@ -39,8 +41,8 @@ message ACL {
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
   ];
-  // The ACL pattern type.
-  ACLPatternType pattern_type = 4 [
+  // The pattern type.
+  PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
@@ -75,39 +77,4 @@ enum ACLResourceType {
   ACL_RESOURCE_TYPE_CLUSTER = 4;
   ACL_RESOURCE_TYPE_TRANSACTIONAL_ID = 5;
   ACL_RESOURCE_TYPE_DELEGATION_TOKEN = 6;
-}
-
-// A type of pattern to match the resource name on.
-enum ACLPatternType {
-  ACL_PATTERN_TYPE_UNSPECIFIED = 0;
-  ACL_PATTERN_TYPE_ANY = 1;
-  ACL_PATTERN_TYPE_MATCH = 2;
-  ACL_PATTERN_TYPE_LITERAL = 3;
-  ACL_PATTERN_TYPE_PREFIXED = 4;
-}
-
-// An operation for an ACL.
-enum ACLOperation {
-  ACL_OPERATION_UNSPECIFIED = 0;
-  ACL_OPERATION_ANY = 1;
-  ACL_OPERATION_ALL = 2;
-  ACL_OPERATION_READ = 3;
-  ACL_OPERATION_WRITE = 4;
-  ACL_OPERATION_CREATE = 5;
-  ACL_OPERATION_DELETE = 6;
-  ACL_OPERATION_ALTER = 7;
-  ACL_OPERATION_DESCRIBE = 8;
-  ACL_OPERATION_CLUSTER_ACTION = 9;
-  ACL_OPERATION_DESCRIBE_CONFIGS = 10;
-  ACL_OPERATION_ALTER_CONFIGS = 11;
-  ACL_OPERATION_IDEMPOTENT_WRITE = 12;
-}
-
-
-// A permission to apply for an ACL.
-enum ACLPermission {
-  ACL_PERMISSION_UNSPECIFIED = 0;
-  ACL_PERMISSION_ANY = 1;
-  ACL_PERMISSION_DENY = 2;
-  ACL_PERMISSION_ALLOW = 3;
 }
