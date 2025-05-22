@@ -24,7 +24,11 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // Operate on Partitions.
 service PartitionService {
-  // Get Partitions by ID or name.
+  // Get a Partitions by ID.
+  rpc GetPartition(GetPartitionRequest) returns (GetPartitionResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // Get Partitions by ID.
   rpc GetPartitions(GetPartitionsRequest) returns (GetPartitionsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
@@ -32,11 +36,66 @@ service PartitionService {
   rpc ListPartitions(ListPartitionsRequest) returns (ListPartitionsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  // List Partition replicas for a specific Partition.
+  rpc ListPartitionReplicas(ListPartitionReplicasRequest) returns (ListPartitionReplicasResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message GetPartitionRequest {
+  // The ID of the Cluster the Partition belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The ID of the Partition.
+  uint32 partition_id = 4;
+}
+
+message GetPartitionResponse {
+  // The retreived Partition.
+  Partition partitions = 1 [(buf.validate.field).required = true];
 }
 
 message GetPartitionsRequest {
+  // A Partition to retreive.
+  message Value {
+    // The ID of the Cluster the Partition belongs to.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+    // The ID of the Partition.
+    uint32 partition_id = 4;
+  }
   // The Partitions to request.
-  repeated PartitionRef partition_refs = 1 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
@@ -59,8 +118,24 @@ message ListPartitionsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The specific Topic to list partitions for.
-  TopicRef topic_ref = 3 [(buf.validate.field).required = true];
+  // The ID of the Cluster tha Partition belongs to.
+  string cluster_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 4 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 5 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
 }
 
 message ListPartitionsResponse {
@@ -70,6 +145,58 @@ message ListPartitionsResponse {
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed Partitions.
   repeated Partition partitions = 2 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message ListPartitionReplicasRequest {
+  // The maximum number of items to return.
+  //
+  // The default value is 10.
+  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 250];
+  // The page to start from.
+  //
+  // If empty, the first page is returned.
+  string page_token = 2 [(buf.validate.field).string.max_len = 4096];
+  // The ID of the Cluster tha Partition belongs to.
+  string cluster_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 4 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 5 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The ID of the Partition.
+  uint32 partition_id = 6;
+}
+
+message ListPartitionReplicasResponse {
+  // A replica of a Partition.
+  message Replica {
+    // The Broker.
+    Broker broker = 1 [(buf.validate.field).required = true];
+    // True if this Replica is the leader of the Partition.
+    bool is_leader = 2;
+    // True if this Replica is in sync.
+    bool is_in_sync = 3;
+  }
+  // The next page token.
+  //
+  // If empty, there are no more pages.
+  string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
+  // The listed Replicas.
+  repeated Replica replicas = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];

@@ -17,92 +17,40 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/validate/validate.proto";
-import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// A Kafka partition.
-//
-// TODO: Is this overkill? Or do we want this for future flexibility? The Confluent REST Proxy
-// has this because Partitions have information about leaders, replicas, etc, which likely
-// isn't relevant in Bufstream world. In making this entity, we take on an additional confusion
-// point: our concept of ID does not match up with the well-known partition ID concept in Kafka,
-// which means we call the latter the "Kafka ID". Additionally, a Partition is really a Topart
-// as the Kafka world thinks about it. This may be entity overkill, but the answer somewhat
-// depends on whether we think we need more information on Partitions, and how much we want
-// this API to be Bufstream-specific vs Kafka.
+// A partition within a Topic.
 message Partition {
-  // The ID of the Partition.
-  //
-  // This is a UUID. This differs from the Kafka ID, which is the integer between
-  // 0 and (num_partitions - 1) that most are used to.
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
-  ];
-  // The time the Partition was created.
-  google.protobuf.Timestamp create_time = 2 [(buf.validate.field).required = true];
-  // The last time the Partition was updated.
-  google.protobuf.Timestamp update_time = 3 [(buf.validate.field).required = true];
   // The Kafka ID of the Partition.
   //
-  // This is the integer ID that most Kafka consumers are typically used to.
-  // This differs from the UUID of the Partition entity.
-  // Kafka IDs are between 0 and (num_partitions - 1).
+  // This ID will be between 0 and (num_partitions - 1).
   //
   // Unique within a given Topic.
-  uint32 kafka_id = 4;
-  // The id of the Cluster that contains the Partition.
-  string cluster_id = 5 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
+  uint32 id = 1;
+  // The ID of the Cluster that contains the Partition.
+  string cluster_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The id of the Topic that contains the Partition.
-  string topic_id = 6 [
+  // The ID of the Topic that contains the Partition.
+  string topic_id = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
+    (buf.validate.field).string.uuid = true
   ];
-}
-
-// A reference to a Partition, either an id or a fully-qualified name.
-message PartitionRef {
-  // The fully-qualified name of a Partition within a BSR instance.
+  // The name of the Topic that contains the Partition.
+  string topic_name = 4 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The earliest offset.
   //
-  // A Name uniquely identifies a Partition.
-  // This encompasses the cluster name, topic name, and partition kafka ID.
-  message Name {
-    // The name of the cluster of the Partition.
-    string cluster = 1 [(buf.validate.field).string = {
-      min_len: 1
-      max_len: 249
-    }];
-    // The name of the Topic of the Partition.
-    string topic = 2 [(buf.validate.field).string = {
-      min_len: 1
-      max_len: 249
-    }];
-    // The kafka ID of the Partition.
-    //
-    // This is the integer ID that most Kafka consumers are typically used to.
-    uint32 kafka_id = 3;
-  }
-
-  oneof value {
-    option (buf.validate.oneof).required = true;
-    // The id of the Partition.
-    string id = 1 [(buf.validate.field).string.tuuid = true];
-    // The fully-qualified name of the Partition.
-    Name name = 2;
-  }
-}
-
-// A strategy to use to decide on what partition to write to, in lieu of
-// specifying a specific partition ID.
-enum PartitionStrategy {
-  PARTITION_STRATEGY_UNSPECIFIED = 0;
-  // Write to partitions in a round-robin fashion.
-  PARTITION_STRATEGY_ROUND_ROBIN = 1;
-  // Hash the key and use the result modulo the number of partitions to decide
-  // which partition to write to.
-  PARTITION_STRATEGY_HASH = 2;
+  // TODO: Is this prohibitive performance-wise? Why is this split out in the Confluent REST Proxy?
+  uint64 earliest_offset = 5;
+  // The latest offset.
+  //
+  // TODO: Is this prohibitive performance-wise? Why is this split out in the Confluent REST Proxy?
+  uint64 latest_offset = 6;
 }

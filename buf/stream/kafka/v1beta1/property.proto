@@ -25,6 +25,8 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // Properties can be configured at the Cluster, Broker, or Topic level.
 message Property {
   // The property key.
+  //
+  // Unique within a given
   string key = 1 [(buf.validate.field).string = {
     min_len: 1
     max_len: 256
