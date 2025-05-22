@@ -26,17 +26,9 @@ message Record {
   // A Record header.
   message Header {
     // The header key.
-    string key = 1 [
-      (buf.validate.field).string.min_len = 1,
-      // TODO: What is a reasonable max length?
-      (buf.validate.field).string.max_len = 249
-    ];
+    string key = 1 [(buf.validate.field).required = true];
     // The header value.
-    bytes value = 2 [
-      (buf.validate.field).bytes.min_len = 1,
-      // TODO: What is a reasonable max length?
-      (buf.validate.field).bytes.max_len = 249
-    ];
+    bytes value = 2 [(buf.validate.field).required = true];
   }
 
   // The headers for the Record.
@@ -45,7 +37,6 @@ message Record {
   bytes key = 2 [(buf.validate.field).required = true];
   // The value for the Record.
   bytes value = 3 [(buf.validate.field).required = true];
-  // The time at which the Record should be considered to be produced/
-  // TODO: What is this?
-  google.protobuf.Timestamp time = 4 [(buf.validate.field).required = true];
+  // The time at which the Record should be considered to be produced.
+  google.protobuf.Timestamp timestamp = 4 [(buf.validate.field).required = true];
 }

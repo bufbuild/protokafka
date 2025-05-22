@@ -25,90 +25,146 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // Operate on Records.
 service RecordService {
+  rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);
   rpc ProduceRecords(ProduceRecordsRequest) returns (ProduceRecordsResponse);
   rpc StreamProduceRecords(stream StreamProduceRecordsRequest) returns (stream StreamProduceRecordsResponse);
-  rpc ConsumeRecords(ConsumeRecordsRequest) returns (ConsumeRecordsResponse);
-  rpc StreamConsumeRecords(stream StreamConsumeRecordsRequest) returns (stream StreamConsumeRecordsResponse);
+}
+
+message ProduceRecordRequest {
+  // The ID of the Cluster the Topic belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // Information on how to choose what partition to write to.
+  //
+  // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
+  oneof partition {
+    // The PartitionStrategy to use.
+    PartitionStrategy partition_strategy = 4 [(buf.validate.field).enum.defined_only = true];
+    // A specific Partition ID to use.
+    uint32 partition_id = 5 [(buf.validate.field).uint32.lte = 65536];
+  }
+  // The Record to produce.
+  Record record = 6 [(buf.validate.field).required = true];
+  // The transactional ID, if this should be done within a transaction.
+  string transactional_id = 7 [(buf.validate.field).string.uuid = true];
+}
+
+message ProduceRecordResponse {
+  // The ID of the Partition that the Record was written to.
+  uint32 partition_id = 1 [(buf.validate.field).uint32.lte = 65536];
+  // The offset of the Record.
+  uint32 offset = 2;
 }
 
 message ProduceRecordsRequest {
-  // An individual request to produce a record.
+  // An individual request to produce a Record.
   message Value {
-    // Information on how to choose what partition to write to.
-    oneof partition {
+    // The ID of the Cluster the Topic belongs to.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
       option (buf.validate.oneof).required = true;
-
-      // The Topic to write to without any specific Partiton or PartitionStrategy.
-      //
-      // The round-robin strategy will be used.
-      TopicRef topic_ref = 1;
-      // The Topic to write to with a PartitionStrategy.
-      TopicRefPartitionStrategy topic_ref_partition_strategy = 2;
-      // The specific Partition to write to.
-      PartitionRef partition_ref = 3;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
     }
-    Record record = 4 [(buf.validate.field).required = true];
+    // Information on how to choose what partition to write to.
+    //
+    // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
+    oneof partition {
+      // The PartitionStrategy to use.
+      PartitionStrategy partition_strategy = 4 [(buf.validate.field).enum.defined_only = true];
+      // A specific Partition ID to use.
+      uint32 partition_id = 5 [(buf.validate.field).uint32.lte = 65536];
+    }
+    // The Record to produce.
+    Record record = 6 [(buf.validate.field).required = true];
   }
   // The Records to produce.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
+  // The transactional ID, if this should be done within a transaction.
+  string transactional_id = 2 [(buf.validate.field).string.uuid = true];
 }
 
 message ProduceRecordsResponse {
   // Information on an individual produced Record.
   message Value {
     // The ID of the Partition that the Record was written to.
-    string partition_id = 1 [
-      (buf.validate.field).required = true,
-      (buf.validate.field).string.tuuid = true
-    ];
+    uint32 partition_id = 1 [(buf.validate.field).uint32.lte = 65536];
     // The offset of the Record.
     uint32 offset = 2;
   }
-  // The information on the produces Records in the same order as given on the request.
+  // The information on the produced Records in the same order as given on the request.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
-  // The transaction ID, if this should be done within a transaction.
-  string transaction_id = 2 [(buf.validate.field).string.tuuid = true];
 }
 
 message StreamProduceRecordsRequest {
-  // Information on how to choose what partition to write to.
-  oneof partition {
+  // The ID of the Cluster the Topic belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
     option (buf.validate.oneof).required = true;
-
-    // The Topic to write to without any specific Partiton or PartitionStrategy.
-    //
-    // The round-robin strategy will be used.
-    TopicRef topic_ref = 1;
-    // The Topic to write to with a PartitionStrategy.
-    TopicRefPartitionStrategy topic_ref_partition_strategy = 2;
-    // The specific Partition to write to.
-    PartitionRef partition_ref = 3;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
   }
-  Record record = 4 [(buf.validate.field).required = true];
-  // The transaction ID, if this should be done within a transaction.
-  string transaction_id = 5 [(buf.validate.field).string.tuuid = true];
+  // Information on how to choose what partition to write to.
+  //
+  // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
+  oneof partition {
+    // The PartitionStrategy to use.
+    PartitionStrategy partition_strategy = 4 [(buf.validate.field).enum.defined_only = true];
+    // A specific Partition ID to use.
+    uint32 partition_id = 5 [(buf.validate.field).uint32.lte = 65536];
+  }
+  // The Record to produce.
+  Record record = 6 [(buf.validate.field).required = true];
+  // The transactional ID, if this should be done within a transaction.
+  string transactional_id = 7 [(buf.validate.field).string.uuid = true];
 }
 
 message StreamProduceRecordsResponse {
   // The ID of the Partition that the Record was written to.
-  string partition_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
-  ];
+  uint32 partition_id = 1 [(buf.validate.field).uint32.lte = 65536];
   // The offset of the Record.
   uint32 offset = 2;
 }
-
-message ConsumeRecordsRequest {}
-
-message ConsumeRecordsResponse {}
-
-message StreamConsumeRecordsRequest {}
-
-message StreamConsumeRecordsResponse {}
