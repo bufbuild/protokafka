@@ -23,46 +23,70 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // A Kafka ACL.
 message ACL {
-  // The ID of the ACL.
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.tuuid = true
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The time the ACL was created.
-  google.protobuf.Timestamp create_time = 2 [(buf.validate.field).required = true];
-  // The last time the ACL was updated.
-  google.protobuf.Timestamp update_time = 3 [(buf.validate.field).required = true];
-
-  ACLOperation operation = 4 [
+  // The ACL resource type.
+  ACLResourceType resource_type = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-  ACLPatternType pattern_type = 5 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  ACLPermission permission = 6 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  ACLResourceType resource_type = 7 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  string resource_name = 8 [
+  // The ACL resource name.
+  string resource_name = 3 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
   ];
-  string principal = 9 [
+  // The ACL pattern type.
+  ACLPatternType pattern_type = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL principal.
+  string principal = 5 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
   ];
-  string host = 10 [
+  // The ACL host, or "*" for all hosts.
+  string host = 6 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL operation.
+  ACLOperation operation = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL permission.
+  ACLPermission permission = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
   ];
 }
 
+// A type of resource that an ACL can be applied to.
+enum ACLResourceType {
+  ACL_RESOURCE_TYPE_UNSPECIFIED = 0;
+  ACL_RESOURCE_TYPE_ANY = 1;
+  ACL_RESOURCE_TYPE_TOPIC = 2;
+  ACL_RESOURCE_TYPE_GROUP = 3;
+  ACL_RESOURCE_TYPE_CLUSTER = 4;
+  ACL_RESOURCE_TYPE_TRANSACTIONAL_ID = 5;
+  ACL_RESOURCE_TYPE_DELEGATION_TOKEN = 6;
+}
+
+// A type of pattern to match the resource name on.
+enum ACLPatternType {
+  ACL_PATTERN_TYPE_UNSPECIFIED = 0;
+  ACL_PATTERN_TYPE_ANY = 1;
+  ACL_PATTERN_TYPE_MATCH = 2;
+  ACL_PATTERN_TYPE_LITERAL = 3;
+  ACL_PATTERN_TYPE_PREFIXED = 4;
+}
+
+// An operation for an ACL.
 enum ACLOperation {
   ACL_OPERATION_UNSPECIFIED = 0;
   ACL_OPERATION_ANY = 1;
@@ -79,27 +103,11 @@ enum ACLOperation {
   ACL_OPERATION_IDEMPOTENT_WRITE = 12;
 }
 
-enum ACLPatternType {
-  ACL_PATTERN_TYPE_UNSPECIFIED = 0;
-  ACL_PATTERN_TYPE_ANY = 1;
-  ACL_PATTERN_TYPE_MATCH = 2;
-  ACL_PATTERN_TYPE_LITERAL = 3;
-  ACL_PATTERN_TYPE_PREFIXED = 4;
-}
 
+// A permission to apply for an ACL.
 enum ACLPermission {
   ACL_PERMISSION_UNSPECIFIED = 0;
   ACL_PERMISSION_ANY = 1;
   ACL_PERMISSION_DENY = 2;
   ACL_PERMISSION_ALLOW = 3;
-}
-
-enum ACLResourceType {
-  ACL_RESOURCE_TYPE_UNSPECIFIED = 0;
-  ACL_RESOURCE_TYPE_ANY = 1;
-  ACL_RESOURCE_TYPE_TOPIC = 2;
-  ACL_RESOURCE_TYPE_GROUP = 3;
-  ACL_RESOURCE_TYPE_CLUSTER = 4;
-  ACL_RESOURCE_TYPE_TRANSACTIONAL_ID = 5;
-  ACL_RESOURCE_TYPE_DELEGATION_TOKEN = 6;
 }

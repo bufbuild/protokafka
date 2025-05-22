@@ -1,0 +1,319 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/acl.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// Operate on ACLs.
+service ACLService {
+  // List ACLs for specific search terms.
+  rpc ListACLs(ListACLsRequest) returns (ListACLsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // Create a new ACL.
+  rpc CreateACL(CreateACLRequest) returns (CreateACLResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Create new ACLs.
+  rpc CreateACLs(CreateACLsRequest) returns (CreateACLsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Delete an existing ACL.
+  rpc DeleteACL(CreateACLRequest) returns (CreateACLResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Delete existing ACLs.
+  rpc DeleteACLs(CreateACLsRequest) returns (CreateACLsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
+message ListACLsRequest {
+  // The maximum number of items to return.
+  //
+  // The default value is 10.
+  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 250];
+  // The page to start from.
+  //
+  // If empty, the first page is returned.
+  string page_token = 2 [(buf.validate.field).string.max_len = 4096];
+  // The ID of the Cluster tha ACL belongs to.
+  //
+  // This is the only required parameter.
+  string cluster_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ACL resource type to limit to.
+  ACLResourceType resource_type = 4 [
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL resource name to limit to.
+  string resource_name = 5 [
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL pattern type to limit to.
+  ACLPatternType pattern_type = 6 [
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL principal to limit to.
+  string principal = 7 [
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL host, or "*" for all hosts.
+  string host = 8 [
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL operation to limit to.
+  ACLOperation operation = 9 [
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL permission to limit to.
+  ACLPermission permission = 10 [
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
+
+message ListACLsResponse {
+  // The next page token.
+  //
+  // If empty, there are no more pages.
+  string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
+  // The listed ACLs.
+  repeated ACL acls = 2 [
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message CreateACLRequest {
+  // The ID of the Cluster the ACL belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ACL resource type.
+  ACLResourceType resource_type = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL resource name.
+  string resource_name = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL pattern type.
+  ACLPatternType pattern_type = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL principal.
+  string principal = 5 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL host, or "*" for all hosts.
+  string host = 6 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL operation.
+  ACLOperation operation = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL permission.
+  ACLPermission permission = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
+
+message CreateACLResponse {
+  // The created ACL.
+  ACL acl = 1 [(buf.validate.field).required = true];
+}
+
+message CreateACLsRequest {
+  // An individual request to create a ACL.
+  message Value {
+    // The ID of the Cluster the ACL belongs to.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The ACL resource type.
+    ACLResourceType resource_type = 2 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).enum.defined_only = true
+    ];
+    // The ACL resource name.
+    string resource_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249
+    ];
+    // The ACL pattern type.
+    ACLPatternType pattern_type = 4 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).enum.defined_only = true
+    ];
+    // The ACL principal.
+    string principal = 5 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249
+    ];
+    // The ACL host, or "*" for all hosts.
+    string host = 6 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249
+    ];
+    // The ACL operation.
+    ACLOperation operation = 7 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).enum.defined_only = true
+    ];
+    // The ACL permission.
+    ACLPermission permission = 8 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).enum.defined_only = true
+    ];
+  }
+  // The ACLs to create.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message CreateACLsResponse {
+  // The created ACLs in the same order as given on the request.
+  repeated ACL acls = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message DeleteACLRequest {
+  // The ID of the Cluster the ACL belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ACL resource type.
+  ACLResourceType resource_type = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL resource name.
+  //
+  // Optional for deletes.
+  string resource_name = 3 [
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL pattern type.
+  ACLPatternType pattern_type = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL principal.
+  //
+  // Optional for deletes
+  string principal = 5 [
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL host, or "*" for all hosts.
+  //
+  // Optional for deletes
+  string host = 6 [
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL operation.
+  ACLOperation operation = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ACL permission.
+  ACLPermission permission = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
+
+message DeleteACLResponse {}
+
+message DeleteACLsRequest {
+  // An individual request to delete a ACL.
+  message Value {
+    // The ID of the Cluster the ACL belongs to.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The ACL resource type.
+    ACLResourceType resource_type = 2 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).enum.defined_only = true
+    ];
+    // The ACL resource name.
+    //
+    // Optional for deletes.
+    string resource_name = 3 [
+      (buf.validate.field).string.max_len = 249
+    ];
+    // The ACL pattern type.
+    ACLPatternType pattern_type = 4 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).enum.defined_only = true
+    ];
+    // The ACL principal.
+    //
+    // Optional for deletes.
+    string principal = 5 [
+      (buf.validate.field).string.max_len = 249
+    ];
+    // The ACL host, or "*" for all hosts.
+    //
+    // Optional for deletes.
+    string host = 6 [
+      (buf.validate.field).string.max_len = 249
+    ];
+    // The ACL operation.
+    ACLOperation operation = 7 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).enum.defined_only = true
+    ];
+    // The ACL permission.
+    ACLPermission permission = 8 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).enum.defined_only = true
+    ];
+  }
+  // The ACLs to delete.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
+
+message DeleteACLsResponse {}
