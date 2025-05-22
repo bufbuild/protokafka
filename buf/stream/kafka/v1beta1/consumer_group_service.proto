@@ -23,37 +23,60 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // Operate on ConsumerGroups.
 service ConsumerGroupService {
-  // Get ConsumerGroups by ID or name.
+  // Get a ConsumerGroup.
+  rpc GetConsumerGroup(GetConsumerGroupRequest) returns (GetConsumerGroupResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // Get ConsumerGroups.
   rpc GetConsumerGroups(GetConsumerGroupsRequest) returns (GetConsumerGroupsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // List ConsumerGroups, usually for a specific Cluster.
+  // List ConsumerGroups for a specific Cluster.
   rpc ListConsumerGroups(ListConsumerGroupsRequest) returns (ListConsumerGroupsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Create new ConsumerGroups.
-  //
-  // This operation is atomic. Either all ConsumerGroups are created or an error is returned.
-  rpc CreateConsumerGroups(CreateConsumerGroupsRequest) returns (CreateConsumerGroupsResponse) {
-    option idempotency_level = IDEMPOTENT;
-  }
-  // Update existing ConsumerGroups.
-  //
-  // This operation is atomic. Either all ConsumerGroups are updated or an error is returned.
-  rpc UpdateConsumerGroups(UpdateConsumerGroupsRequest) returns (UpdateConsumerGroupsResponse) {
-    option idempotency_level = IDEMPOTENT;
-  }
-  // Delete existing ConsumerGroups.
-  //
-  // This operation is atomic. Either all ConsumerGroups are deleted or an error is returned.
-  rpc DeleteConsumerGroups(DeleteConsumerGroupsRequest) returns (DeleteConsumerGroupsResponse) {
-    option idempotency_level = IDEMPOTENT;
-  }
+
+  // TODO: How do create, update, delete work?
+}
+
+message GetConsumerGroupRequest {
+  // The ID of the Cluster that contains the ConsumerGroup.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ID of the ConsumerGroup.
+  string consumer_group_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+}
+
+message GetConsumerGroupResponse {
+  // The retreived ConsumerGroups.
+  ConsumerGroup consumer_group = 1 [(buf.validate.field).required = true];
 }
 
 message GetConsumerGroupsRequest {
+  // A ConsumerGroup to retrieve.
+  message Value {
+    // The ID of the Cluster that contains the ConsumerGroup.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The ID of the ConsumerGroup.
+    string consumer_group_id = 2 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
   // The ConsumerGroups to request.
-  repeated ConsumerGroupRef consumer_group_refs = 1 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
@@ -76,8 +99,12 @@ message ListConsumerGroupsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The specific Cluster to list consumergroups for.
-  ClusterRef cluster_ref = 3 [(buf.validate.field).required = true];
+  // The ID of the Cluster to list ConsumerGroups for.
+  string cluster_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
 }
 
 message ListConsumerGroupsResponse {
@@ -86,62 +113,5 @@ message ListConsumerGroupsResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed ConsumerGroups.
-  repeated ConsumerGroup consumergroups = 2 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
+  repeated ConsumerGroup consumer_groups = 2 [(buf.validate.field).repeated.max_items = 250];
 }
-
-message CreateConsumerGroupsRequest {
-  // An individual request to create a ConsumerGroup.
-  message Value {
-    // The Cluster to create the topic on.
-    ClusterRef cluster_ref = 1 [(buf.validate.field).required = true];
-    // TODO
-  }
-  // The ConsumerGroups to create.
-  repeated Value values = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message CreateConsumerGroupsResponse {
-  // The created ConsumerGroups in the same order as given on the request.
-  repeated ConsumerGroup consumer_groups = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message UpdateConsumerGroupsRequest {
-  // An individual request to update a ConsumerGroup.
-  message Value {
-    // The ConsumerGroup to update.
-    ConsumerGroupRef consumer_group_ref = 1 [(buf.validate.field).required = true];
-    // TODO
-  }
-  // The ConsumerGroups to update.
-  repeated Value values = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message UpdateConsumerGroupsResponse {
-  // The updated ConsumerGroups in the same order as given on the request.
-  repeated ConsumerGroup consumer_groups = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message DeleteConsumerGroupsRequest {
-  // The ConsumerGroups to delete.
-  repeated ConsumerGroupRef consumer_group_refs = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-}
-
-message DeleteConsumerGroupsResponse {}
