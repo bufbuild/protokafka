@@ -59,7 +59,7 @@ message ConsumerGroup {
     (buf.validate.field).enum.defined_only = true
   ];
   // The group type.
-  GroupState group_type = 6 [
+  GroupType group_type = 6 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];

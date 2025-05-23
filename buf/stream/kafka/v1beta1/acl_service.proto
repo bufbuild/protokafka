@@ -40,11 +40,11 @@ service ACLService {
     option idempotency_level = IDEMPOTENT;
   }
   // Delete an existing ACL.
-  rpc DeleteACL(CreateACLRequest) returns (CreateACLResponse) {
+  rpc DeleteACL(DeleteACLRequest) returns (DeleteACLResponse) {
     option idempotency_level = IDEMPOTENT;
   }
   // Delete existing ACLs.
-  rpc DeleteACLs(CreateACLsRequest) returns (CreateACLsResponse) {
+  rpc DeleteACLs(DeleteACLsRequest) returns (DeleteACLsResponse) {
     option idempotency_level = IDEMPOTENT;
   }
 }
