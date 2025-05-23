@@ -148,6 +148,10 @@ message CreateACLRequest {
   ACLPermission permission = 8 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
+    // ACL_PERMISSION_ANY is only a valid filter.
+    //
+    // TODO: Should ACL_PERMISSION_ANY just be removed?
+    (buf.validate.field).enum.not_in = 1
   ];
 }
 
@@ -199,6 +203,10 @@ message CreateACLsRequest {
     ACLPermission permission = 8 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
+      // ACL_PERMISSION_ANY is only a valid filter.
+      //
+      // TODO: Should ACL_PERMISSION_ANY just be removed?
+      (buf.validate.field).enum.not_in = 1
     ];
   }
   // The ACLs to create.
