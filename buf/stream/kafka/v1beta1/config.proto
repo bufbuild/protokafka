@@ -37,8 +37,12 @@ message Config {
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
+  // True if the configuration is default configuration.
+  //
+  // TODO: Do we want this?
+  bool is_default = 4;
   // True if the configuration is sensitive.
-  bool is_sensitive = 4;
+  bool is_sensitive = 5;
   // True if the configuration is read-only.
-  bool is_read_only = 5;
+  bool is_read_only = 6;
 }
