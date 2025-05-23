@@ -16,8 +16,8 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
-import "buf/stream/kafks/v1beta1/group_state.proto";
-import "buf/stream/kafks/v1beta1/group_type.proto";
+import "buf/stream/kafka/v1beta1/group_state.proto";
+import "buf/stream/kafka/v1beta1/group_type.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
@@ -36,7 +36,7 @@ message ConsumerGroup {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The id of the Cluster that contains the ConsumerGroup.
+  // The ID of the Cluster that contains the ConsumerGroup.
   string cluster_id = 2 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
@@ -52,7 +52,7 @@ message ConsumerGroup {
     (buf.validate.field).string.max_len = 249,
     // TODO: What are valid classpaths?
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9.]*$"
-  ]
+  ];
   // The group state.
   GroupState group_state = 5 [
     (buf.validate.field).required = true,

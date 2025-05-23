@@ -61,9 +61,7 @@ message GetConsumerRequest {
 
 message GetConsumerResponse {
   // The retreived Consumer.
-  Consumer consumer = 1 [
-    (buf.validate.field).required = true
-  ];
+  Consumer consumer = 1 [(buf.validate.field).required = true];
 }
 
 message GetConsumersRequest {
@@ -91,7 +89,7 @@ message GetConsumersRequest {
   // The Consumers to request.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250,
+    (buf.validate.field).repeated.max_items = 250
   ];
 }
 

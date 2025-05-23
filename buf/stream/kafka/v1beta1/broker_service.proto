@@ -17,7 +17,6 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/stream/kafka/v1beta1/broker.proto";
-import "buf/stream/kafka/v1beta1/property.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
@@ -69,7 +68,7 @@ message GetBrokersRequest {
   // The the Brokers to request.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250,
+    (buf.validate.field).repeated.max_items = 250
   ];
 }
 

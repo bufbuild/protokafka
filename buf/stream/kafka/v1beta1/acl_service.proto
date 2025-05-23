@@ -67,33 +67,19 @@ message ListACLsRequest {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The ACL resource type to limit to.
-  ResourceType resource_type = 4 [
-    (buf.validate.field).enum.defined_only = true
-  ];
+  ResourceType resource_type = 4 [(buf.validate.field).enum.defined_only = true];
   // The ACL resource name to limit to.
-  string resource_name = 5 [
-    (buf.validate.field).string.max_len = 249
-  ];
+  string resource_name = 5 [(buf.validate.field).string.max_len = 249];
   // The ACL pattern type to limit to.
-  PatternType pattern_type = 6 [
-    (buf.validate.field).enum.defined_only = true
-  ];
+  PatternType pattern_type = 6 [(buf.validate.field).enum.defined_only = true];
   // The ACL principal to limit to.
-  string principal = 7 [
-    (buf.validate.field).string.max_len = 249
-  ];
+  string principal = 7 [(buf.validate.field).string.max_len = 249];
   // The ACL host, or "*" for all hosts.
-  string host = 8 [
-    (buf.validate.field).string.max_len = 249
-  ];
+  string host = 8 [(buf.validate.field).string.max_len = 249];
   // The ACL operation to limit to.
-  ACLOperation operation = 9 [
-    (buf.validate.field).enum.defined_only = true
-  ];
+  ACLOperation operation = 9 [(buf.validate.field).enum.defined_only = true];
   // The ACL permission to limit to.
-  ACLPermission permission = 10 [
-    (buf.validate.field).enum.defined_only = true
-  ];
+  ACLPermission permission = 10 [(buf.validate.field).enum.defined_only = true];
 }
 
 message ListACLsResponse {
@@ -102,9 +88,7 @@ message ListACLsResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed ACLs.
-  repeated ACL acls = 2 [
-    (buf.validate.field).repeated.max_items = 250
-  ];
+  repeated ACL acls = 2 [(buf.validate.field).repeated.max_items = 250];
 }
 
 message CreateACLRequest {
@@ -147,7 +131,7 @@ message CreateACLRequest {
   // The ACL permission.
   ACLPermission permission = 8 [
     (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
+    (buf.validate.field).enum.defined_only = true,
     // ACL_PERMISSION_ANY is only a valid filter.
     //
     // TODO: Should ACL_PERMISSION_ANY just be removed?
@@ -202,7 +186,7 @@ message CreateACLsRequest {
     // The ACL permission.
     ACLPermission permission = 8 [
       (buf.validate.field).required = true,
-      (buf.validate.field).enum.defined_only = true
+      (buf.validate.field).enum.defined_only = true,
       // ACL_PERMISSION_ANY is only a valid filter.
       //
       // TODO: Should ACL_PERMISSION_ANY just be removed?
@@ -239,9 +223,7 @@ message DeleteACLRequest {
   // The ACL resource name.
   //
   // Optional for deletes.
-  string resource_name = 3 [
-    (buf.validate.field).string.max_len = 249
-  ];
+  string resource_name = 3 [(buf.validate.field).string.max_len = 249];
   // The ACL pattern type.
   PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
@@ -250,15 +232,11 @@ message DeleteACLRequest {
   // The ACL principal.
   //
   // Optional for deletes
-  string principal = 5 [
-    (buf.validate.field).string.max_len = 249
-  ];
+  string principal = 5 [(buf.validate.field).string.max_len = 249];
   // The ACL host, or "*" for all hosts.
   //
   // Optional for deletes
-  string host = 6 [
-    (buf.validate.field).string.max_len = 249
-  ];
+  string host = 6 [(buf.validate.field).string.max_len = 249];
   // The ACL operation.
   ACLOperation operation = 7 [
     (buf.validate.field).required = true,
@@ -290,9 +268,7 @@ message DeleteACLsRequest {
     // The ACL resource name.
     //
     // Optional for deletes.
-    string resource_name = 3 [
-      (buf.validate.field).string.max_len = 249
-    ];
+    string resource_name = 3 [(buf.validate.field).string.max_len = 249];
     // The ACL pattern type.
     PatternType pattern_type = 4 [
       (buf.validate.field).required = true,
@@ -301,15 +277,11 @@ message DeleteACLsRequest {
     // The ACL principal.
     //
     // Optional for deletes.
-    string principal = 5 [
-      (buf.validate.field).string.max_len = 249
-    ];
+    string principal = 5 [(buf.validate.field).string.max_len = 249];
     // The ACL host, or "*" for all hosts.
     //
     // Optional for deletes.
-    string host = 6 [
-      (buf.validate.field).string.max_len = 249
-    ];
+    string host = 6 [(buf.validate.field).string.max_len = 249];
     // The ACL operation.
     ACLOperation operation = 7 [
       (buf.validate.field).required = true,
