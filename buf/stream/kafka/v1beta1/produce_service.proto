@@ -1,0 +1,162 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/produced_offset.proto";
+import "buf/stream/kafka/v1beta1/produced_offset_info.proto";
+import "buf/stream/kafka/v1beta1/produced_record.proto";
+import "buf/stream/kafka/v1beta1/produced_record_info.proto";
+import "buf/stream/kafka/v1beta1/transaction_operation.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// Produce records or offset updates.
+service ProduceService {
+  // Produce a single record.
+  //
+  // Cannot be used with transactions.
+  rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);
+  // Produce a single offset update.
+  //
+  // Cannot be used with transactions.
+  rpc ProduceOffset(ProduceOffsetRequest) returns (ProduceOffsetResponse);
+  // Produce a set of records and offset updates.
+  //
+  // Can be used with transactions. Setting a transactional_id will result in producer idempotency,
+  // atomicity, and the transaction being committed upon successful request, or aborted otherwise.
+  rpc ProduceBatch(ProduceBatchRequest) returns (ProduceBatchResponse);
+  // Stream a set of records, offset updates, and transaction operations.
+  //
+  // Can be used with transactions. Setting a transactional_id will result in producer idempotency
+  // and atomicity.
+  rpc ProduceStream(stream ProduceStreamRequest) returns (stream ProduceStreamResponse);
+}
+
+message ProduceRecordRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The record to produce.
+  ProducedRecord produced_record = 2 [(buf.validate.field).required = true];
+}
+
+message ProduceRecordResponse {
+  // Information on the produced Record.
+  ProducedRecordInfo produced_record_info = 1 [(buf.validate.field).required = true];
+}
+
+message ProduceOffsetRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The offset to update.
+  ProducedOffset produced_offset = 2 [(buf.validate.field).required = true];
+}
+
+message ProduceOffsetResponse {
+  // Information on the produced offset update.
+  ProducedOffsetInfo produced_offset_info = 1 [(buf.validate.field).required = true];
+}
+
+message ProduceBatchRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The transactional ID to use.
+  //
+  // Optional.
+  //
+  // Setting this will result in producer idempotency, atomicity, and the transaction
+  // being committed upon successful request, or aborted otherwise.
+  string transactional_id = 2 [
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The records to produce.
+  repeated ProducedRecord produced_records = 3;
+  // The offsets to update.
+  //
+  // These will be updated after all records are produced.
+  repeated ProducedOffset produced_offsets = 4;
+}
+
+message ProduceBatchResponse {
+  // Information on the produced records in the same order as requested.
+  repeated ProducedRecordInfo produced_record_info = 1;
+  // Information on the offset updates in the same order as requested.
+  repeated ProducedOffsetInfo produced_offset_info = 2;
+}
+
+message ProduceStreamRequest {
+  option (buf.validate.message).cel = {
+    id: "buf.stream.kafka.v1beta1.ProduceStreamRequest.transactional_id_transaction_operation"
+    expression: "has(this.transactional_id) || !has(this.transaction_operation)"
+    message: "transactional_id must be present if transaction_operation is present"
+  };
+
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The transactional ID to use.
+  //
+  // Optional.
+  //
+  // Setting this will result in producer idempotency and atomicity.
+  //
+  // This must always be the same value for every call within one stream.
+  string transactional_id = 2 [
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The operation to perform.
+  oneof operation {
+    option (buf.validate.oneof).required = true;
+    // The Record to produce.
+    ProducedRecord produced_records = 3;
+    // The offset to update.
+    ProducedOffset produced_offsets = 4;
+    // The transaction operation to perform.
+    //
+    // Can only be set if transaction_id is set.
+    TransactionOperation transaction_operation = 5 [(buf.validate.field).enum.defined_only = true];
+  }
+}
+
+message ProduceStreamResponse {
+  // Information on the operation.
+  //
+  // Ohly set if a record was produced or an offset was updated.
+  oneof operation_info {
+    // Information on the produced Record.
+    ProducedRecordInfo produced_record_info = 1;
+    // Information on the offset updates.
+    ProducedOffsetInfo produced_offset_info = 2;
+  }
+}

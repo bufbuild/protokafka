@@ -1,0 +1,57 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/partition_strategy.proto";
+import "buf/stream/kafka/v1beta1/record.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// A single produced Record.
+//
+// This is used in various Produce.* RPCs, both singlular and batch. It does not
+// directly include a cluster ID. The specific RPC request message should include
+// a cluster ID.
+message ProducedRecord {
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // Information on how to choose what partition to produce the record to.
+  //
+  // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
+  oneof partition {
+    // The PartitionStrategy to use.
+    PartitionStrategy partition_strategy = 4 [(buf.validate.field).enum.defined_only = true];
+    // A specific Partition ID to use.
+    int32 partition_id = 5 [
+      (buf.validate.field).int32.gte = 0,
+      (buf.validate.field).int32.lte = 65536
+    ];
+  }
+  // The Record to produce.
+  Record record = 6 [(buf.validate.field).required = true];
+}

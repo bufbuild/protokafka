@@ -27,7 +27,10 @@ message Partition {
   // This ID will be between 0 and (num_partitions - 1).
   //
   // Unique within a given Topic.
-  int32 id = 1 [(buf.validate.field).int32.gte = 0];
+  int32 id = 1 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
   // The ID of the Cluster that contains the Partition.
   string cluster_id = 2 [
     (buf.validate.field).string.min_len = 1,
