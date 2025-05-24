@@ -59,8 +59,9 @@ message ProduceRecordRequest {
   }
   // The Record to produce.
   Record record = 6 [(buf.validate.field).required = true];
-  // The transactional ID, if this should be done within a transaction.
-  string transactional_id = 7 [(buf.validate.field).string.uuid = true];
+
+  // Where do I think I am?
+  uint64 sequence = 8;
 }
 
 message ProduceRecordResponse {
@@ -108,8 +109,9 @@ message ProduceRecordsRequest {
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
-  // The transactional ID, if this should be done within a transaction.
-  string transactional_id = 2 [(buf.validate.field).string.uuid = true];
+
+  optional int64 producer_id = 2 [(buf.validate.field).int64.gte = 0];
+  optional int32 producer_epoch = 3;
 }
 
 message ProduceRecordsResponse {
@@ -146,6 +148,8 @@ message StreamProduceRecordsRequest {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
   }
+
+
   // Information on how to choose what partition to write to.
   //
   // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
@@ -155,8 +159,84 @@ message StreamProduceRecordsRequest {
     // A specific Partition ID to use.
     uint32 partition_id = 5 [(buf.validate.field).uint32.lte = 65536];
   }
-  // The Record to produce.
-  Record record = 6 [(buf.validate.field).required = true];
+  oneof operation {
+    option (buf.validate.field).oneof.required = true;
+
+    // The Record to produce.
+    Record record = 6;
+    uint64 offset = 7;
+  }
+
+  // The transactional ID, if this should be done within a transaction.
+  string transactional_id = 7 [(buf.validate.field).string.uuid = true];
+}
+
+message CommitOffsetRequest {
+  // The ID of the Cluster the Topic belongs to.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // Information on how to choose what partition to write to.
+  //
+  // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
+  oneof partition {
+    // The PartitionInfo to use.
+    PartitionInfo partition_info = 4;
+    // A specific Partition ID to use.
+    uint32 partition_id = 5 [(buf.validate.field).uint32.lte = 65536];
+  }
+
+  // This is bullshit, here's the deal:
+  //
+  // - For producing records, not knowing the partition is fine, we can use PartitionStrategy.
+  // - For producing offset updates, we either:
+  //   - Need to know the partition, ie partition_id
+  //   - Need to be using PARTITION_STRATEGY_HASH *and* have the record key (so we
+  //     can determine server-side deterministically what partition to go to)
+  //
+  // Specifically, ROUND_ROBIN, RANDOM do not work for offset updates.
+  //
+  // For offset updates, we also need the consumer group ID.
+  //
+  // I also need to be able to do the operation "commit" or "abort".
+  //
+  // Commit operation could just have a set of offset updates that it commits.
+  //
+  // If you had a unary BatchProduce, you could have list<Record>, list<OffsetUpdate>, and then commit, all done in one shot. You would do the records first, and then the offset updates.
+  //
+  // You may just produce a Record, you may just produce an Offset Update
+
+  message PartitionInfo {
+    // The PartitionStrategy to use.
+    PartitionStrategy partition_strategy = 1 [(buf.validate.field).enum.defined_only = true];
+    bytes record_key = 2;
+  }
+
+  bytes key = 6;
+
+  oneof operation {
+    option (buf.validate.field).oneof.required = true;
+
+    // The Record to produce.
+    Record record = 6;
+    uint64 offset = 7;
+
+  }
+
   // The transactional ID, if this should be done within a transaction.
   string transactional_id = 7 [(buf.validate.field).string.uuid = true];
 }

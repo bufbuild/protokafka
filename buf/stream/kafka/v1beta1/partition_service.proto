@@ -59,7 +59,7 @@ message GetPartitionRequest {
     ];
   }
   // The ID of the Partition.
-  uint32 partition_id = 4;
+  int32 partition_id = 4 [(buf.validate.field).int32.gte = 0];
 }
 
 message GetPartitionResponse {
@@ -89,7 +89,7 @@ message GetPartitionsRequest {
       ];
     }
     // The ID of the Partition.
-    uint32 partition_id = 4;
+    int32 partition_id = 4 [(buf.validate.field).int32.gte = 0];
   }
   // The Partitions to request.
   repeated Value values = 1 [
