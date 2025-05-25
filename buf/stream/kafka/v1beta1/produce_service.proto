@@ -16,10 +16,12 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
+import "buf/stream/kafka/v1beta1/partition_strategy.proto";
 import "buf/stream/kafka/v1beta1/produced_offset.proto";
 import "buf/stream/kafka/v1beta1/produced_offset_info.proto";
 import "buf/stream/kafka/v1beta1/produced_record.proto";
 import "buf/stream/kafka/v1beta1/produced_record_info.proto";
+import "buf/stream/kafka/v1beta1/record.proto";
 import "buf/stream/kafka/v1beta1/transaction_operation.proto";
 import "buf/validate/validate.proto";
 
@@ -27,6 +29,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // Produce records or offset updates.
 service ProduceService {
+  rpc InitProducer(InitProducerRequest) returns (InitProducerResponse);
   // Produce a single record.
   //
   // Cannot be used with transactions.
@@ -47,36 +50,153 @@ service ProduceService {
   rpc ProduceStream(stream ProduceStreamRequest) returns (stream ProduceStreamResponse);
 }
 
-message ProduceRecordRequest {
+message InitProducerRequest {
   // The ID of the Cluster.
   string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The record to produce.
-  ProducedRecord produced_record = 2 [(buf.validate.field).required = true];
+  // The transactional ID to use.
+  //
+  // Optional.
+  string transactional_id = 2 [
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+}
+
+message InitProducerResponse {
+  // The producer ID.
+  //
+  // Provided by the server.
+  int64 producer_id = 1 [(buf.validate.field).int64.gte = 0];
+  // The producer epoch.
+  //
+  // Provided by the server.
+  int32 producer_epoch = 2;
+}
+
+message ProduceRecordRequest {
+  option (buf.validate.message).cel = {
+    id: "buf.stream.kafka.v1beta1.ProduceRecordRequest.partition_strategy_idempotent_producer_info"
+    expression: "!has(this.partition_strategy) || !has(this.idempotent_producer_info)"
+    message: "partition_strategy cannot be present if idempotent_producer_info is present"
+  };
+
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // Information on how to choose what partition to produce the record to.
+  //
+  // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
+  oneof partition {
+    // The PartitionStrategy to use.
+    PartitionStrategy partition_strategy = 4 [(buf.validate.field).enum.defined_only = true];
+    // A specific Partition ID to use.
+    int32 partition_id = 5 [
+      (buf.validate.field).int32.gte = 0,
+      (buf.validate.field).int32.lte = 65536
+    ];
+  }
+
+  // The Record to produce.
+  Record record = 6 [(buf.validate.field).required = true];
+  // Information required for idempotency.
+  IdempotentProducerInfo idempotent_producer_info = 7;
 }
 
 message ProduceRecordResponse {
-  // Information on the produced Record.
-  ProducedRecordInfo produced_record_info = 1 [(buf.validate.field).required = true];
+  // The ID of the Partition that the Record was written to.
+  int32 partition_id = 1 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
+  // The offset of the Record.
+  uint64 offset = 2;
 }
 
 message ProduceOffsetRequest {
+  // A pair of a PartitionStrategy and a Record key.
+  //
+  // This is used in the partition oneof.
+  message PartitionStrategyRecordKey {
+    // The PartitionStrategy to use.
+    //
+    // Currently, the only valid value for offset updates is PARTITION_STRATEGY_HASH.
+    PartitionStrategy partition_strategy = 1 [
+      (buf.validate.field).enum.defined_only = true,
+      (buf.validate.field).enum.in = 2
+    ];
+    // The key of the record that resulted in the offset update.
+    //
+    // TODO: Is this right?
+    bytes record_key = 2 [(buf.validate.field).required = true];
+  }
+
   // The ID of the Cluster.
   string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The offset to update.
-  ProducedOffset produced_offset = 2 [(buf.validate.field).required = true];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // Information on how to choose what partition to update the offset for.
+  //
+  // Must be set.
+  oneof partition {
+    option (buf.validate.oneof).required = true;
+
+    // The PartitionStrategyRecordKey to use.
+    PartitionStrategyRecordKey partition_strategy_record_key = 4;
+    // A specific Partition ID to use.
+    int32 partition_id = 5 [
+      (buf.validate.field).int32.gte = 0,
+      (buf.validate.field).int32.lte = 65536
+    ];
+  }
+  // The ID of the ConsumerGroup to update the offset for.
+  string consumer_group_id = 6 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The new offset value.
+  uint64 offset = 7;
 }
 
 message ProduceOffsetResponse {
-  // Information on the produced offset update.
-  ProducedOffsetInfo produced_offset_info = 1 [(buf.validate.field).required = true];
+  // The ID of the Partition that the offset update was performed for.
+  int32 partition_id = 1 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
 }
 
 message ProduceBatchRequest {
@@ -102,6 +222,12 @@ message ProduceBatchRequest {
   //
   // These will be updated after all records are produced.
   repeated ProducedOffset produced_offsets = 4;
+  // The base sequence number for the first Record. Subsequent sequence numbers
+  // are sequential.
+  //
+  // If unset, no idempotency guarantees can be made, however atomicity will still
+  // work if a transactional_id is provided.
+  optional int32 sequence = 7 [(buf.validate.field).int32.gte = 0];
 }
 
 message ProduceBatchResponse {
@@ -159,4 +285,29 @@ message ProduceStreamResponse {
     // Information on the offset updates.
     ProducedOffsetInfo produced_offset_info = 2;
   }
+}
+
+// Information required for idempotent production.
+//
+// If not present, no idempotency guarantees can be made, however atomicity will still
+// work if a transactional_id is provided.
+//
+// Idempotency cannot be used with server-side PartitionStrategies.
+message IdempotentProducerInfo {
+  // The producer ID.
+  //
+  // Provided by the server.
+  int64 producer_id = 1 [(buf.validate.field).int64.gte = 0];
+  // The producer epoch.
+  //
+  // Provided by the server.
+  int32 producer_epoch = 2;
+  // The sequence number for the next Record.
+  //
+  // For ProduceRecord, this is the sequence number for the single Record.
+  // For ProduceBatch, this is the sequence number for the first Record in the batch.
+  // For ProduceStream, this is the sequence number for the current Record, however this
+  // only needs to be set for the first time a Record is produced to a given partition within
+  // the stream.
+  int32 sequence = 7 [(buf.validate.field).int32.gte = 0];
 }
