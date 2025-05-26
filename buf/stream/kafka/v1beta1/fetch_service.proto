@@ -1,0 +1,129 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/record.proto";
+import "buf/stream/kafka/v1beta1/record_location.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// Fetch records.
+service FetchService {
+  rpc FetchRecord(FetchRecordRequest) returns (FetchRecordResponse);
+  rpc FetchRecords(FetchRecordsRequest) returns (FetchRecordsResponse);
+  //rpc JoinConsumerGroup(JoinConsumerGroupRequest) returns (JoinConsumerGroupResponse);
+}
+
+message FetchRecordRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The Partition ID to use.
+  int32 partition_id = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
+  // The key to use to fetch.
+  oneof by {
+    option (buf.validate.oneof).required = true;
+    // The specific offset.
+    int64 offset = 5 [(buf.validate.field).int64.gte = 0];
+    // Get the next record after this timestamp.
+    google.protobuf.Timestamp timestamp = 6;
+    // Get the record at the given location.
+    RecordLocation record_location = 7;
+  }
+}
+
+message FetchRecordResponse {
+  // The fetched Record.
+  Record record = 1 [(buf.validate.field).required = true];
+}
+
+message FetchRecordsRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The Partition ID to use.
+  int32 partition_id = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
+  // The key to use to fetch.
+  oneof by {
+    option (buf.validate.oneof).required = true;
+    // The specific offset.
+    int64 offset = 5 [(buf.validate.field).int64.gte = 0];
+    // Get the next record after this timestamp.
+    google.protobuf.Timestamp timestamp = 6;
+    // Get the record at the given location.
+    RecordLocation record_location = 7;
+  }
+
+  // Options to specify what records to return.
+  //
+  // All options are just suggestions.
+  //
+  // If none are specified, the server will choose how many Records to return.
+
+  // The maximum amount of time to wait for a new Record.
+  google.protobuf.Duration max_wait = 8;
+  // The maximum number of bytes to return in the response.
+  uint32 max_bytes = 9;
+  // The minimum number of bytes to return in the response.
+  uint32 min_bytes = 10;
+}
+
+message FetchRecordsResponse {
+  // The fetched Records.
+  //
+  // All Records will have timestamps and offsets.
+  repeated Record records = 1;
+}
