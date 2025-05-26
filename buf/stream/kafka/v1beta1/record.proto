@@ -1,0 +1,57 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// An individual record that is consumed or produced.
+message Record {
+  // A Record header.
+  message Header {
+    // The header key.
+    string key = 1 [(buf.validate.field).required = true];
+    // The header value.
+    bytes value = 2 [(buf.validate.field).required = true];
+  }
+
+  // The headers for the Record.
+  repeated Header headers = 1 [(buf.validate.field).repeated.max_items = 4096];
+  // The key for the Record.
+  bytes key = 2 [(buf.validate.field).required = true];
+  // The value for the Record.
+  bytes value = 3 [(buf.validate.field).required = true];
+  // The time at which the Record should be considered to be produced.
+  //
+  // Optional in production, but required when returned from consume.
+  //
+  // If not specified, Kafka will provide a timestamp.
+  //
+  // If the topic is configured via message.timestamp.type to use LogAppendTime for
+  // Records, then this given timestamp will be ignored.
+  // TODO: Should we split Record into ProduceRecord and ConsumeRecord?
+  google.protobuf.Timestamp timestamp = 4;
+
+  // The offset of the Record when fetched.
+  //
+  // This should never be set by producers. This will only be returned when consuming.
+  // TODO: Should we split Record into ProduceRecord and ConsumeRecord, or just use
+  // protovalidate to validate that producers do not set this field?
+  int64 offset = 5 [(buf.validate.field).int64.gte = 0];
+}

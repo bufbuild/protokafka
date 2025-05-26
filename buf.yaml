@@ -5,7 +5,6 @@ deps:
 lint:
   use:
     - STANDARD
-    - UNARY_RPC
   disallow_comment_ignores: true
 breaking:
   use:

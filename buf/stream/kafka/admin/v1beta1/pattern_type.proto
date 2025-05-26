@@ -14,10 +14,17 @@
 
 syntax = "proto3";
 
-package buf.stream.topic.v1beta1;
+package buf.stream.kafka.admin.v1beta1;
 
-//import "buf/validate/validate.proto";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/admin/v1beta1";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/topic/v1beta1";
-
-service TopicService {}
+// A type of pattern to match the resource name on.
+enum PatternType {
+  PATTERN_TYPE_UNSPECIFIED = 0;
+  // TODO: See PatternType in Kafka, this cannot be used?
+  PATTERN_TYPE_ANY = 1;
+  // TODO: See PatternType in Kafka, this cannot be used?
+  PATTERN_TYPE_MATCH = 2;
+  PATTERN_TYPE_LITERAL = 3;
+  PATTERN_TYPE_PREFIXED = 4;
+}

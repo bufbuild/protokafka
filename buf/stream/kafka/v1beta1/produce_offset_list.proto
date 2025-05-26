@@ -1,0 +1,49 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/partition_offset.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+message ProduceOffsetList {
+  // The ID of the ConsumerGroup to update the offset for.
+  string consumer_group_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The generation number of the ConsumerGroup.
+  optional int32 generation = 2 [(buf.validate.field).int32.gte = 0];
+  // The ID of the Consumer to update the offset for.
+  //
+  // Optional. If you are a member of the ConsumerGroup, you should always
+  // set this ID and the generation number. If you are on an i.e. administrative
+  // console, it is OK to omit this.
+  //
+  // TODO: Rename to member_id? Based off admin API considerations
+  string consumer_id = 3 [
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The partitions and their offsets.
+  repeated PartitionOffset partition_offsets = 4 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+}
