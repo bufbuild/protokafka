@@ -213,27 +213,33 @@ message ProduceBatchRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // Information required for idempotency.
-  ProducerInfo producer_info = 2;
-  // The records to produce.
-  //repeated ProducedRecord produced_records = 3;
+  // Information required to perform this operation using the transactions API.
+  //
+  // If transactional_id is specified, atomicity is guaranteed but not idempotency.
+  //
+  // If producer_info is specified, idempotency is guaranteed, but atomicity is
+  // only guaranteed if the ProducerInfo was created via a GetProducerInfo call
+  // that included a transactional_id.
+  //
+  // This only needs to be specified on the first message of the stream.
+  oneof transaction_info {
+    // The transactional ID to use.
+    string transactional_id = 2 [
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // Information required for idempotency.
+    ProducerInfo producer_info = 3;
+  }
+  // The Records to produce.
+  repeated ProduceRecordList produce_record_list = 4;
   // The offsets to update.
-  //
-  // These will be updated after all records are produced.
-  //repeated ProducedOffset produced_offsets = 4;
-  // The base sequence number for the first Record. Subsequent sequence numbers
-  // are sequential.
-  //
-  // If unset, no idempotency guarantees can be made, however atomicity will still
-  // work if a transactional_id is provided.
-  optional int32 sequence = 7 [(buf.validate.field).int32.gte = 0];
+  repeated ProduceOffsetList produce_offset_list = 5;
 }
 
 message ProduceBatchResponse {
-  // Information on the produced records in the same order as requested.
-  //repeated ProducedRecordInfo produced_record_info = 1;
-  // Information on the offset updates in the same order as requested.
-  //repeated ProducedOffsetInfo produced_offset_info = 2;
+  // The results of any Records that were produced.
+  repeated ProduceRecordResult produce_record_results = 1;
 }
 
 message ProduceStreamRequest {

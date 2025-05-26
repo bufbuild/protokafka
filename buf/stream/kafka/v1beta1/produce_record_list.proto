@@ -24,6 +24,12 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // A list of Records to produce for a given Topic and Partition or PartitionStrategy.
 message ProduceRecordList {
+  option (buf.validate.message).cel = {
+    id: "buf.stream.kafka.v1beta1.ProduceRecordList.partition_id_sequence"
+    expression: "!has(this.sequence) || has(this.partition_id)"
+    message: "partition_id must be present if sequence is present"
+  };
+
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -53,4 +59,11 @@ message ProduceRecordList {
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];
+  // If unset, no idempotency guarantees can be made, however atomicity will still
+  // work if a transactional_id was provided.
+  //
+  // If set, a partition_id must be explicitly set, and partition_strategy cannot be used.
+  //
+  // If set as part of a stream, all stream requests must either include this or not include this.
+  optional int32 sequence = 7 [(buf.validate.field).int32.gte = 0];
 }
