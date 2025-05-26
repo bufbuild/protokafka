@@ -29,7 +29,6 @@ service FetchService {
   rpc FetchRecord(FetchRecordRequest) returns (FetchRecordResponse);
   rpc FetchRecords(FetchRecordsRequest) returns (FetchRecordsResponse);
   rpc FetchStream(FetchStreamRequest) returns (stream FetchStreamResponse);
-  //rpc JoinConsumerGroup(JoinConsumerGroupRequest) returns (JoinConsumerGroupResponse);
 }
 
 message FetchRecordRequest {
