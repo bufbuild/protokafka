@@ -28,6 +28,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 service FetchService {
   rpc FetchRecord(FetchRecordRequest) returns (FetchRecordResponse);
   rpc FetchRecords(FetchRecordsRequest) returns (FetchRecordsResponse);
+  rpc FetchStream(FetchStreamRequest) returns (stream FetchStreamResponse);
   //rpc JoinConsumerGroup(JoinConsumerGroupRequest) returns (JoinConsumerGroupResponse);
 }
 
@@ -126,4 +127,67 @@ message FetchRecordsResponse {
   //
   // All Records will have timestamps and offsets.
   repeated Record records = 1;
+  // The next offset for the given Topic and Partition.
+  int64 next_offset = 2 [(buf.validate.field).int64.gte = 0];
+}
+
+message FetchStreamRequest {
+  // The reference to the Topic, either an ID or a name.
+  message TopicRef {
+    oneof value {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+  }
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The Topics to fetch.
+  repeated TopicRef topic_refs = 2 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
+  // The ID of the ConsumerGroup to fetch for.
+  string consumer_group_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+}
+
+message FetchStreamResponse {
+  // The ID of the Topic.
+  string topic_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  // The name of the Topic.
+  string topic_name = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The Partition ID fetched.
+  int32 partition_id = 3 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
+  // The fetched Records.
+  //
+  // All Records will have timestamps and offsets.
+  //
+  // Can be empty (but next_offset present) if an aborted transaction occurs.
+  repeated Record records = 4;
+  // The next offset for the given Topic and Partition.
+  int64 next_offset = 5 [(buf.validate.field).int64.gte = 0];
 }
