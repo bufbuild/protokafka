@@ -17,10 +17,7 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/stream/kafka/v1beta1/partition_strategy.proto";
-import "buf/stream/kafka/v1beta1/produced_offset.proto";
-import "buf/stream/kafka/v1beta1/produced_offset_info.proto";
-import "buf/stream/kafka/v1beta1/produced_record.proto";
-import "buf/stream/kafka/v1beta1/produced_record_info.proto";
+import "buf/stream/kafka/v1beta1/produce_record_result.proto";
 import "buf/stream/kafka/v1beta1/producer_info.proto";
 import "buf/stream/kafka/v1beta1/record.proto";
 import "buf/stream/kafka/v1beta1/transaction_operation.proto";
@@ -207,20 +204,6 @@ message ProduceOffsetRequest {
 
 message ProduceOffsetResponse {}
 
-message ProduceBatchRequest2 {
-  // The ID of the Cluster.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
-  // Information required for idempotency.
-  ProducerInfo producer_info = 2;
-
-  // map<topic, map<partition, (sequence, list<record>)>>
-  // map<consumer_group, map<topic, map<partition, offset>>>
-}
-
 message ProduceBatchRequest {
   // The ID of the Cluster.
   string cluster_id = 1 [
@@ -231,11 +214,11 @@ message ProduceBatchRequest {
   // Information required for idempotency.
   ProducerInfo producer_info = 2;
   // The records to produce.
-  repeated ProducedRecord produced_records = 3;
+  //repeated ProducedRecord produced_records = 3;
   // The offsets to update.
   //
   // These will be updated after all records are produced.
-  repeated ProducedOffset produced_offsets = 4;
+  //repeated ProducedOffset produced_offsets = 4;
   // The base sequence number for the first Record. Subsequent sequence numbers
   // are sequential.
   //
@@ -246,9 +229,9 @@ message ProduceBatchRequest {
 
 message ProduceBatchResponse {
   // Information on the produced records in the same order as requested.
-  repeated ProducedRecordInfo produced_record_info = 1;
+  //repeated ProducedRecordInfo produced_record_info = 1;
   // Information on the offset updates in the same order as requested.
-  repeated ProducedOffsetInfo produced_offset_info = 2;
+  //repeated ProducedOffsetInfo produced_offset_info = 2;
 }
 
 message ProduceStreamRequest {
@@ -389,12 +372,12 @@ message ProduceStreamResponse {
   // Information on the operation.
   //
   // Ohly set if a record was produced or an offset was updated.
-  oneof operation_info {
-    // Information on the produced Record.
-    ProducedRecordInfo produced_record_info = 1;
-    // Information on the offset updates.
-    ProducedOffsetInfo produced_offset_info = 2;
-  }
+  //oneof operation_info {
+  // Information on the produced Record.
+  //ProducedRecordInfo produced_record_info = 1;
+  // Information on the offset updates.
+  //ProducedOffsetInfo produced_offset_info = 2;
+  //}
 }
 
 // TODO: int32 sequence

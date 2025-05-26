@@ -17,16 +17,25 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// Information on a single offset update.
+// Information on a single produced Record.
 //
 // Returned from RPCs.
-message ProducedOffsetInfo {
-  // The ID of the Partition that the offset update was performed for.
+message ProduceRecordResult {
+  // The ID of the Partition that the Record was written to.
   int32 partition_id = 1 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
+  // The offset of the Record.
+  int64 offset = 2 [(buf.validate.field).int64.gte = 0];
+  // The timestamp of the Record.
+  //
+  // If there was no timestamp specified on the Record, this will be the timestamp that
+  // the server picked for this Record. If the topic is configured via message.timestamp.type
+  // to use LogAppendTime for Records, then this will equal the log append time.
+  google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
 }
