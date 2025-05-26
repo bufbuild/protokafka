@@ -21,15 +21,20 @@ import "buf/stream/kafka/v1beta1/produced_offset.proto";
 import "buf/stream/kafka/v1beta1/produced_offset_info.proto";
 import "buf/stream/kafka/v1beta1/produced_record.proto";
 import "buf/stream/kafka/v1beta1/produced_record_info.proto";
+import "buf/stream/kafka/v1beta1/producer_info.proto";
 import "buf/stream/kafka/v1beta1/record.proto";
 import "buf/stream/kafka/v1beta1/transaction_operation.proto";
 import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 // Produce records or offset updates.
 service ProduceService {
-  rpc InitProducer(InitProducerRequest) returns (InitProducerResponse);
+  // GetProducerInfo gets a producer ID and epoch given a Cluster.
+  //
+  // This fences previous producers with the same transactional ID.
+  rpc GetProducerInfo(GetProducerInfoRequest) returns (GetProducerInfoResponse);
   // Produce a single record.
   //
   // Cannot be used with transactions.
@@ -50,7 +55,7 @@ service ProduceService {
   rpc ProduceStream(stream ProduceStreamRequest) returns (stream ProduceStreamResponse);
 }
 
-message InitProducerRequest {
+message GetProducerInfoRequest {
   // The ID of the Cluster.
   string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
@@ -64,24 +69,31 @@ message InitProducerRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
+  // Information previously used to identify the Producer, if any.
+  //
+  // Optional.
+  //
+  // This allows the Kafka protocol to seamlessly recreate a producer without error.
+  // If this is provided, you will not get a fencing error if the system expired
+  // the transaction. This allows us to distinguish between a fenced producer
+  // and an expired transaction.
+  ProducerInfo previous_producer_info = 3;
 }
 
-message InitProducerResponse {
-  // The producer ID.
-  //
-  // Provided by the server.
-  int64 producer_id = 1 [(buf.validate.field).int64.gte = 0];
-  // The producer epoch.
-  //
-  // Provided by the server.
-  int32 producer_epoch = 2;
+message GetProducerInfoResponse {
+  ProducerInfo producer_info = 1 [(buf.validate.field).required = true];
 }
 
 message ProduceRecordRequest {
   option (buf.validate.message).cel = {
-    id: "buf.stream.kafka.v1beta1.ProduceRecordRequest.partition_strategy_idempotent_producer_info"
-    expression: "!has(this.partition_strategy) || !has(this.idempotent_producer_info)"
-    message: "partition_strategy cannot be present if idempotent_producer_info is present"
+    id: "buf.stream.kafka.v1beta1.ProduceRecordRequest.partition_strategy_producer_info"
+    expression: "!has(this.partition_strategy) || !has(this.producer_info)"
+    message: "partition_strategy cannot be present if producer_info is present"
+  };
+  option (buf.validate.message).cel = {
+    id: "buf.stream.kafka.v1beta1.ProduceRecordRequest.producer_info_sequence"
+    expression: "!has(this.sequence) || !has(this.producer_info)"
+    message: "sequence cannot be present if producer_info is present"
   };
 
   // The ID of the Cluster.
@@ -118,7 +130,11 @@ message ProduceRecordRequest {
   // The Record to produce.
   Record record = 6 [(buf.validate.field).required = true];
   // Information required for idempotency.
-  IdempotentProducerInfo idempotent_producer_info = 7;
+  ProducerInfo producer_info = 7;
+  // The sequence number for the Record.
+  //
+  // ProducerInfo must be specified if this field is specified.
+  int32 sequence = 8 [(buf.validate.field).int32.gte = 0];
 }
 
 message ProduceRecordResponse {
@@ -128,7 +144,13 @@ message ProduceRecordResponse {
     (buf.validate.field).int32.lte = 65536
   ];
   // The offset of the Record.
-  uint64 offset = 2;
+  int64 offset = 2 [(buf.validate.field).int64.gte = 0];
+  // The timestamp of the Record.
+  //
+  // If there was no timestamp specified on the Record, this will be the timestamp that
+  // the server picked for this Record. If the topic is configured via message.timestamp.type
+  // to use LogAppendTime for Records, then this will equal the log append time.
+  google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
 }
 
 message ProduceOffsetRequest {
@@ -287,27 +309,9 @@ message ProduceStreamResponse {
   }
 }
 
-// Information required for idempotent production.
-//
-// If not present, no idempotency guarantees can be made, however atomicity will still
-// work if a transactional_id is provided.
-//
-// Idempotency cannot be used with server-side PartitionStrategies.
-message IdempotentProducerInfo {
-  // The producer ID.
-  //
-  // Provided by the server.
-  int64 producer_id = 1 [(buf.validate.field).int64.gte = 0];
-  // The producer epoch.
-  //
-  // Provided by the server.
-  int32 producer_epoch = 2;
-  // The sequence number for the next Record.
-  //
-  // For ProduceRecord, this is the sequence number for the single Record.
+
+// TODO: int32 sequence
   // For ProduceBatch, this is the sequence number for the first Record in the batch.
   // For ProduceStream, this is the sequence number for the current Record, however this
   // only needs to be set for the first time a Record is produced to a given partition within
   // the stream.
-  int32 sequence = 7 [(buf.validate.field).int32.gte = 0];
-}

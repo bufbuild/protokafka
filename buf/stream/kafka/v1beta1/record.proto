@@ -38,5 +38,20 @@ message Record {
   // The value for the Record.
   bytes value = 3 [(buf.validate.field).required = true];
   // The time at which the Record should be considered to be produced.
-  google.protobuf.Timestamp timestamp = 4 [(buf.validate.field).required = true];
+  //
+  // Optional in production, but required when returned from consume.
+  //
+  // If not specified, Kafka will provide a timestamp.
+  //
+  // If the topic is configured via message.timestamp.type to use LogAppendTime for
+  // Records, then this given timestamp will be ignored.
+  // TODO: Should we split Record into ProduceRecord and ConsumeRecord?
+  google.protobuf.Timestamp timestamp = 4;
+
+  // The offset of the Record when fetched.
+  //
+  // This should never be set by producers. This will only be returned when consuming.
+  // TODO: Should we split Record into ProduceRecord and ConsumeRecord, or just use
+  // protovalidate to validate that producers do not set this field?
+  int64 offset = 5 [(buf.validate.field).int64.gte = 0];
 }
