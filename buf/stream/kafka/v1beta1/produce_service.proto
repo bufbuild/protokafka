@@ -29,6 +29,10 @@ import "google/protobuf/timestamp.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 // Produce records or offset updates.
+//
+// TODO: Discuss getting rid of ProducerInfo and sequence entirely, and just using streams.
+// There's tradeoffs here: do we want to provide *really* the full power of the Kafka API,
+// or can we make a 1% tradeoff? Also unary.
 service ProduceService {
   // GetProducerInfo gets a producer ID and epoch given a Cluster.
   //
