@@ -14,12 +14,12 @@
 
 syntax = "proto3";
 
-package buf.stream.kafka.v1beta1;
+package buf.stream.kafka.admin.v1beta1;
 
-import "buf/stream/kafka/v1beta1/consumer_group.proto";
+import "buf/stream/kafka/admin/v1beta1/consumer_group.proto";
 import "buf/validate/validate.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/admin/v1beta1";
 
 // Operate on ConsumerGroups.
 service ConsumerGroupService {
