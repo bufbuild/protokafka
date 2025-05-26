@@ -24,6 +24,8 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 //
 // TODO: assignment, target_assignment, epoch, upgraded?
 // TODO instance_id/group_instance_id?
+//
+// TODO: member?
 message Consumer {
   // The ID of the Consumer.
   //

@@ -179,18 +179,47 @@ message ProduceOffsetRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // A specific Partition ID to use.
-  int32 partition_id = 5 [
+  // The ID of the Consumer to update the offset for.
+  //
+  // Optional. If you are a member of the ConsumerGroup, you should always
+  // set this ID and the generation number. If you are on an i.e. administrative
+  // console, it is OK to omit this.
+  string consumer_id = 5 [
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The generation number of the ConsumerGroup.
+  //
+  // TODO: This comes back from JoinConsumerGroup.
+  optional int32 generation = 6 [(buf.validate.field).int32.gte = 0];
+  // The specific Partition ID to use.
+  int32 partition_id = 7 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
   // The new offset value.
-  int64 offset = 6 [(buf.validate.field).int64.gte = 0];
+  int64 offset = 8 [(buf.validate.field).int64.gte = 0];
+  // Metadata to associate with the offset.
+  string metadata = 9 [(buf.validate.field).string.max_len = 249];
   // Information required for idempotency.
-  ProducerInfo producer_info = 7;
+  ProducerInfo producer_info = 10;
 }
 
 message ProduceOffsetResponse {}
+
+message ProduceBatchRequest2 {
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // Information required for idempotency.
+  ProducerInfo producer_info = 2;
+
+  // map<topic, map<partition, (sequence, list<record>)>>
+  // map<consumer_group, map<topic, map<partition, offset>>>
+}
 
 message ProduceBatchRequest {
   // The ID of the Cluster.
@@ -199,16 +228,8 @@ message ProduceBatchRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The transactional ID to use.
-  //
-  // Optional.
-  //
-  // Setting this will result in producer idempotency, atomicity, and the transaction
-  // being committed upon successful request, or aborted otherwise.
-  string transactional_id = 2 [
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  // Information required for idempotency.
+  ProducerInfo producer_info = 2;
   // The records to produce.
   repeated ProducedRecord produced_records = 3;
   // The offsets to update.
@@ -243,28 +264,124 @@ message ProduceStreamRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The transactional ID to use.
+
+  // Information required to perform this operation using the transactions API.
   //
-  // Optional.
+  // If transactional_id is specified, atomicity is guaranteed but not idempotency.
   //
-  // Setting this will result in producer idempotency and atomicity.
-  //
-  // This must always be the same value for every call within one stream.
-  string transactional_id = 2 [
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  // If producer_info is specified, idempotency is guaranteed, but atomicity is
+  // only guaranteed if the ProducerInfo was created via a GetProducerInfo call
+  // that included a transactional_id.
+  oneof transaction_info {
+    // The transactional ID to use.
+    string transactional_id = 2 [
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // Information required for idempotency.
+    ProducerInfo producer_info = 3;
+  }
+
+  // TODO: naming
+  // TODO: nesting
+  message ProduceRecords {
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+    // Information on how to choose what partition to produce the record to.
+    //
+    // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
+    oneof partition {
+      // The PartitionStrategy to use.
+      PartitionStrategy partition_strategy = 4 [(buf.validate.field).enum.defined_only = true];
+      // A specific Partition ID to use.
+      int32 partition_id = 5 [
+        (buf.validate.field).int32.gte = 0,
+        (buf.validate.field).int32.lte = 65536
+      ];
+    }
+    // The Records to produce.
+    repeated Record records = 6 [(buf.validate.field).required = true];
+  }
+
+  message ProduceOffsets {
+    message PartitionOffset {
+      // A specific Partition ID to use.
+      int32 partition_id = 1 [
+        (buf.validate.field).int32.gte = 0,
+        (buf.validate.field).int32.lte = 65536
+      ];
+      // The new offset value.
+      int64 offset = 2 [(buf.validate.field).int64.gte = 0];
+      // Metadata to associate with the offset.
+      string metadata = 3 [(buf.validate.field).string.max_len = 249];
+    }
+
+    // The ID of the Cluster.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+    // The ID of the ConsumerGroup to update the offset for.
+    string consumer_group_id = 4 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The ID of the Consumer to update the offset for.
+    //
+    // Optional. If you are a member of the ConsumerGroup, you should always
+    // set this ID and the generation number. If you are on an i.e. administrative
+    // console, it is OK to omit this.
+    string consumer_id = 5 [
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The generation number of the ConsumerGroup.
+    optional int32 generation = 6 [(buf.validate.field).int32.gte = 0];
+    // The partitions and their offsets.
+    repeated PartitionOffset partition_offsets = 7 [
+      (buf.validate.field).repeated.min_items = 1,
+      (buf.validate.field).repeated.max_items = 250
+    ];
+
+    // TODO: Need to define a JoinConsumerGroup in the FetchService. This is not
+    // part of the admin API ie not part of the ConsumerGroupService.
+  }
+
   // The operation to perform.
   oneof operation {
     option (buf.validate.oneof).required = true;
     // The Record to produce.
-    ProducedRecord produced_records = 3;
+    ProduceRecords produce_records = 4;
     // The offset to update.
-    ProducedOffset produced_offsets = 4;
+    ProduceOffsets produce_offsets = 5;
     // The transaction operation to perform.
     //
     // Can only be set if transaction_id is set.
-    TransactionOperation transaction_operation = 5 [(buf.validate.field).enum.defined_only = true];
+    TransactionOperation transaction_operation = 6 [(buf.validate.field).enum.defined_only = true];
   }
 }
 
