@@ -42,6 +42,7 @@ service ProduceService {
   // Produce a single offset update.
   //
   // Cannot be used with transactions.
+  // TODO: CommitOffset? UpdateOffset?
   rpc ProduceOffset(ProduceOffsetRequest) returns (ProduceOffsetResponse);
   // Produce a set of records and offset updates.
   //
@@ -154,23 +155,6 @@ message ProduceRecordResponse {
 }
 
 message ProduceOffsetRequest {
-  // A pair of a PartitionStrategy and a Record key.
-  //
-  // This is used in the partition oneof.
-  message PartitionStrategyRecordKey {
-    // The PartitionStrategy to use.
-    //
-    // Currently, the only valid value for offset updates is PARTITION_STRATEGY_HASH.
-    PartitionStrategy partition_strategy = 1 [
-      (buf.validate.field).enum.defined_only = true,
-      (buf.validate.field).enum.in = 2
-    ];
-    // The key of the record that resulted in the offset update.
-    //
-    // TODO: Is this right?
-    bytes record_key = 2 [(buf.validate.field).required = true];
-  }
-
   // The ID of the Cluster.
   string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
@@ -189,37 +173,24 @@ message ProduceOffsetRequest {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
   }
-  // Information on how to choose what partition to update the offset for.
-  //
-  // Must be set.
-  oneof partition {
-    option (buf.validate.oneof).required = true;
-
-    // The PartitionStrategyRecordKey to use.
-    PartitionStrategyRecordKey partition_strategy_record_key = 4;
-    // A specific Partition ID to use.
-    int32 partition_id = 5 [
-      (buf.validate.field).int32.gte = 0,
-      (buf.validate.field).int32.lte = 65536
-    ];
-  }
   // The ID of the ConsumerGroup to update the offset for.
-  string consumer_group_id = 6 [
+  string consumer_group_id = 4 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The new offset value.
-  uint64 offset = 7;
-}
-
-message ProduceOffsetResponse {
-  // The ID of the Partition that the offset update was performed for.
-  int32 partition_id = 1 [
+  // A specific Partition ID to use.
+  int32 partition_id = 5 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
+  // The new offset value.
+  int64 offset = 6 [(buf.validate.field).int64.gte = 0];
+  // Information required for idempotency.
+  ProducerInfo producer_info = 7;
 }
+
+message ProduceOffsetResponse {}
 
 message ProduceBatchRequest {
   // The ID of the Cluster.
@@ -309,9 +280,8 @@ message ProduceStreamResponse {
   }
 }
 
-
 // TODO: int32 sequence
-  // For ProduceBatch, this is the sequence number for the first Record in the batch.
-  // For ProduceStream, this is the sequence number for the current Record, however this
-  // only needs to be set for the first time a Record is produced to a given partition within
-  // the stream.
+// For ProduceBatch, this is the sequence number for the first Record in the batch.
+// For ProduceStream, this is the sequence number for the current Record, however this
+// only needs to be set for the first time a Record is produced to a given partition within
+// the stream.
