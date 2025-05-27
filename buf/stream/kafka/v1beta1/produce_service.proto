@@ -16,8 +16,8 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
+import "buf/stream/kafka/v1beta1/commit_offset_list.proto";
 import "buf/stream/kafka/v1beta1/partition_strategy.proto";
-import "buf/stream/kafka/v1beta1/produce_offset_list.proto";
 import "buf/stream/kafka/v1beta1/produce_record_info.proto";
 import "buf/stream/kafka/v1beta1/produce_record_list.proto";
 import "buf/stream/kafka/v1beta1/producer_info.proto";
@@ -45,8 +45,7 @@ service ProduceService {
   // Produce a single offset update.
   //
   // Cannot be used with transactions.
-  // TODO: CommitOffset? UpdateOffset?
-  rpc ProduceOffset(ProduceOffsetRequest) returns (ProduceOffsetResponse);
+  rpc CommitOffset(CommitOffsetRequest) returns (CommitOffsetResponse);
   // Produce a set of records and offset updates.
   //
   // Can be used with transactions. Setting a transactional_id will result in producer idempotency,
@@ -157,7 +156,7 @@ message ProduceRecordResponse {
   google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
 }
 
-message ProduceOffsetRequest {
+message CommitOffsetRequest {
   // The ID of the Cluster.
   string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
@@ -209,7 +208,7 @@ message ProduceOffsetRequest {
   ProducerInfo producer_info = 10;
 }
 
-message ProduceOffsetResponse {}
+message CommitOffsetResponse {}
 
 message ProduceBatchRequest {
   // The ID of the Cluster.
@@ -239,7 +238,7 @@ message ProduceBatchRequest {
   // The Records to produce.
   repeated ProduceRecordList produce_record_list = 4;
   // The offsets to update.
-  repeated ProduceOffsetList produce_offset_list = 5;
+  repeated CommitOffsetList commit_offset_list = 5;
 }
 
 message ProduceBatchResponse {
@@ -280,7 +279,7 @@ message ProduceStreamRequest {
     // We allow a list for performance reasons.
     ProduceRecordList produce_record_list = 4;
     // The offsets to update.
-    ProduceOffsetList produce_offset_list = 5;
+    CommitOffsetList commit_offset_list = 5;
     // The transaction operation to perform.
     //
     // Can only be set if transaction_id or producer_info was set on the first request.

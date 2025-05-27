@@ -21,8 +21,8 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-message ProduceOffsetList {
-  // The ID of the ConsumerGroup to update the offset for.
+message CommitOffsetList {
+  // The ID of the ConsumerGroup to commit the offset for.
   string consumer_group_id = 1 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
