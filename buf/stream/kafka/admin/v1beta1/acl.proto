@@ -38,6 +38,9 @@ message ACL {
     (buf.validate.field).enum.defined_only = true
   ];
   // The resource name, or "*" for all resources of the given type.
+  //
+  // TODO: unset for all resources of the given type?
+  // TODO: min/max?
   string resource_name = 3 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
@@ -48,11 +51,17 @@ message ACL {
     (buf.validate.field).enum.defined_only = true
   ];
   // The ACL principal.
+  //
+  // TODO: min/max?
   string principal = 5 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
   ];
   // The ACL host, or "*" for all hosts.
+  //
+  // TODO: unset for all hosts?
+  // TODO: hostname validation if unset is OK?
+  // TODO: min/max?
   string host = 6 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249

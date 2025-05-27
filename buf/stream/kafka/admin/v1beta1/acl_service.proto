@@ -103,7 +103,10 @@ message CreateACLRequest {
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-  // The ACL resource name.
+  // The ACL resource name, or "*" for all resources of the given type.
+  //
+  // TODO: unset for all resources of the given type?
+  // TODO: min/max?
   string resource_name = 3 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
@@ -114,11 +117,16 @@ message CreateACLRequest {
     (buf.validate.field).enum.defined_only = true
   ];
   // The ACL principal.
+  //
+  // TODO: min/max?
   string principal = 5 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
   ];
   // The ACL host, or "*" for all hosts.
+  //
+  // TODO: unset for all hosts?
+  // TODO: min/max?
   string host = 6 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
@@ -158,7 +166,10 @@ message CreateACLsRequest {
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
     ];
-    // The ACL resource name.
+    // The ACL resource name, or "*" for all resources of the given type.
+    //
+    // TODO: unset for all resources of the given type?
+    // TODO: min/max?
     string resource_name = 3 [
       (buf.validate.field).string.min_len = 1,
       (buf.validate.field).string.max_len = 249
@@ -174,6 +185,9 @@ message CreateACLsRequest {
       (buf.validate.field).string.max_len = 249
     ];
     // The ACL host, or "*" for all hosts.
+    //
+    // TODO: unset for all hosts?
+    // TODO: min/max?
     string host = 6 [
       (buf.validate.field).string.min_len = 1,
       (buf.validate.field).string.max_len = 249
@@ -231,11 +245,11 @@ message DeleteACLRequest {
   ];
   // The ACL principal.
   //
-  // Optional for deletes
+  // Optional for deletes.
   string principal = 5 [(buf.validate.field).string.max_len = 249];
   // The ACL host, or "*" for all hosts.
   //
-  // Optional for deletes
+  // Optional for deletes.
   string host = 6 [(buf.validate.field).string.max_len = 249];
   // The ACL operation.
   ACLOperation operation = 7 [
