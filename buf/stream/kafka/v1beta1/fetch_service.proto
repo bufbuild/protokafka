@@ -92,8 +92,6 @@ message FetchRecordsRequest {
     ];
   }
   // The Partition ID to use.
-  //
-  // TODO: Do we want to just let you specify the consumer_group_id?
   int32 partition_id = 4 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
@@ -147,42 +145,47 @@ message FetchStreamRequest {
       ];
     }
   }
+
   // The ID of the Cluster.
   string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The Topics to fetch.
-  repeated TopicRef topic_refs = 2 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
-  ];
-  // The ID of the ConsumerGroup to fetch for.
-  //
-  // This will be automatically joined for the life of the stream. There is no need
-  // to join the ConsumerGroup before this.
-  string consumer_group_id = 3 [
+  // The ID of the ConsumerGroup to join.
+  string consumer_group_id = 2 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
+  // The Topics the consumer is interested in.
+  repeated TopicRef topic_refs = 3 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 250
+  ];
 }
 
 message FetchStreamResponse {
+  // The ID of the Consumer.
+  string consumer_id = 1 [
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The generation number of the ConsumerGroup.
+  int32 generation = 2 [(buf.validate.field).int32.gte = 0];
   // The ID of the Topic.
-  string topic_id = 1 [
+  string topic_id = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.uuid = true
   ];
   // The name of the Topic.
-  string topic_name = 2 [
+  string topic_name = 4 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The Partition ID fetched.
-  int32 partition_id = 3 [
+  int32 partition_id = 5 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
@@ -191,7 +194,7 @@ message FetchStreamResponse {
   // All Records will have timestamps and offsets.
   //
   // Can be empty (but next_offset present) if an aborted transaction occurs.
-  repeated Record records = 4;
+  repeated Record records = 6;
   // The next offset for the given Topic and Partition.
-  int64 next_offset = 5 [(buf.validate.field).int64.gte = 0];
+  int64 next_offset = 7 [(buf.validate.field).int64.gte = 0];
 }

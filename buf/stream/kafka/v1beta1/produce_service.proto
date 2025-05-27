@@ -40,11 +40,11 @@ service ProduceService {
   rpc GetProducerInfo(GetProducerInfoRequest) returns (GetProducerInfoResponse);
   // Produce a single record.
   //
-  // Cannot be used with transactions.
+  // Cannot be used with transactions or idempotency Use ProduceBatch or ProduceStream instead.
   rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);
   // Produce a single offset update.
   //
-  // Cannot be used with transactions.
+  // Cannot be used with transactions or idempotency Use ProduceBatch or ProduceStream instead.
   rpc CommitOffset(CommitOffsetRequest) returns (CommitOffsetResponse);
   // Produce a set of records and offset updates.
   //
@@ -88,17 +88,6 @@ message GetProducerInfoResponse {
 }
 
 message ProduceRecordRequest {
-  option (buf.validate.message).cel = {
-    id: "buf.stream.kafka.v1beta1.ProduceRecordRequest.partition_strategy_producer_info"
-    expression: "!has(this.partition_strategy) || !has(this.producer_info)"
-    message: "partition_strategy cannot be present if producer_info is present"
-  };
-  option (buf.validate.message).cel = {
-    id: "buf.stream.kafka.v1beta1.ProduceRecordRequest.producer_info_sequence"
-    expression: "!has(this.sequence) || !has(this.producer_info)"
-    message: "sequence cannot be present if producer_info is present"
-  };
-
   // The ID of the Cluster.
   string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
@@ -131,13 +120,6 @@ message ProduceRecordRequest {
   }
   // The Record to produce.
   Record record = 6 [(buf.validate.field).required = true];
-
-  // Information required for idempotency.
-  ProducerInfo producer_info = 7;
-  // The sequence number for the Record.
-  //
-  // ProducerInfo must be specified if this field is specified.
-  int32 sequence = 8 [(buf.validate.field).int32.gte = 0];
 }
 
 message ProduceRecordResponse {
@@ -181,31 +163,15 @@ message CommitOffsetRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The ID of the Consumer to update the offset for.
-  //
-  // Optional. If you are a member of the ConsumerGroup, you should always
-  // set this ID and the generation number. If you are on an i.e. administrative
-  // console, it is OK to omit this.
-  string consumer_id = 5 [
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
-  // The generation number of the ConsumerGroup.
-  //
-  // TODO: This comes back from JoinConsumerGroup.
-  // TODO: since we don't have JoinConsumerGroup, what do we do?
-  optional int32 generation = 6 [(buf.validate.field).int32.gte = 0];
   // The specific Partition ID to use.
-  int32 partition_id = 7 [
+  int32 partition_id = 5 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
   // The new offset value.
-  int64 offset = 8 [(buf.validate.field).int64.gte = 0];
+  int64 offset = 6 [(buf.validate.field).int64.gte = 0];
   // Metadata to associate with the offset.
-  string metadata = 9 [(buf.validate.field).string.max_len = 249];
-  // Information required for idempotency.
-  ProducerInfo producer_info = 10;
+  string metadata = 7 [(buf.validate.field).string.max_len = 249];
 }
 
 message CommitOffsetResponse {}
