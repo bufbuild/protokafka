@@ -41,8 +41,20 @@ message ProduceOffsetList {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 4 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 5 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
   // The partitions and their offsets.
-  repeated PartitionOffset partition_offsets = 4 [
+  repeated PartitionOffset partition_offsets = 6 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 250
   ];

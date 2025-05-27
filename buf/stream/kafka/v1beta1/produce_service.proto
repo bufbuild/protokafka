@@ -18,8 +18,8 @@ package buf.stream.kafka.v1beta1;
 
 import "buf/stream/kafka/v1beta1/partition_strategy.proto";
 import "buf/stream/kafka/v1beta1/produce_offset_list.proto";
-import "buf/stream/kafka/v1beta1/produce_record_list.proto";
 import "buf/stream/kafka/v1beta1/produce_record_info.proto";
+import "buf/stream/kafka/v1beta1/produce_record_list.proto";
 import "buf/stream/kafka/v1beta1/producer_info.proto";
 import "buf/stream/kafka/v1beta1/record.proto";
 import "buf/stream/kafka/v1beta1/transaction_operation.proto";
