@@ -17,7 +17,6 @@ syntax = "proto3";
 package buf.stream.kafka.admin.v1beta1;
 
 import "buf/stream/kafka/admin/v1beta1/config.proto";
-import "buf/stream/kafka/admin/v1beta1/config_value.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/admin/v1beta1";
@@ -149,9 +148,7 @@ message UpdateConfigRequest {
   //
   // If not set, this indicates to delete any dynamically-set config and to revert to
   // the default.
-  //
-  // TODO: Is this the correct behavior?
-  optional ConfigValue value = 2;
+  string value = 2 [(buf.validate.field).string.max_len = 256];
 }
 
 message UpdateConfigResponse {
@@ -174,7 +171,7 @@ message UpdateConfigsRequest {
     // the default.
     //
     // TODO: Is this the correct behavior?
-    optional ConfigValue value = 2;
+    string value = 2 [(buf.validate.field).string.max_len = 256];
   }
   // The Configs to update.
   repeated Value values = 1 [
