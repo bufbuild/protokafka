@@ -92,6 +92,8 @@ message FetchRecordsRequest {
     ];
   }
   // The Partition ID to use.
+  //
+  // TODO: Do we want to just let you specify the consumer_group_id?
   int32 partition_id = 4 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536

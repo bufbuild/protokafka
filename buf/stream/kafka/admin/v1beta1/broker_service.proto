@@ -45,7 +45,7 @@ message GetBrokerRequest {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The ID of the Broker.
-  uint32 broker_id = 2;
+  int32 broker_id = 2 [(buf.validate.field).int32.gte = 0];
 }
 
 message GetBrokerResponse {
@@ -63,7 +63,7 @@ message GetBrokersRequest {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
     // The ID of the Broker.
-    uint32 broker_id = 2;
+    int32 broker_id = 2 [(buf.validate.field).int32.gte = 0];
   }
   // The the Brokers to request.
   repeated Value values = 1 [

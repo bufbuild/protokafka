@@ -22,9 +22,7 @@ import "google/protobuf/timestamp.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 // Information on a single produced Record.
-//
-// Returned from RPCs.
-message ProduceRecordResult {
+message ProduceRecordInfo {
   // The ID of the Partition that the Record was written to.
   int32 partition_id = 1 [
     (buf.validate.field).int32.gte = 0,

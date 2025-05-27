@@ -25,11 +25,12 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // TODO: Node? This is called Node in Kafka.
 // TODO: string rack?
 // TODO: bool is_fenced?
+// TODO: specific metadata from the server, like zone?
 message Broker {
   // The ID of the Broker.
   //
   // Unique within a given Cluster.
-  uint32 id = 1;
+  int32 id = 1 [(buf.validate.field).int32.gte = 0];
   // The ID of the Cluster the Broker belongs to.
   string cluster_id = 2 [
     (buf.validate.field).string.min_len = 1,

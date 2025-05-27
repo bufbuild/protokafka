@@ -23,6 +23,8 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // A config value.
 //
 // This is similar to google.protobuf.Value but with better typing.
+// TODO: How would this even work? Kafka protocol is just a string. I don't know how this
+// would work for CLI either.
 message ConfigValue {
   // A list of ConfigValues.
   //

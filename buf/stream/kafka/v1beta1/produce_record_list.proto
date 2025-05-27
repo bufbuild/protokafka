@@ -45,6 +45,9 @@ message ProduceRecordList {
   // Information on how to choose what partition to produce the record to.
   //
   // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
+  //
+  // TODO: What if I want to produce records for multiple partitions in one batch? Or
+  // did we decide against that?
   oneof partition {
     // The PartitionStrategy to use.
     PartitionStrategy partition_strategy = 3 [(buf.validate.field).enum.defined_only = true];

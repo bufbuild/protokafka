@@ -19,7 +19,7 @@ package buf.stream.kafka.v1beta1;
 import "buf/stream/kafka/v1beta1/partition_strategy.proto";
 import "buf/stream/kafka/v1beta1/produce_offset_list.proto";
 import "buf/stream/kafka/v1beta1/produce_record_list.proto";
-import "buf/stream/kafka/v1beta1/produce_record_result.proto";
+import "buf/stream/kafka/v1beta1/produce_record_info.proto";
 import "buf/stream/kafka/v1beta1/producer_info.proto";
 import "buf/stream/kafka/v1beta1/record.proto";
 import "buf/stream/kafka/v1beta1/transaction_operation.proto";
@@ -130,9 +130,9 @@ message ProduceRecordRequest {
       (buf.validate.field).int32.lte = 65536
     ];
   }
-
   // The Record to produce.
   Record record = 6 [(buf.validate.field).required = true];
+
   // Information required for idempotency.
   ProducerInfo producer_info = 7;
   // The sequence number for the Record.
@@ -194,6 +194,7 @@ message ProduceOffsetRequest {
   // The generation number of the ConsumerGroup.
   //
   // TODO: This comes back from JoinConsumerGroup.
+  // TODO: since we don't have JoinConsumerGroup, what do we do?
   optional int32 generation = 6 [(buf.validate.field).int32.gte = 0];
   // The specific Partition ID to use.
   int32 partition_id = 7 [
@@ -243,7 +244,7 @@ message ProduceBatchRequest {
 
 message ProduceBatchResponse {
   // The results of any Records that were produced.
-  repeated ProduceRecordResult produce_record_results = 1;
+  repeated ProduceRecordInfo produce_record_infos = 1;
 }
 
 message ProduceStreamRequest {
@@ -275,6 +276,8 @@ message ProduceStreamRequest {
   oneof operation {
     option (buf.validate.oneof).required = true;
     // The Records to produce.
+    //
+    // We allow a list for performance reasons.
     ProduceRecordList produce_record_list = 4;
     // The offsets to update.
     ProduceOffsetList produce_offset_list = 5;
@@ -289,5 +292,5 @@ message ProduceStreamRequest {
 
 message ProduceStreamResponse {
   // The results of any Records that were produced.
-  repeated ProduceRecordResult produce_record_results = 1;
+  repeated ProduceRecordInfo produce_record_infos = 1;
 }

@@ -34,6 +34,8 @@ message Record {
   // The headers for the Record.
   repeated Header headers = 1 [(buf.validate.field).repeated.max_items = 4096];
   // The key for the Record.
+  //
+  // TODO: bounds?
   bytes key = 2 [(buf.validate.field).required = true];
   // The value for the Record.
   bytes value = 3 [(buf.validate.field).required = true];
@@ -53,5 +55,7 @@ message Record {
   // This should never be set by producers. This will only be returned when consuming.
   // TODO: Should we split Record into ProduceRecord and ConsumeRecord, or just use
   // protovalidate to validate that producers do not set this field?
+  // TODO: If we don't split, should this be optional, given the bounds? Maybe not.
   int64 offset = 5 [(buf.validate.field).int64.gte = 0];
+  // TODO: do we want to add metadata for when this is used for consume?
 }

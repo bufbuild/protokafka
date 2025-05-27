@@ -64,5 +64,5 @@ message ConsumerGroup {
     (buf.validate.field).enum.defined_only = true
   ];
   // The ID of the coordinator Broker.
-  uint32 coordinator_broker_id = 7;
+  int32 coordinator_broker_id = 7 [(buf.validate.field).int32.gte = 0];
 }
