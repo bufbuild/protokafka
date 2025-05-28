@@ -27,8 +27,6 @@ enum PatternType {
   // In a filter, performs pattern matching.
   PATTERN_TYPE_MATCH = 2;
 
-  // A literal resource name.
   PATTERN_TYPE_LITERAL = 3;
-  // A prefixed resource name.
   PATTERN_TYPE_PREFIXED = 4;
 }
