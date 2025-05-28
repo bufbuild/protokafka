@@ -21,12 +21,10 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // A permission to apply for an ACL.
 enum ACLPermission {
   ACL_PERMISSION_UNSPECIFIED = 0;
-  // In a filter, matches any ACLPermission.
-  //
-  // Cannot be used when creating an ACL.
-  //
-  // TODO: Remove?
+
+  // In a filter, matches any permission.
   ACL_PERMISSION_ANY = 1;
+
   // Disallow access.
   ACL_PERMISSION_DENY = 2;
   // Grant access.
