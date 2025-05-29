@@ -78,7 +78,7 @@ message GetConsumerGroupsRequest {
   // The ConsumerGroups to request.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000,
   ];
 }
 
@@ -86,7 +86,7 @@ message GetConsumerGroupsResponse {
   // The retreived ConsumerGroups in the same order as requested.
   repeated ConsumerGroup consumer_groups = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
@@ -113,5 +113,5 @@ message ListConsumerGroupsResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed ConsumerGroups.
-  repeated ConsumerGroup consumer_groups = 2 [(buf.validate.field).repeated.max_items = 250];
+  repeated ConsumerGroup consumer_groups = 2 [(buf.validate.field).repeated.max_items = 1000];
 }

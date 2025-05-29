@@ -21,8 +21,10 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // A type of resource.
 enum ResourceType {
   RESOURCE_TYPE_UNSPECIFIED = 0;
-  // TODO: See ResourcePattern in Kafka, this cannot be used?
+
+  // In a filter, matches any resource type.
   RESOURCE_TYPE_ANY = 1;
+
   RESOURCE_TYPE_TOPIC = 2;
   RESOURCE_TYPE_GROUP = 3;
   RESOURCE_TYPE_CLUSTER = 4;

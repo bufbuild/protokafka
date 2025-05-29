@@ -68,7 +68,7 @@ message ListClusterConfigsResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed Configs.
-  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 250];
+  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
 message ListBrokerConfigsRequest {
@@ -96,7 +96,7 @@ message ListBrokerConfigsResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed Configs.
-  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 250];
+  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
 message ListTopicConfigsRequest {
@@ -134,7 +134,7 @@ message ListTopicConfigsResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed Configs.
-  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 250];
+  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
 message UpdateConfigRequest {
@@ -176,7 +176,7 @@ message UpdateConfigsRequest {
   // The Configs to update.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
@@ -184,6 +184,6 @@ message UpdateConfigsResponse {
   // The updated Configs in the same order as given on the request.
   repeated Config configs = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }

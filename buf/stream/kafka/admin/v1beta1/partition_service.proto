@@ -100,7 +100,7 @@ message GetPartitionsRequest {
   // The Partitions to request.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
@@ -108,7 +108,7 @@ message GetPartitionsResponse {
   // The retreived Partitions in the same order as requested.
   repeated Partition partitions = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
@@ -149,6 +149,6 @@ message ListPartitionsResponse {
   // The listed Partitions.
   repeated Partition partitions = 2 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
