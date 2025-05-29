@@ -21,7 +21,10 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // An operation for an ACL.
 enum ACLOperation {
   ACL_OPERATION_UNSPECIFIED = 0;
+
+  // In a filter, matches any operation.
   ACL_OPERATION_ANY = 1;
+
   ACL_OPERATION_ALL = 2;
   ACL_OPERATION_READ = 3;
   ACL_OPERATION_WRITE = 4;

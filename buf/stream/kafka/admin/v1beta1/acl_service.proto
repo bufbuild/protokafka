@@ -101,7 +101,8 @@ message CreateACLRequest {
   // The ACL resource type.
   ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
+    (buf.validate.field).enum.defined_only = true,
+    (buf.validate.field).enum.not_in = 1 // RESOURCE_TYPE_ANY
   ];
   // The ACL resource name, or "*" for all resources of the given type.
   //
@@ -114,7 +115,9 @@ message CreateACLRequest {
   // The ACL pattern type.
   PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
+    (buf.validate.field).enum.defined_only = true,
+    (buf.validate.field).enum.not_in = 1, // PATTERN_TYPE_ANY
+    (buf.validate.field).enum.not_in = 2 // PATTERN_TYPE_MATCH
   ];
   // The ACL principal.
   //
@@ -134,16 +137,14 @@ message CreateACLRequest {
   // The ACL operation.
   ACLOperation operation = 7 [
     (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
+    (buf.validate.field).enum.defined_only = true,
+    (buf.validate.field).enum.not_in = 1 // ACL_OPERATION_ANY
   ];
   // The ACL permission.
   ACLPermission permission = 8 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true,
-    // ACL_PERMISSION_ANY is only a valid filter.
-    //
-    // TODO: Should ACL_PERMISSION_ANY just be removed?
-    (buf.validate.field).enum.not_in = 1
+    (buf.validate.field).enum.not_in = 1 // ACL_PERMISSION_ANY
   ];
 }
 
@@ -164,7 +165,8 @@ message CreateACLsRequest {
     // The ACL resource type.
     ResourceType resource_type = 2 [
       (buf.validate.field).required = true,
-      (buf.validate.field).enum.defined_only = true
+      (buf.validate.field).enum.defined_only = true,
+      (buf.validate.field).enum.not_in = 1 // RESOURCE_TYPE_ANY
     ];
     // The ACL resource name, or "*" for all resources of the given type.
     //
@@ -177,7 +179,9 @@ message CreateACLsRequest {
     // The ACL pattern type.
     PatternType pattern_type = 4 [
       (buf.validate.field).required = true,
-      (buf.validate.field).enum.defined_only = true
+      (buf.validate.field).enum.defined_only = true,
+      (buf.validate.field).enum.not_in = 1, // PATTERN_TYPE_ANY
+      (buf.validate.field).enum.not_in = 2 // PATTERN_TYPE_MATCH
     ];
     // The ACL principal.
     string principal = 5 [
@@ -195,16 +199,14 @@ message CreateACLsRequest {
     // The ACL operation.
     ACLOperation operation = 7 [
       (buf.validate.field).required = true,
-      (buf.validate.field).enum.defined_only = true
+      (buf.validate.field).enum.defined_only = true,
+      (buf.validate.field).enum.not_in = 1 // ACL_OPERATION_ANY
     ];
     // The ACL permission.
     ACLPermission permission = 8 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true,
-      // ACL_PERMISSION_ANY is only a valid filter.
-      //
-      // TODO: Should ACL_PERMISSION_ANY just be removed?
-      (buf.validate.field).enum.not_in = 1
+      (buf.validate.field).enum.not_in = 1 // ACL_PERMISSION_ANY
     ];
   }
   // The ACLs to create.

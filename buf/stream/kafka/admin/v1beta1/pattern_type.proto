@@ -21,10 +21,12 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // A type of pattern to match the resource name on.
 enum PatternType {
   PATTERN_TYPE_UNSPECIFIED = 0;
-  // TODO: See PatternType in Kafka, this cannot be used?
+
+  // In a filter, matches any pattern type.
   PATTERN_TYPE_ANY = 1;
-  // TODO: See PatternType in Kafka, this cannot be used?
+  // In a filter, performs pattern matching.
   PATTERN_TYPE_MATCH = 2;
+
   PATTERN_TYPE_LITERAL = 3;
   PATTERN_TYPE_PREFIXED = 4;
 }
