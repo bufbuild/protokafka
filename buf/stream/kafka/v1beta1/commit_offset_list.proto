@@ -56,6 +56,6 @@ message CommitOffsetList {
   // The partitions and their offsets.
   repeated PartitionOffset partition_offsets = 6 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
