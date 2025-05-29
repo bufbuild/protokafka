@@ -69,13 +69,26 @@ message ListACLsRequest {
   // The ACL resource type to limit to.
   ResourceType resource_type = 4 [(buf.validate.field).enum.defined_only = true];
   // The ACL resource name to limit to.
+  //
+  // TODO: pattern/max?
   string resource_name = 5 [(buf.validate.field).string.max_len = 249];
   // The ACL pattern type to limit to.
   PatternType pattern_type = 6 [(buf.validate.field).enum.defined_only = true];
   // The ACL principal to limit to.
+  //
+  // TODO: pattern/max?
   string principal = 7 [(buf.validate.field).string.max_len = 249];
-  // The ACL host, or "*" for all hosts.
-  string host = 8 [(buf.validate.field).string.max_len = 249];
+  // The ACL host to limit to.
+  string host = 8 [
+    (buf.validate.field).cel = {
+      id: "buf.stream.kafka.admin.v1beta1.ACLService.ListACLsRequest.host"
+      expression: "this in ['', '*'] || this.isHostname()"
+      message: "Host must be a valid hostname or '*' for all hosts."
+    },
+    (buf.validate.field).string.example = "",
+    (buf.validate.field).string.example = "*",
+    (buf.validate.field).string.example = "acme.com"
+  ];
   // The ACL operation to limit to.
   ACLOperation operation = 9 [(buf.validate.field).enum.defined_only = true];
   // The ACL permission to limit to.
@@ -106,8 +119,7 @@ message CreateACLRequest {
   ];
   // The ACL resource name, or "*" for all resources of the given type.
   //
-  // TODO: unset for all resources of the given type?
-  // TODO: min/max?
+  // TODO: pattern/max?
   string resource_name = 3 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
@@ -121,18 +133,20 @@ message CreateACLRequest {
   ];
   // The ACL principal.
   //
-  // TODO: min/max?
+  // TODO: pattern/max?
   string principal = 5 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249
   ];
   // The ACL host, or "*" for all hosts.
-  //
-  // TODO: unset for all hosts?
-  // TODO: min/max?
   string host = 6 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249
+    (buf.validate.field).cel = {
+      id: "buf.stream.kafka.admin.v1beta1.ACLService.CreateACLRequest.host"
+      expression: "this == '*' || this.isHostname()"
+      message: "Host must be a valid hostname or '*' for all hosts."
+    },
+    (buf.validate.field).string.example = "*",
+    (buf.validate.field).string.example = "acme.com"
   ];
   // The ACL operation.
   ACLOperation operation = 7 [
@@ -170,8 +184,7 @@ message CreateACLsRequest {
     ];
     // The ACL resource name, or "*" for all resources of the given type.
     //
-    // TODO: unset for all resources of the given type?
-    // TODO: min/max?
+    // TODO: pattern/max?
     string resource_name = 3 [
       (buf.validate.field).string.min_len = 1,
       (buf.validate.field).string.max_len = 249
@@ -184,17 +197,21 @@ message CreateACLsRequest {
       (buf.validate.field).enum.not_in = 2 // PATTERN_TYPE_MATCH
     ];
     // The ACL principal.
+    //
+    // TODO: pattern/max?
     string principal = 5 [
       (buf.validate.field).string.min_len = 1,
       (buf.validate.field).string.max_len = 249
     ];
     // The ACL host, or "*" for all hosts.
-    //
-    // TODO: unset for all hosts?
-    // TODO: min/max?
     string host = 6 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249
+      (buf.validate.field).cel = {
+        id: "buf.stream.kafka.admin.v1beta1.ACLService.CreateACLsRequest.Value.host"
+        expression: "this == '*' || this.isHostname()"
+        message: "Host must be a valid hostname or '*' for all hosts."
+      },
+      (buf.validate.field).string.example = "*",
+      (buf.validate.field).string.example = "acme.com"
     ];
     // The ACL operation.
     ACLOperation operation = 7 [
@@ -231,34 +248,41 @@ message DeleteACLRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The ACL resource type.
+  // The ACL resource type to limit to.
   ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-  // The ACL resource name.
+  // The ACL resource name to limit to.
   //
-  // Optional for deletes.
+  // TODO: pattern/max?
   string resource_name = 3 [(buf.validate.field).string.max_len = 249];
-  // The ACL pattern type.
+  // The ACL pattern type to limit to.
   PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-  // The ACL principal.
+  // The ACL principal to limit to.
   //
-  // Optional for deletes.
+  // TODO: pattern/max?
   string principal = 5 [(buf.validate.field).string.max_len = 249];
-  // The ACL host, or "*" for all hosts.
-  //
-  // Optional for deletes.
-  string host = 6 [(buf.validate.field).string.max_len = 249];
-  // The ACL operation.
+  // The ACL host to limit to.
+  string host = 6 [
+    (buf.validate.field).cel = {
+      id: "buf.stream.kafka.admin.v1beta1.ACLService.DeleteACLRequest.host"
+      expression: "this in ['', '*'] || this.isHostname()"
+      message: "Host must be a valid hostname or '*' for all hosts."
+    },
+    (buf.validate.field).string.example = "",
+    (buf.validate.field).string.example = "*",
+    (buf.validate.field).string.example = "acme.com"
+  ];
+  // The ACL operation to limit to.
   ACLOperation operation = 7 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
-  // The ACL permission.
+  // The ACL permission to limit to.
   ACLPermission permission = 8 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
@@ -281,29 +305,36 @@ message DeleteACLsRequest {
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
     ];
-    // The ACL resource name.
+    // The ACL resource name to limit to.
     //
-    // Optional for deletes.
+    // TODO: pattern/max?
     string resource_name = 3 [(buf.validate.field).string.max_len = 249];
     // The ACL pattern type.
     PatternType pattern_type = 4 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
     ];
-    // The ACL principal.
+    // The ACL principal to limit to.
     //
-    // Optional for deletes.
+    // TODO: pattern/max?
     string principal = 5 [(buf.validate.field).string.max_len = 249];
-    // The ACL host, or "*" for all hosts.
-    //
-    // Optional for deletes.
-    string host = 6 [(buf.validate.field).string.max_len = 249];
-    // The ACL operation.
+    // The ACL host to limit to.
+    string host = 6 [
+      (buf.validate.field).cel = {
+        id: "buf.stream.kafka.admin.v1beta1.ACLService.DeleteACLsRequest.Value.host"
+        expression: "this in ['', '*'] || this.isHostname()"
+        message: "Host must be a valid hostname or '*' for all hosts."
+      },
+      (buf.validate.field).string.example = "",
+      (buf.validate.field).string.example = "*",
+      (buf.validate.field).string.example = "acme.com"
+    ];
+    // The ACL operation to limit to.
     ACLOperation operation = 7 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
     ];
-    // The ACL permission.
+    // The ACL permission to limit to.
     ACLPermission permission = 8 [
       (buf.validate.field).required = true,
       (buf.validate.field).enum.defined_only = true
