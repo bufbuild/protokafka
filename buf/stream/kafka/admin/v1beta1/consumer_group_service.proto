@@ -36,7 +36,10 @@ service ConsumerGroupService {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 
-  // TODO: How do create, update, delete work?
+  // Delete a ConsumerGroup.
+  rpc DeleteConsumerGroup(DeleteConsumerGroupRequest) returns (DeleteConsumerGroupResponse) {}
+  // Delete ConsumerGroups.
+  rpc DeleteConsumerGroups(DeleteConsumerGroupsRequest) returns (DeleteConsumerGroupsResponse) {}
 }
 
 message GetConsumerGroupRequest {
@@ -55,7 +58,7 @@ message GetConsumerGroupRequest {
 }
 
 message GetConsumerGroupResponse {
-  // The retreived ConsumerGroups.
+  // The retrieved ConsumerGroups.
   ConsumerGroup consumer_group = 1 [(buf.validate.field).required = true];
 }
 
@@ -83,7 +86,7 @@ message GetConsumerGroupsRequest {
 }
 
 message GetConsumerGroupsResponse {
-  // The retreived ConsumerGroups in the same order as requested.
+  // The retrieved ConsumerGroups in the same order as requested.
   repeated ConsumerGroup consumer_groups = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
@@ -115,3 +118,44 @@ message ListConsumerGroupsResponse {
   // The listed ConsumerGroups.
   repeated ConsumerGroup consumer_groups = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
+
+message DeleteConsumerGroupRequest {
+  // The ID of the Cluster that contains the ConsumerGroup.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ID of the ConsumerGroup to delete.
+  string consumer_group_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+}
+
+message DeleteConsumerGroupResponse {}
+
+message DeleteConsumerGroupsRequest {
+  // A ConsumerGroup to delete.
+  message Value {
+    // The ID of the Cluster that contains the ConsumerGroup.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The ID of the ConsumerGroup to delete.
+    string consumer_group_id = 2 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The ConsumerGroups to delete.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+message DeleteConsumerGroupsResponse {}

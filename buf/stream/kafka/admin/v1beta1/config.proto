@@ -25,7 +25,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 message Config {
   // The configuration name.
   //
-  // TODO: bounds
+  // TODO: max
   string name = 1 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 256,
@@ -33,7 +33,7 @@ message Config {
   ];
   // The configuration value.
   //
-  // TODO: bounds
+  // TODO: max
   string value = 2 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 256

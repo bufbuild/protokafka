@@ -54,7 +54,7 @@ message GetBrokerResponse {
 }
 
 message GetBrokersRequest {
-  // A Broker to retreive.
+  // A Broker to retrieve.
   message Value {
     // The ID of the Cluster the Broker belongs to.
     string cluster_id = 1 [
@@ -73,7 +73,7 @@ message GetBrokersRequest {
 }
 
 message GetBrokersResponse {
-  // The retreived Brokers in the same order as requested.
+  // The retrieved Brokers in the same order as requested.
   repeated Broker brokers = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
