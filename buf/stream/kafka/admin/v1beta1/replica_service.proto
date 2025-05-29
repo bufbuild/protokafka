@@ -100,7 +100,7 @@ message GetReplicasRequest {
   // The Replicas to request.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
@@ -108,7 +108,7 @@ message GetReplicasResponse {
   // The retreived Replicas in the same order as requested.
   repeated Replica replicas = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
@@ -116,7 +116,7 @@ message ListReplicasByBrokerRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
-  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 250];
+  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 1000];
   // The page to start from.
   //
   // If empty, the first page is returned.
@@ -137,14 +137,14 @@ message ListReplicasByBrokerResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed Replicas.
-  repeated Replica replicas = 2 [(buf.validate.field).repeated.max_items = 250];
+  repeated Replica replicas = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
 message ListReplicasByPartitionRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
-  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 250];
+  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 1000];
   // The page to start from.
   //
   // If empty, the first page is returned.
@@ -177,5 +177,5 @@ message ListReplicasByPartitionResponse {
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
   // The listed Replicas.
-  repeated Replica replicas = 2 [(buf.validate.field).repeated.max_items = 250];
+  repeated Replica replicas = 2 [(buf.validate.field).repeated.max_items = 1000];
 }

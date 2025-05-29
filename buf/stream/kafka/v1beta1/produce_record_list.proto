@@ -60,7 +60,7 @@ message ProduceRecordList {
   // The Records to produce.
   repeated Record records = 5 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
   // If unset, no idempotency guarantees can be made, however atomicity will still
   // work if a transactional_id was provided.

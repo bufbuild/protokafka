@@ -161,7 +161,7 @@ message FetchStreamRequest {
   // The Topics the consumer is interested in.
   repeated TopicRef topic_refs = 3 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 250
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
