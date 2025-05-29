@@ -68,7 +68,7 @@ message GetBrokersRequest {
   // The the Brokers to request.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000,
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
