@@ -35,6 +35,10 @@ service ConsumerGroupOffsetService {
   rpc ListConsumerGroupOffsets(ListConsumerGroupOffsetsRequest) returns (ListConsumerGroupOffsetsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  // Update the offset for a consumer group, topic, and partition.
+  rpc UpdateConsumerGroupOffset(UpdateConsumerGroupOffsetRequest) returns (UpdateConsumerGroupOffsetResponse) {}
+  // Update the offsets for a list of consumer group, topic, and partitions.
+  rpc UpdateConsumerGroupOffsets(UpdateConsumerGroupOffsetsRequest) returns (UpdateConsumerGroupOffsetsResponse) {}
   // Delete the offset for a consumer group, topic, and partition.
   rpc DeleteConsumerGroupOffset(DeleteConsumerGroupOffsetRequest) returns (DeleteConsumerGroupOffsetResponse) {}
   // Delete the offsets for a list of consumer group, topic, and partitions.
@@ -121,6 +125,7 @@ message GetConsumerGroupOffsetsRequest {
     (buf.validate.field).repeated.max_items = 1000
   ];
 }
+
 message GetConsumerGroupOffsetsResponse {
   // The retrieved ConsumerGroupOffsets in the same order as requested.
   repeated ConsumerGroupOffset consumer_group_offsets = 1 [
@@ -160,6 +165,97 @@ message ListConsumerGroupOffsetsResponse {
   repeated ConsumerGroupOffset consumer_group_offsets = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
+message UpdateConsumerGroupOffsetRequest {
+  // The ID of the Cluster that contains the offset.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ID of the ConsumerGroup that contains the offset.
+  string consumer_group_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 3 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 4 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The ID of the Partition that contains the offset.
+  int32 partition_id = 6 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
+
+  // The offset.
+  int64 offset = 5 [(buf.validate.field).int64.gte = 0];
+}
+
+message UpdateConsumerGroupOffsetResponse {
+  // The updated ConsumerGroupOffset.
+  ConsumerGroupOffset consumer_group_offset = 1 [(buf.validate.field).required = true];
+}
+
+message UpdateConsumerGroupOffsetsRequest {
+  // A ConsumerGroupOffset to update.
+  message Value {
+    // The ID of the Cluster that contains the ConsumerGroup.
+    string cluster_id = 1 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The ID of the ConsumerGroup.
+    string consumer_group_id = 2 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 3 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 4 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+    // The partition id to update.
+    int32 partition_id = 5 [
+      (buf.validate.field).int32.gte = 0,
+      (buf.validate.field).int32.lte = 65536
+    ];
+    // The offset to set.
+    int64 offset = 6 [(buf.validate.field).int64.gte = 0];
+  }
+
+  // The ConsumerGroupOffsets to update.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message UpdateConsumerGroupOffsetsResponse {
+  // The updated ConsumerGroupOffsets in the same order as requested.
+  repeated ConsumerGroupOffset consumer_group_offsets = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
 message DeleteConsumerGroupOffsetRequest {
   // The ID of the Cluster that contains the ConsumerGroup.
   string cluster_id = 1 [
@@ -191,6 +287,7 @@ message DeleteConsumerGroupOffsetRequest {
     (buf.validate.field).int32.lte = 65536
   ];
 }
+
 message DeleteConsumerGroupOffsetResponse {}
 
 message DeleteConsumerGroupOffsetsRequest {
@@ -236,4 +333,5 @@ message DeleteConsumerGroupOffsetsRequest {
     (buf.validate.field).repeated.max_items = 1000
   ];
 }
+
 message DeleteConsumerGroupOffsetsResponse {}
