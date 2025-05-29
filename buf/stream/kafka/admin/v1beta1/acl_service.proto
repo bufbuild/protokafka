@@ -81,7 +81,7 @@ message ListACLsRequest {
   // The ACL host to limit to.
   string host = 8 [
     (buf.validate.field).cel = {
-      id: "buf.stream.kafka.admin.v1beta1.ACLService.ListACLsRequest.host"
+      id: "buf.stream.kafka.admin.v1beta1.ListACLsRequest.host"
       expression: "this in ['', '*'] || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },
@@ -141,7 +141,7 @@ message CreateACLRequest {
   // The ACL host, or "*" for all hosts.
   string host = 6 [
     (buf.validate.field).cel = {
-      id: "buf.stream.kafka.admin.v1beta1.ACLService.CreateACLRequest.host"
+      id: "buf.stream.kafka.admin.v1beta1.CreateACLRequest.host"
       expression: "this == '*' || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },
@@ -206,7 +206,7 @@ message CreateACLsRequest {
     // The ACL host, or "*" for all hosts.
     string host = 6 [
       (buf.validate.field).cel = {
-        id: "buf.stream.kafka.admin.v1beta1.ACLService.CreateACLsRequest.Value.host"
+        id: "buf.stream.kafka.admin.v1beta1.CreateACLsRequest.Value.host"
         expression: "this == '*' || this.isHostname()"
         message: "Host must be a valid hostname or '*' for all hosts."
       },
@@ -269,7 +269,7 @@ message DeleteACLRequest {
   // The ACL host to limit to.
   string host = 6 [
     (buf.validate.field).cel = {
-      id: "buf.stream.kafka.admin.v1beta1.ACLService.DeleteACLRequest.host"
+      id: "buf.stream.kafka.admin.v1beta1.DeleteACLRequest.host"
       expression: "this in ['', '*'] || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },
@@ -321,7 +321,7 @@ message DeleteACLsRequest {
     // The ACL host to limit to.
     string host = 6 [
       (buf.validate.field).cel = {
-        id: "buf.stream.kafka.admin.v1beta1.ACLService.DeleteACLsRequest.Value.host"
+        id: "buf.stream.kafka.admin.v1beta1.DeleteACLsRequest.Value.host"
         expression: "this in ['', '*'] || this.isHostname()"
         message: "Host must be a valid hostname or '*' for all hosts."
       },
