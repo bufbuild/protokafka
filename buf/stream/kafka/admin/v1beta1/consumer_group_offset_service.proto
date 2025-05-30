@@ -109,13 +109,10 @@ message GetConsumerGroupOffsetsRequest {
         (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
       ];
     }
-    // The partition ids to limit to.
-    //
-    // If empty, offsets for all partitions are retrieved.
-    repeated int32 partition_ids = 5 [
-      (buf.validate.field).repeated.max_items = 1000,
-      (buf.validate.field).repeated.items.int32.gte = 0,
-      (buf.validate.field).repeated.items.int32.lte = 65536
+    // The partition id.
+    int32 partition_id = 5 [
+      (buf.validate.field).int32.gte = 0,
+      (buf.validate.field).int32.lte = 65536
     ];
   }
 
@@ -133,6 +130,7 @@ message GetConsumerGroupOffsetsResponse {
     (buf.validate.field).repeated.max_items = 1000
   ];
 }
+
 message ListConsumerGroupOffsetsRequest {
   // The maximum number of items to return.
   //
@@ -154,6 +152,19 @@ message ListConsumerGroupOffsetsRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
+  // The reference to the Topic, either an ID or a name.
+  //
+  // If empty, offsets for all topics are returned.
+  oneof topic_ref {
+    // The ID of the Topic.
+    string topic_id = 5 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 6 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
 }
 
 message ListConsumerGroupOffsetsResponse {
