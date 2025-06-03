@@ -82,7 +82,7 @@ message ListACLsRequest {
   string host = 8 [
     (buf.validate.field).cel = {
       id: "buf.stream.kafka.admin.v1beta1.ListACLsRequest.host"
-      expression: "this in ['', '*'] || this.isHostname()"
+      expression: "this == '' || this == '*' || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },
     (buf.validate.field).string.example = "",
@@ -270,7 +270,7 @@ message DeleteACLRequest {
   string host = 6 [
     (buf.validate.field).cel = {
       id: "buf.stream.kafka.admin.v1beta1.DeleteACLRequest.host"
-      expression: "this in ['', '*'] || this.isHostname()"
+      expression: "this == '' || this == '*' || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },
     (buf.validate.field).string.example = "",
@@ -322,7 +322,7 @@ message DeleteACLsRequest {
     string host = 6 [
       (buf.validate.field).cel = {
         id: "buf.stream.kafka.admin.v1beta1.DeleteACLsRequest.Value.host"
-        expression: "this in ['', '*'] || this.isHostname()"
+        expression: "this == '' || this == '*' || this.isHostname()"
         message: "Host must be a valid hostname or '*' for all hosts."
       },
       (buf.validate.field).string.example = "",
