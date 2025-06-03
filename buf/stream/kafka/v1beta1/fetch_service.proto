@@ -97,6 +97,7 @@ message FetchRecordsRequest {
     (buf.validate.field).int32.lte = 65536
   ];
   // The key to use to fetch.
+  // TODO: How do these interact with the options?
   oneof by {
     option (buf.validate.oneof).required = true;
     // The specific offset.
