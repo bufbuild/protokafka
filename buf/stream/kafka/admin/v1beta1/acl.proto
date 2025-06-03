@@ -61,13 +61,14 @@ message ACL {
     (buf.validate.field).string.max_len = 249
   ];
   // The ACL host, or "*" for all hosts.
-  //
-  // TODO: unset for all hosts?
-  // TODO: hostname validation if unset is OK?
-  // TODO: min/max?
   string host = 6 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249
+    (buf.validate.field).cel = {
+      id: "buf.stream.kafka.admin.v1beta1.ACL.host"
+      expression: "this == '*' || this.isHostname()"
+      message: "Host must be a valid hostname or '*' for all hosts."
+    },
+    (buf.validate.field).string.example = "*",
+    (buf.validate.field).string.example = "acme.com"
   ];
   // The ACL operation.
   ACLOperation operation = 7 [

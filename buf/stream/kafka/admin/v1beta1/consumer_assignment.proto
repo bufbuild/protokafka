@@ -21,9 +21,6 @@ import "buf/validate/validate.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/admin/v1beta1";
 
 // A Kafka consumer assignment.
-//
-// TODO: It feels like consumer lag could fit on here? The returned values for consumer lag
-// are all the assignment values, plus the lag.
 message ConsumerAssignment {
   // The ID of the Cluster that contains the Consumer.
   string cluster_id = 1 [
@@ -55,5 +52,8 @@ message ConsumerAssignment {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The assigned partition.
-  uint32 partition_id = 6;
+  int32 partition_id = 6 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
 }

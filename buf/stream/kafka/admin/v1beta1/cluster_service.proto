@@ -63,7 +63,7 @@ message GetClustersRequest {
 }
 
 message GetClustersResponse {
-  // The retreived Clusters in the same order as requested.
+  // The retrieved Clusters in the same order as requested.
   repeated Cluster clusters = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000

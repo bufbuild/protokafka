@@ -93,7 +93,7 @@ message GetTopicRequest {
 }
 
 message GetTopicResponse {
-  // The retreived Topic.
+  // The retrieved Topic.
   Topic topic = 1 [(buf.validate.field).required = true];
 }
 
@@ -127,7 +127,7 @@ message GetTopicsRequest {
 }
 
 message GetTopicsResponse {
-  // The retreived Topics in the same order as requested.
+  // The retrieved Topics in the same order as requested.
   repeated Topic topics = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
