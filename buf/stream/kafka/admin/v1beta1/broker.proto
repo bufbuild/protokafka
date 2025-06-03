@@ -22,10 +22,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // A Kafka broker.
 //
-// TODO: Node? This is called Node in Kafka.
-// TODO: string rack?
 // TODO: bool is_fenced?
-// TODO: specific metadata from the server, like zone?
 message Broker {
   // The ID of the Broker.
   //
@@ -46,5 +43,13 @@ message Broker {
   uint32 port = 4 [
     (buf.validate.field).uint32.gte = 1,
     (buf.validate.field).uint32.lte = 65535
+  ];
+  // The rack (or zone) of the Broker.
+  //
+  // TODO: pattern/max?
+  // TODO: Rename to zone? location?
+  string rack = 5 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
   ];
 }

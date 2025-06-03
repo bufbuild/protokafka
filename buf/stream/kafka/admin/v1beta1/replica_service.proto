@@ -61,13 +61,16 @@ message GetReplicaRequest {
     ];
   }
   // The ID of the Partition.
-  uint32 partition_id = 4;
+  int32 partition_id = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
   // The ID of the Broker.
   uint32 broker_id = 5;
 }
 
 message GetReplicaResponse {
-  // The retreived Replica.
+  // The retrieved Replica.
   Replica replicas = 1 [(buf.validate.field).required = true];
 }
 
@@ -93,7 +96,10 @@ message GetReplicasRequest {
       ];
     }
     // The ID of the Partition.
-    uint32 partition_id = 4;
+    int32 partition_id = 4 [
+      (buf.validate.field).int32.gte = 0,
+      (buf.validate.field).int32.lte = 65536
+    ];
     // The ID of the Broker.
     uint32 broker_id = 5;
   }
@@ -105,7 +111,7 @@ message GetReplicasRequest {
 }
 
 message GetReplicasResponse {
-  // The retreived Replicas in the same order as requested.
+  // The retrieved Replicas in the same order as requested.
   repeated Replica replicas = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
@@ -168,7 +174,10 @@ message ListReplicasByPartitionRequest {
     ];
   }
   // The ID of the Partition.
-  uint32 partition_id = 6;
+  int32 partition_id = 6 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
 }
 
 message ListReplicasByPartitionResponse {

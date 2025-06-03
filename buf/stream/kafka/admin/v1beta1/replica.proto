@@ -46,7 +46,10 @@ message Replica {
   // This ID will be between 0 and (num_partitions - 1).
   //
   // Unique within a given Topic.
-  int32 partition_id = 4 [(buf.validate.field).int32.gte = 0];
+  int32 partition_id = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
   // The ID of the Broker.
   int32 broker_id = 5 [(buf.validate.field).int32.gte = 0];
   // True if this Replica is the leader of the Partition.
