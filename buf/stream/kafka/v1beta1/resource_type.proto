@@ -18,16 +18,19 @@ package buf.stream.kafka.v1beta1;
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// A type of resource.
+// A type of resource for ACL permissions.
 enum ResourceType {
   RESOURCE_TYPE_UNSPECIFIED = 0;
-
   // In a filter, matches any resource type.
   RESOURCE_TYPE_ANY = 1;
-
+  // A Kafka topic resource.
   RESOURCE_TYPE_TOPIC = 2;
+  // A consumer group resource.
   RESOURCE_TYPE_GROUP = 3;
+  // A Kafka cluster resource.
   RESOURCE_TYPE_CLUSTER = 4;
+  // A transactional ID resource for exactly-once semantics.
   RESOURCE_TYPE_TRANSACTIONAL_ID = 5;
+  // A delegation token resource for authentication.
   RESOURCE_TYPE_DELEGATION_TOKEN = 6;
 }
