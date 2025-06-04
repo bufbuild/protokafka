@@ -1,0 +1,110 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// TODO: The below is copied in two places, figure out where to document.
+//
+// Create sessions for atomicity, idempotency and fencing.
+//
+// This service is used in conjunction with the RecordService when producing Records and
+// committing offsets.
+//
+// With respect to atomicity and idempotency guarantees using this API, there are three levels
+// of safety that can be provided.
+//
+// 1. No guarantees
+//
+// If neither atomicity nor idempotency is required, this service and the resulting session IDs
+// do not need to be used. Session IDs are always optional.
+//
+// 2. Idempotency
+//
+// If only idempotency is required, session IDs can be created using CreateIdempotentSession and
+// specifying the resulting session ID on relevant RPCs.
+//
+// 3. Idempotency, atomicity, and fencing
+//
+// If all properties are required, session IDs can be created using BeginTransactionalSession and
+// specifying the resulting session ID on relevant RPCs. In this mode, the caller must complete each
+// transactional session using CommitTransactionalSession or AbortTransactionalSession.
+//
+// To achieve idempotency, callers will also be required to specify sequence numbers when
+// producing Records.
+//
+// Note to advanced Kafka users:
+//
+// This service is primarily designed to work with versions 4.0+ of the Kafka protocol, and
+// specifically the new transaction API. It is possible to implement this API on top of
+// older versions of the Kafka protocol, however this API will not allow the same session
+// to be used for multiple transactions. This, however, has been proven to be unsafe since
+// Kafka RPCs can arrive out of order and older commits/aborts can commit or abort newer
+// transactions. See https://jepsen.io/analyses/bufstream-0.1.0 for more details.
+//
+// We've also chosen to make every transaction completely isolated, and not return new
+// session IDs on commit/abort, for simplicity TODO make this documentation better.
+service TransactionService {
+  // Begin a new idempotent and atomic session.
+  //
+  // The resulting session ID must be specified on relevant RPCs to achieve idempotency and atomicity.
+  //
+  // Each session must be completed via a call to CommitTransactionalSession or AbortTransactionalSession.
+  rpc BeginTransaction(BeginTransactionRequest) returns (BeginTransactionResponse);
+  // Successfully complete a single transactional session.
+  //
+  //
+  // This can only be used with session IDs created with CreateTransactionalSession. If a session ID
+  // created with CreateIdempotentSession is given to this RPC, an error will be returned.
+  //
+  // If the session ID was already committed or aborted, and error will be returned.
+  rpc EndTransaction(EndTransactionRequest) returns (EndTransactionResponse);
+}
+
+message BeginTransactionRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The caller-specified ID that uniquely identifies the given producer.
+  //
+  // This must remain consistent across restarts for a given producer to ensure fencing.
+  string fence_id = 2;
+  // The previous session, if any.
+  //
+  // The previous session must have been created with BeginTransaction or an error will be returned.
+  string previous_transaction_id = 3;
+}
+
+message BeginTransactionResponse {
+  // The resulting session.
+  //
+  // The session is purposefully opaque, and users should not rely on its shape. In typical
+  // implementations, this string will likely represent a Kakfa producer ID and producer epoch.
+  string transaction_id = 1 [(buf.validate.field).required = true];
+}
+
+message EndTransactionRequest {
+  // The the transactional session to commit.
+  string transaction_id = 1 [(buf.validate.field).required = true];
+  // Whether to abort the transaction.
+  //
+  // If false, the transaction is committed.
+  bool abort = 2;
+}
+
+message EndTransactionResponse {}

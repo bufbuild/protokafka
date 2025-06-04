@@ -16,12 +16,21 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-enum RecordLocation {
-  RECORD_LOCATION_UNSPECIFIED = 0;
-  // The
-  RECORD_LOCATION_LOW_WATERMARK = 1;
-  RECORD_LOCATION_HIGH_WATERMARK = 2;
-  RECORD_LOCATION_LAST_STABLE_OFFSET = 3;
+// The location of a Record within a Topic.
+message RecordLocation {
+  // The ID of the Partition that the Record was written to.
+  int32 partition_id = 1 [(buf.validate.field).int32.gte = 0];
+  // The offset of the Record within the Partition.
+  int64 offset = 2 [(buf.validate.field).int64.gte = 0];
+  // The Timestamp of the Record.
+  //
+  // If there was no timestamp specified on the Record, this will be the timestamp that
+  // the server picked for this Record. If the Topic is configured via message.timestamp.type
+  // to use LogAppendTime for Records, then this will equal the log append time.
+  google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
 }

@@ -1,0 +1,81 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/acl_operation.proto";
+import "buf/stream/kafka/v1beta1/acl_permission.proto";
+import "buf/stream/kafka/v1beta1/pattern_type.proto";
+import "buf/stream/kafka/v1beta1/resource_type.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// A Kafka ACL.
+message ACL {
+  // The ID of the Cluster the ACL belongs to.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The resource type.
+  ResourceType resource_type = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true,
+    (buf.validate.field).enum.not_in = 1 // RESOURCE_TYPE_ANY
+  ];
+  // The resource name, or "*" for all resources of the given type.
+  //
+  // TODO: unset for all resources of the given type?
+  // TODO: min/max?
+  string resource_name = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The pattern type.
+  PatternType pattern_type = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true,
+    (buf.validate.field).enum.not_in = 1, // PATTERN_TYPE_ANY
+    (buf.validate.field).enum.not_in = 2 // PATTERN_TYPE_MATCH
+  ];
+  // The ACL principal.
+  //
+  // TODO: min/max?
+  string principal = 5 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249
+  ];
+  // The ACL host, or "*" for all hosts.
+  string host = 6 [
+    (buf.validate.field).cel = {
+      id: "buf.stream.kafka.admin.v1beta1.ACL.host"
+      expression: "this == '*' || this.isHostname()"
+      message: "Host must be a valid hostname or '*' for all hosts."
+    },
+    (buf.validate.field).string.example = "*",
+    (buf.validate.field).string.example = "acme.com"
+  ];
+  // The ACL operation.
+  ACLOperation operation = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true,
+    (buf.validate.field).enum.not_in = 1 // ACL_OPERATION_ANY
+  ];
+  // The ACL permission.
+  ACLPermission permission = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true,
+    (buf.validate.field).enum.not_in = 1 // ACL_PERMISSION_ANY
+  ];
+}

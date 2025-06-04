@@ -1,0 +1,64 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/stream/kafka/v1beta1/group_state.proto";
+import "buf/stream/kafka/v1beta1/group_type.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// A Kafka consumer group.
+//
+// TODO: Lag summary?
+// TODO: authorized_operations, group_epoch, target_assignment_epoch?
+// TODO: is_mixed_consumer_group? Only on REST proxy.
+message ConsumerGroup {
+  // The ID of the ConsumerGroup.
+  //
+  // Unique within a given Cluster.
+  string id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The ID of the Cluster that contains the ConsumerGroup.
+  string cluster_id = 2 [(buf.validate.field).required = true];
+  // True if the ConsumerHGroup is simple.
+  bool is_simple = 3;
+  // The classpath of the partition assignor.
+  //
+  // Example: org.apache.kafka.clients.consumer.RoundRobinAssignor.
+  string partition_assignor = 4 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    // TODO: What are valid classpaths?
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9.]*$"
+  ];
+  // The group state.
+  GroupState group_state = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The group type.
+  GroupType group_type = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  // The ID of the coordinator Broker.
+  int32 coordinator_broker_id = 7 [(buf.validate.field).int32.gte = 0];
+}
