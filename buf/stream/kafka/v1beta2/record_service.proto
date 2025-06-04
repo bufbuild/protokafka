@@ -26,6 +26,8 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 service RecordService {
   // Produce a single record.
   rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);
+    // Produce a batch of records and offset commits
+  rpc ProduceBatch(ProduceBatchRequest) returns (ProduceBatchResponse);
 }
 
 message ProduceRecordRequest {
@@ -75,10 +77,14 @@ message ProduceRecordRequest {
 }
 
 message ProduceRecordResponse {
+  // TODO: Should we reuse RecordLocation here?
+
   // The ID of the Partition that the Record was written to.
   int32 partition_id = 1 [(buf.validate.field).int32.gte = 0];
   // The offset of the Record in the Partition.
   int64 offset = 2 [(buf.validate.field).int64.gte = 0];
   // The timestamp of the Record.
   google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
+
+  int32 next_sequence_number = 7 [(buf.validate.field).int32.gte = 0];
 }

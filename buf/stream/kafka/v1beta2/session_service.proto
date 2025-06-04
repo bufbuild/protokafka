@@ -31,8 +31,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // 1. No guarantees
 //
 // If neither atomicity nor idempotency is required, this service and the resulting session IDs
-// do not need to be used. Session IDs are always optional in RPCs that concern atomicity and
-// idempotency.
+// do not need to be used. Session IDs are always optional.
 //
 // 2. Idempotency
 //
@@ -41,42 +40,52 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 //
 // 3. Idempotency, atomicity, and fencing
 //
-// If all properties are required, session IDs can be created using CreateTransactionalSession and
-// specifying the resulting session ID on relevant RPCs. Multiple transactions can result from
-// this single session ID. In this mode, the caller must complete each transaction using
-// CommitTransactionalSession or AbortTransactionalSession.
+// If all properties are required, session IDs can be created using BeginTransactionalSession and
+// specifying the resulting session ID on relevant RPCs. In this mode, the caller must complete each
+// transactional session using CommitTransactionalSession or AbortTransactionalSession.
 //
 // To achieve idempotency, callers will also be required to specify sequence numbers when
 // producing Records.
+//
+// Note to advanced Kafka users:
+//
+// This service is primarily designed to work with versions 4.0+ of the Kafka protocol, and
+// specifically the new transaction API. It is possible to implement this API on top of
+// older versions of the Kafka protocol, however this API will not allow the same session
+// to be used for multiple transactions. This, however, has been proven to be unsafe since
+// Kafka RPCs can arrive out of order and older commits/aborts can commit or abort newer
+// transactions. See https://jepsen.io/analyses/bufstream-0.1.0 for more details.
+//
+// We've also chosen to make every transaction completely isolated, and not return new
+// session IDs on commit/abort, for simplicity TODO make this documentation better.
 service SessionService {
   // Create a new idempotent session.
   //
-  // The resulting session ID must be specified (along with a sequence number) on relevant RPCs.
+  // The resulting session ID must be specified on relevant RPCs to achieve idempotency.
+  //
   // Note that session IDs created with CreateIdempotentSession do not need to (and cannot) be
   // completed via a commit or abort call.
   rpc CreateIdempotentSession(CreateIdempotentSessionRequest) returns (CreateIdempotentSessionResponse);
-  // Create a new idempotent and atomic session.
+  // Begin a new idempotent and atomic session.
   //
-  // The resulting session ID must be specified (along with a sequence number) on relevant RPCs.
+  // The resulting session ID must be specified on relevant RPCs to achieve idempotency and atomicity.
   //
-  // The session can result in multiple transactions. Each transaction must be completed via a call
-  // to CommitTransactionalSession or AbortTransactionalSession using the resulting session ID.
-  rpc CreateTransactionalSession(CreateTransactionalSessionRequest) returns (CreateTransactionalSessionResponse);
-  // Commit a single transaction using a transactional session ID.
+  // Each session must be completed via a call to CommitTransactionalSession or AbortTransactionalSession.
+  rpc BeginTransactionalSession(CreateTransactionalSessionRequest) returns (CreateTransactionalSessionResponse);
+  // Successfully complete a single transactional session.
   //
-  // Can be invoked multiple times for the same session ID. This will result in the current transaction
-  // being committed and a new transaction being created.
   //
   // This can only be used with session IDs created with CreateTransactionalSession. If a session ID
-  // created with CreateIdempotentSession is given to this RPC, an error will be returned
+  // created with CreateIdempotentSession is given to this RPC, an error will be returned.
+  //
+  // If the session ID was already committed or aborted, and error will be returned.
   rpc CommitTransactionalSession(CommitTransactionalSessionRequest) returns (CommitTransactionalSessionResponse);
-  // Abort a single transaction using a transactional session ID.
-  //
-  // Can be invoked multiple times for the same session ID.This will result in the current transaction
-  // being aborted and a new transaction being created.
+  // Abort a single transactional session.
   //
   // This can only be used with session IDs created with CreateTransactionalSession. If a session ID
-  // created with CreateIdempotentSession is given to this RPC, an error will be returned
+  // created with CreateIdempotentSession is given to this RPC, an error will be returned.
+  //
+  // If the session ID was already committed or aborted, and error will be returned.
   rpc AbortTransactionalSession(AbortTransactionalSessionRequest) returns (AbortTransactionalSessionResponse);
 }
 
@@ -111,14 +120,14 @@ message CreateTransactionalSessionResponse {
 }
 
 message CommitTransactionalSessionRequest {
-  // The transactional session ID to commit.
+  // The the transactional session to commit.
   string session_id = 1 [(buf.validate.field).required = true];
 }
 
 message CommitTransactionalSessionResponse {}
 
 message AbortTransactionalSessionRequest {
-  // The transactional session ID to abort.
+  // The ID of the transactional session to abort.
   string session_id = 1 [(buf.validate.field).required = true];
 }
 
