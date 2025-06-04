@@ -153,23 +153,23 @@ message UpdateGroupOffsetResponse {
 message UpdateGroupOffsetsRequest {
   // A GroupOffset to update.
   message Value {
-    // The ID of the Cluster that contains the Group.
-    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the Group.
-    string group_id = 2 [(buf.validate.field).required = true];
+    string group_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 3 [(buf.validate.field).required = true];
+    TopicRef topic_ref = 2 [(buf.validate.field).required = true];
     // The partition id to update.
-    int32 partition_id = 4 [
+    int32 partition_id = 3 [
       (buf.validate.field).int32.gte = 0,
       (buf.validate.field).int32.lte = 65536
     ];
     // The offset to set.
-    int64 offset = 5 [(buf.validate.field).int64.gte = 0];
+    int64 offset = 4 [(buf.validate.field).int64.gte = 0];
   }
 
+  // The ID of the Cluster that contains the Groups.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The GroupOffsets to update.
-  repeated Value values = 1 [
+  repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
@@ -202,24 +202,24 @@ message DeleteGroupOffsetResponse {}
 message DeleteGroupOffsetsRequest {
   // A GroupOffset to delete.
   message Value {
-    // The ID of the Cluster that contains the Group.
-    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the Group.
-    string group_id = 2 [(buf.validate.field).required = true];
+    string group_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 3 [(buf.validate.field).required = true];
+    TopicRef topic_ref = 4 [(buf.validate.field).required = true];
     // The partition ids to limit to.
     //
     // If empty, offsets for all partitions are deleted.
-    repeated int32 partition_ids = 4 [
+    repeated int32 partition_ids = 3 [
       (buf.validate.field).repeated.max_items = 1000,
       (buf.validate.field).repeated.items.int32.gte = 0,
       (buf.validate.field).repeated.items.int32.lte = 65536
     ];
   }
 
+  // The ID of the Cluster that contains the Groups.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The GroupOffsets to delete.
-  repeated Value values = 1 [
+  repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
