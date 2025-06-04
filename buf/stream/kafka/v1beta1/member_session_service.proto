@@ -22,15 +22,15 @@ import "google/protobuf/duration.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-service SessionService {
-  rpc BeginSession(BeginSessionRequest) returns (BeginSessionResponse);
-  rpc HeartbeatSession(HeartbeatSessionRequest) returns (HeartbeatSessionResponse);
-  rpc EndSession(EndSessionRequest) returns (EndSessionResponse);
+service MemberSessionService {
+  rpc BeginMemberSession(BeginMemberSessionRequest) returns (BeginMemberSessionResponse);
+  rpc HeartbeatMemberSession(HeartbeatMemberSessionRequest) returns (HeartbeatMemberSessionResponse);
+  rpc EndMemberSession(EndMemberSessionRequest) returns (EndMemberSessionResponse);
 }
 
-message BeginSessionRequest {
+message BeginMemberSessionRequest {
   option (buf.validate.message).cel = {
-    id: "buf.stream.kafka.v1beta1.BeginSessionRequest.topic_refs_topic_name_pattern"
+    id: "buf.stream.kafka.v1beta1.BeginMemberSessionRequest.topic_refs_topic_name_pattern"
     message: "at least one of topic_refs or topic_name_pattern must be set"
     expression: "has(this.topic_refs) || has(this.topic_name_pattern)"
   };
@@ -40,7 +40,7 @@ message BeginSessionRequest {
   // The ID of the Group to join as part of the session.
   string group_id = 2 [(buf.validate.field).required = true];
   // The previous session ID, if any.
-  string previous_session_id = 3 [(buf.validate.field).required = true];
+  string previous_member_session_id = 3 [(buf.validate.field).required = true];
   // The Topics that the Member is interested in.
   //
   // Either this must contain a value or topic_pattern must be set (and match a Topic name).
@@ -57,29 +57,29 @@ message BeginSessionRequest {
   google.protobuf.Duration rebalance_timeout = 7;
 }
 
-message BeginSessionResponse {
+message BeginMemberSessionResponse {
   // The new session ID.
   //
   // The transaction is purposefully opaque, and users should not rely on its shape. In typical
   // implementations, this string will likely represent a Kakfa group ID, member ID,
   // and generation.
-  string session_id = 1 [(buf.validate.field).required = true];
+  string member_session_id = 1 [(buf.validate.field).required = true];
 }
 
-message HeartbeatSessionRequest {
+message HeartbeatMemberSessionRequest {
   // The ID of the Cluster.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The session ID.
-  string session_id = 2 [(buf.validate.field).required = true];
+  string member_session_id = 2 [(buf.validate.field).required = true];
 }
 
-message HeartbeatSessionResponse {}
+message HeartbeatMemberSessionResponse {}
 
-message EndSessionRequest {
+message EndMemberSessionRequest {
   // The ID of the Cluster.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The session ID.
-  string session_id = 2 [(buf.validate.field).required = true];
+  string member_session_id = 2 [(buf.validate.field).required = true];
 }
 
-message EndSessionResponse {}
+message EndMemberSessionResponse {}
