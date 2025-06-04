@@ -197,6 +197,12 @@ message FetchRecordResponse {
 }
 
 message FetchRecordsRequest {
+  option (buf.validate.message).cel = {
+    id: "buf.stream.kafka.v1beta2.FetchRecordsRequest.min_max_bytes"
+    message: "min_bytes must be less than or equal to max_bytes"
+    expression: "this.min_bytes <= this.max_bytes"
+  };
+
   // The ID of the Cluster.
   string cluster_id = 1 [
     (buf.validate.field).string.min_len = 1,
