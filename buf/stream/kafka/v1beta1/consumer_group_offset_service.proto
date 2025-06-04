@@ -36,13 +36,13 @@ service ConsumerGroupOffsetService {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
   // Update the offset for a consumer group, topic, and partition.
-  rpc UpdateConsumerGroupOffset(UpdateConsumerGroupOffsetRequest) returns (UpdateConsumerGroupOffsetResponse) {}
+  rpc UpdateConsumerGroupOffset(UpdateConsumerGroupOffsetRequest) returns (UpdateConsumerGroupOffsetResponse);
   // Update the offsets for a list of consumer group, topic, and partitions.
-  rpc UpdateConsumerGroupOffsets(UpdateConsumerGroupOffsetsRequest) returns (UpdateConsumerGroupOffsetsResponse) {}
+  rpc UpdateConsumerGroupOffsets(UpdateConsumerGroupOffsetsRequest) returns (UpdateConsumerGroupOffsetsResponse);
   // Delete the offset for a consumer group, topic, and partition.
-  rpc DeleteConsumerGroupOffset(DeleteConsumerGroupOffsetRequest) returns (DeleteConsumerGroupOffsetResponse) {}
+  rpc DeleteConsumerGroupOffset(DeleteConsumerGroupOffsetRequest) returns (DeleteConsumerGroupOffsetResponse);
   // Delete the offsets for a list of consumer group, topic, and partitions.
-  rpc DeleteConsumerGroupOffsets(DeleteConsumerGroupOffsetsRequest) returns (DeleteConsumerGroupOffsetsResponse) {}
+  rpc DeleteConsumerGroupOffsets(DeleteConsumerGroupOffsetsRequest) returns (DeleteConsumerGroupOffsetsResponse);
 }
 
 message GetConsumerGroupOffsetRequest {

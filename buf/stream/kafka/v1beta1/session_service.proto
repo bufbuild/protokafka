@@ -21,9 +21,9 @@ import "buf/validate/validate.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
 service SessionService {
-  rpc BeginSession(BeginSessionRequest) returns (BeginSessionResponse) {}
-  rpc HeartbeatSession(HeartbeatSessionRequest) returns (HeartbeatSessionResponse) {}
-  rpc EndSession(EndSessionRequest) returns (EndSessionResponse) {}
+  rpc BeginSession(BeginSessionRequest) returns (BeginSessionResponse);
+  rpc HeartbeatSession(HeartbeatSessionRequest) returns (HeartbeatSessionResponse);
+  rpc EndSession(EndSessionRequest) returns (EndSessionResponse);
 }
 
 message BeginSessionRequest {

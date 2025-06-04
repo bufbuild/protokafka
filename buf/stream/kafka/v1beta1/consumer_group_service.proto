@@ -38,11 +38,11 @@ service ConsumerGroupService {
   // Join a ConsumerGroup.
   //
   // If no ConsumerGroup with the given ID exists, it will be created.
-  rpc JoinConsumerGroup(JoinConsumerGroupRequest) returns (JoinConsumerGroupResponse) {}
+  rpc JoinConsumerGroup(JoinConsumerGroupRequest) returns (JoinConsumerGroupResponse);
   // Delete a ConsumerGroup.
-  rpc DeleteConsumerGroup(DeleteConsumerGroupRequest) returns (DeleteConsumerGroupResponse) {}
+  rpc DeleteConsumerGroup(DeleteConsumerGroupRequest) returns (DeleteConsumerGroupResponse);
   // Delete ConsumerGroups.
-  rpc DeleteConsumerGroups(DeleteConsumerGroupsRequest) returns (DeleteConsumerGroupsResponse) {}
+  rpc DeleteConsumerGroups(DeleteConsumerGroupsRequest) returns (DeleteConsumerGroupsResponse);
 }
 
 message GetConsumerGroupRequest {
