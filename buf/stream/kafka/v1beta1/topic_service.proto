@@ -17,6 +17,7 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/stream/kafka/v1beta1/topic.proto";
+import "buf/stream/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
@@ -75,17 +76,7 @@ message GetTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
-  oneof topic_ref {
-    option (buf.validate.oneof).required = true;
-    // The ID of the Topic.
-    string topic_id = 2 [(buf.validate.field).string.uuid = true];
-    // The name of the Topic.
-    string topic_name = 3 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-  }
+  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
 }
 
 message GetTopicResponse {
@@ -94,28 +85,13 @@ message GetTopicResponse {
 }
 
 message GetTopicsRequest {
-  // A Topic to retreive.
-  message Value {
-    // The reference to the Topic, either an ID or a name.
-    oneof topic_ref {
-      option (buf.validate.oneof).required = true;
-      // The ID of the Topic.
-      string topic_id = 1 [(buf.validate.field).string.uuid = true];
-      // The name of the Topic.
-      string topic_name = 2 [
-        (buf.validate.field).string.min_len = 1,
-        (buf.validate.field).string.max_len = 249,
-        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-      ];
-    }
-  }
-
   // The ID of the Cluster the Topics belong to.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The Topics to request.
-  repeated Value values = 2 [
+  repeated TopicRef topic_refs = 2 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
+    (buf.validate.field).repeated.max_items = 1000,
+    (buf.validate.field).repeated.items.required = true
   ];
 }
 
@@ -201,19 +177,9 @@ message UpdateTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
-  oneof topic_ref {
-    option (buf.validate.oneof).required = true;
-    // The ID of the Topic.
-    string topic_id = 2 [(buf.validate.field).string.uuid = true];
-    // The name of the Topic.
-    string topic_name = 3 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-  }
+  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
   // The number of partitions.
-  optional int32 partition_count = 4 [(buf.validate.field).int32.gte = 1];
+  optional int32 partition_count = 3 [(buf.validate.field).int32.gte = 1];
 }
 
 message UpdateTopicResponse {
@@ -225,19 +191,9 @@ message UpdateTopicsRequest {
   // An individual request to update a Topic.
   message Value {
     // The reference to the Topic, either an ID or a name.
-    oneof topic_ref {
-      option (buf.validate.oneof).required = true;
-      // The ID of the Topic.
-      string topic_id = 1 [(buf.validate.field).string.uuid = true];
-      // The name of the Topic.
-      string topic_name = 2 [
-        (buf.validate.field).string.min_len = 1,
-        (buf.validate.field).string.max_len = 249,
-        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-      ];
-    }
+    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
     // The number of partitions.
-    optional int32 partition_count = 3 [(buf.validate.field).int32.gte = 1];
+    optional int32 partition_count = 2 [(buf.validate.field).int32.gte = 1];
   }
 
   // The ID of the Cluster the Topics belong to.
@@ -261,44 +217,19 @@ message DeleteTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
-  oneof topic_ref {
-    option (buf.validate.oneof).required = true;
-    // The ID of the Topic.
-    string topic_id = 2 [(buf.validate.field).string.uuid = true];
-    // The name of the Topic.
-    string topic_name = 3 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-  }
+  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
 }
 
 message DeleteTopicResponse {}
 
 message DeleteTopicsRequest {
-  // A Topic to delete.
-  message Value {
-    // The reference to the Topic, either an ID or a name.
-    oneof topic_ref {
-      option (buf.validate.oneof).required = true;
-      // The ID of the Topic.
-      string topic_id = 1 [(buf.validate.field).string.uuid = true];
-      // The name of the Topic.
-      string topic_name = 2 [
-        (buf.validate.field).string.min_len = 1,
-        (buf.validate.field).string.max_len = 249,
-        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-      ];
-    }
-  }
-
   // The ID of the Cluster the Topics belong to.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The Topics to delete.
-  repeated Value values = 2 [
+  repeated TopicRef topic_refs = 2 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
+    (buf.validate.field).repeated.max_items = 1000,
+    (buf.validate.field).repeated.items.required = true
   ];
 }
 

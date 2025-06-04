@@ -17,6 +17,7 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/stream/kafka/v1beta1/replica.proto";
+import "buf/stream/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
@@ -45,24 +46,14 @@ message GetReplicaRequest {
   // The ID of the Cluster the Replica belongs to.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
-  oneof topic_ref {
-    option (buf.validate.oneof).required = true;
-    // The ID of the Topic.
-    string topic_id = 2 [(buf.validate.field).string.uuid = true];
-    // The name of the Topic.
-    string topic_name = 3 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-  }
+  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
   // The ID of the Partition.
-  int32 partition_id = 4 [
+  int32 partition_id = 3 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
   // The ID of the Broker.
-  int32 broker_id = 5 [(buf.validate.field).int32.gte = 0];
+  int32 broker_id = 4 [(buf.validate.field).int32.gte = 0];
 }
 
 message GetReplicaResponse {
@@ -74,24 +65,14 @@ message GetReplicasRequest {
   // A Replica to retreive.
   message Value {
     // The reference to the Topic, either an ID or a name.
-    oneof topic_ref {
-      option (buf.validate.oneof).required = true;
-      // The ID of the Topic.
-      string topic_id = 1 [(buf.validate.field).string.uuid = true];
-      // The name of the Topic.
-      string topic_name = 2 [
-        (buf.validate.field).string.min_len = 1,
-        (buf.validate.field).string.max_len = 249,
-        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-      ];
-    }
+    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
     // The ID of the Partition.
-    int32 partition_id = 3 [
+    int32 partition_id = 2 [
       (buf.validate.field).int32.gte = 0,
       (buf.validate.field).int32.lte = 65536
     ];
     // The ID of the Broker.
-    int32 broker_id = 4 [(buf.validate.field).int32.gte = 0];
+    int32 broker_id = 3 [(buf.validate.field).int32.gte = 0];
   }
 
   // The ID of the Cluster the Replicas belong to.
@@ -147,19 +128,9 @@ message ListReplicasByPartitionRequest {
   // The ID of the Cluster tha Replica belongs to.
   string cluster_id = 3 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
-  oneof topic_ref {
-    option (buf.validate.oneof).required = true;
-    // The ID of the Topic.
-    string topic_id = 4 [(buf.validate.field).string.uuid = true];
-    // The name of the Topic.
-    string topic_name = 5 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-  }
+  TopicRef topic_ref = 4 [(buf.validate.field).required = true];
   // The ID of the Partition.
-  int32 partition_id = 6 [
+  int32 partition_id = 5 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
