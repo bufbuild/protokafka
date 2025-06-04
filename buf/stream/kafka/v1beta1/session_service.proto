@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
+import "buf/stream/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/duration.proto";
 
@@ -28,16 +29,32 @@ service SessionService {
 }
 
 message BeginSessionRequest {
+  option (buf.validate.message).cel = {
+    id: "buf.stream.kafka.v1beta1.BeginSessionRequest.topic_refs_topic_name_pattern"
+    message: "at least one of topic_refs or topic_name_pattern must be set"
+    expression: "has(this.topic_refs) || has(this.topic_name_pattern)"
+  };
+
   // The ID of the Cluster.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup to join as part of the session.
   string consumer_group_id = 2 [(buf.validate.field).required = true];
   // The previous session ID, if any.
   string previous_session_id = 3 [(buf.validate.field).required = true];
+  // The Topics that the Consumer is interested in.
+  //
+  // Either this must contain a value or topic_pattern must be set (and match a Topic name).
+  // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
+  repeated TopicRef topic_refs = 4;
+  // The RE2 pattern of Topics that the Consumer is interested in.
+  //
+  // Either this must contain a value (and match a Topic name) or topic_refs must be non-empty.
+  // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
+  string topic_name_pattern = 5;
   // How long until timing the session out if there is no heartbeat.
-  google.protobuf.Duration timeout = 4;
+  google.protobuf.Duration timeout = 6;
   // How long until the coordinator will wait for each consumer to rejoin.
-  google.protobuf.Duration rebalance_timeout = 5;
+  google.protobuf.Duration rebalance_timeout = 7;
 }
 
 message BeginSessionResponse {
