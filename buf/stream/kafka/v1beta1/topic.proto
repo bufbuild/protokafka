@@ -47,8 +47,5 @@ message Topic {
     (buf.validate.field).uint32.lte = 4096
   ];
   // The number of partitions.
-  uint32 partition_count = 8 [
-    (buf.validate.field).uint32.gte = 1,
-    (buf.validate.field).uint32.lte = 65536
-  ];
+  int32 partition_count = 8 [(buf.validate.field).int32.gte = 1];
 }

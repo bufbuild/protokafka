@@ -20,9 +20,14 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // A type of group.
 enum GroupType {
+  // The group type is not specified.
   GROUP_TYPE_UNSPECIFIED = 0;
+  // A consumer group using the new consumer group protocol with improved rebalancing and partition assignment.
   GROUP_TYPE_CONSUMER = 1;
+  // A classic consumer group using the traditional consumer group protocol for backward compatibility.
   GROUP_TYPE_CLASSIC = 2;
+  // A share group that allows multiple consumers to share the same partition with advanced message delivery semantics.
   GROUP_TYPE_SHARE = 3;
+  // A Kafka Streams application group that manages stream processing topology and state stores.
   GROUP_TYPE_STREAMS = 4;
 }

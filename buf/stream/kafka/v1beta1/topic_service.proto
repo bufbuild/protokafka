@@ -158,10 +158,7 @@ message CreateTopicRequest {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The number of partitions.
-  uint32 partition_count = 8 [
-    (buf.validate.field).uint32.gte = 1,
-    (buf.validate.field).uint32.lte = 65536
-  ];
+  int32 partition_count = 8 [(buf.validate.field).int32.gte = 1];
 }
 
 message CreateTopicResponse {
@@ -181,10 +178,7 @@ message CreateTopicsRequest {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
     // The number of partitions.
-    uint32 partition_count = 8 [
-      (buf.validate.field).uint32.gte = 1,
-      (buf.validate.field).uint32.lte = 65536
-    ];
+    int32 partition_count = 8 [(buf.validate.field).int32.gte = 1];
   }
   // The Topics to create.
   repeated Value values = 1 [
@@ -217,10 +211,7 @@ message UpdateTopicRequest {
     ];
   }
   // The number of partitions.
-  optional uint32 partition_count = 4 [
-    (buf.validate.field).uint32.gte = 1,
-    (buf.validate.field).uint32.lte = 65536
-  ];
+  optional int32 partition_count = 4 [(buf.validate.field).int32.gte = 1];
 }
 
 message UpdateTopicResponse {
@@ -246,10 +237,7 @@ message UpdateTopicsRequest {
       ];
     }
     // The number of partitions.
-    optional uint32 partition_count = 4 [
-      (buf.validate.field).uint32.gte = 1,
-      (buf.validate.field).uint32.lte = 65536
-    ];
+    optional int32 partition_count = 4 [(buf.validate.field).int32.gte = 1];
   }
   // The Topics to update.
   repeated Value values = 1 [
