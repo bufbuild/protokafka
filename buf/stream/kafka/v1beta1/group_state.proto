@@ -21,12 +21,20 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // A state of a group.
 enum GroupState {
   GROUP_STATE_UNSPECIFIED = 0;
+  // The group is preparing to rebalance partition assignments among members.
   GROUP_STATE_PREPARING_REBALANCE = 1;
+  // The group is completing the rebalance process by finalizing partition assignments.
   GROUP_STATE_COMPLETING_REBALANCE = 2;
+  // The group is in a stable state with all members having assigned partitions and actively consuming.
   GROUP_STATE_STABLE = 3;
+  // The group is dead and no longer exists, typically after all members have left and metadata has been cleaned up.
   GROUP_STATE_DEAD = 4;
+  // The group exists but has no active members.
   GROUP_STATE_EMPTY = 5;
+  // The group is in the process of assigning partitions to members using the new consumer group protocol.
   GROUP_STATE_ASSIGNING = 6;
+  // The group is reconciling partition assignments and resolving any conflicts or changes.
   GROUP_STATE_RECONCILING = 7;
+  // The group is not ready to accept new members or process assignments.
   GROUP_STATE_NOT_READY = 8;
 }
