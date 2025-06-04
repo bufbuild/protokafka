@@ -35,7 +35,10 @@ service ConsumerGroupService {
   rpc ListConsumerGroups(ListConsumerGroupsRequest) returns (ListConsumerGroupsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-
+  // Join a ConsumerGroup.
+  //
+  // If no ConsumerGroup with the given ID exists, it will be created.
+  rpc JoinConsumerGroup(JoinConsumerGroupRequest) returns (JoinConsumerGroupResponse) {}
   // Delete a ConsumerGroup.
   rpc DeleteConsumerGroup(DeleteConsumerGroupRequest) returns (DeleteConsumerGroupResponse) {}
   // Delete ConsumerGroups.
@@ -139,3 +142,25 @@ message DeleteConsumerGroupsRequest {
   ];
 }
 message DeleteConsumerGroupsResponse {}
+
+message JoinConsumerGroupRequest {
+  // The ID of the Cluster that contains the ConsumerGroup.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The ID of the ConsumerGroup.
+  string consumer_group_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The client ID.
+  string client_id = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+}
+
+message JoinConsumerGroupResponse {
+  // The joined or created ConsumerGroup.
+  ConsumerGroup consumer_group = 1 [(buf.validate.field).required = true];
+}
