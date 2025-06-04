@@ -1,0 +1,41 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+// A reference to a Topic.
+//
+// Topics can be referenced by either an ID or a name. IDs were added in
+// KIP-516 to provide a consistent reference to a Topic, so that if a Topic with
+// the same name was deleted and re-created, the Topic would have different IDs.
+message TopicRef {
+  // The reference to the Topic, either an ID or a name.
+  oneof value {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string id = 1 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string name = 2 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+}
