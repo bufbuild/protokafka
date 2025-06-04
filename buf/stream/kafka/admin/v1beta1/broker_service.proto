@@ -39,11 +39,7 @@ service BrokerService {
 
 message GetBrokerRequest {
   // The ID of the Cluster the Broker belongs to.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the Broker.
   int32 broker_id = 2 [(buf.validate.field).int32.gte = 0];
 }
@@ -57,11 +53,7 @@ message GetBrokersRequest {
   // A Broker to retrieve.
   message Value {
     // The ID of the Cluster the Broker belongs to.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the Broker.
     int32 broker_id = 2 [(buf.validate.field).int32.gte = 0];
   }
@@ -90,11 +82,7 @@ message ListBrokersRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID of the Cluster the Brokers belong to.
-  string cluster_id = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 3 [(buf.validate.field).required = true];
 }
 
 message ListBrokersResponse {

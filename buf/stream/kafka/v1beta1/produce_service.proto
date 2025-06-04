@@ -60,11 +60,7 @@ service ProduceService {
 
 message GetProducerInfoRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The transactional ID to use.
   //
   // Optional.
@@ -89,11 +85,7 @@ message GetProducerInfoResponse {
 
 message ProduceRecordRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -133,11 +125,7 @@ message ProduceRecordResponse {
 
 message CommitOffsetRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -171,11 +159,7 @@ message CommitOffsetResponse {}
 
 message ProduceBatchRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // Information required to perform this operation using the transactions API.
   //
   // If transactional_id is specified, atomicity is guaranteed but not idempotency.
@@ -207,11 +191,7 @@ message ProduceBatchResponse {
 
 message ProduceStreamRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // Information required to perform this operation using the transactions API.
   //
   // If transactional_id is specified, atomicity is guaranteed but not idempotency.

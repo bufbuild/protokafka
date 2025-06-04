@@ -61,11 +61,7 @@ message ListACLsRequest {
   // The ID of the Cluster tha ACL belongs to.
   //
   // This is the only required parameter.
-  string cluster_id = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 3 [(buf.validate.field).required = true];
   // The ACL resource type to limit to.
   ResourceType resource_type = 4 [(buf.validate.field).enum.defined_only = true];
   // The ACL resource name to limit to.
@@ -106,11 +102,7 @@ message ListACLsResponse {
 
 message CreateACLRequest {
   // The ID of the Cluster the ACL belongs to.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The ACL resource type.
   ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
@@ -171,11 +163,7 @@ message CreateACLsRequest {
   // An individual request to create a ACL.
   message Value {
     // The ID of the Cluster the ACL belongs to.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ACL resource type.
     ResourceType resource_type = 2 [
       (buf.validate.field).required = true,
@@ -243,11 +231,7 @@ message CreateACLsResponse {
 
 message DeleteACLRequest {
   // The ID of the Cluster the ACL belongs to.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The ACL resource type to limit to.
   ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
@@ -295,11 +279,7 @@ message DeleteACLsRequest {
   // An individual request to delete a ACL.
   message Value {
     // The ID of the Cluster the ACL belongs to.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ACL resource type.
     ResourceType resource_type = 2 [
       (buf.validate.field).required = true,

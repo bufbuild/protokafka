@@ -47,11 +47,7 @@ service ConsumerGroupOffsetService {
 
 message GetConsumerGroupOffsetRequest {
   // The ID of the Cluster that contains the ConsumerGroup.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup.
   string consumer_group_id = 2 [
     (buf.validate.field).string.min_len = 1,
@@ -86,11 +82,7 @@ message GetConsumerGroupOffsetsRequest {
   // A ConsumerGroupOffset to retrieve.
   message Value {
     // The ID of the Cluster that contains the ConsumerGroup.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup.
     string consumer_group_id = 2 [
       (buf.validate.field).string.min_len = 1,
@@ -141,11 +133,7 @@ message ListConsumerGroupOffsetsRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID of the Cluster that contains the ConsumerGroup.
-  string cluster_id = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 3 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup.
   string consumer_group_id = 4 [
     (buf.validate.field).string.min_len = 1,
@@ -178,11 +166,7 @@ message ListConsumerGroupOffsetsResponse {
 
 message UpdateConsumerGroupOffsetRequest {
   // The ID of the Cluster that contains the offset.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup that contains the offset.
   string consumer_group_id = 2 [
     (buf.validate.field).string.min_len = 1,
@@ -220,11 +204,7 @@ message UpdateConsumerGroupOffsetsRequest {
   // A ConsumerGroupOffset to update.
   message Value {
     // The ID of the Cluster that contains the ConsumerGroup.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup.
     string consumer_group_id = 2 [
       (buf.validate.field).string.min_len = 1,
@@ -269,11 +249,7 @@ message UpdateConsumerGroupOffsetsResponse {
 
 message DeleteConsumerGroupOffsetRequest {
   // The ID of the Cluster that contains the ConsumerGroup.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup.
   string consumer_group_id = 2 [
     (buf.validate.field).string.min_len = 1,
@@ -305,11 +281,7 @@ message DeleteConsumerGroupOffsetsRequest {
   // A ConsumerGroupOffset to delete.
   message Value {
     // The ID of the Cluster that contains the ConsumerGroup.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup.
     string consumer_group_id = 2 [
       (buf.validate.field).string.min_len = 1,

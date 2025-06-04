@@ -73,11 +73,7 @@ service TopicService {
 
 message GetTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -101,11 +97,7 @@ message GetTopicsRequest {
   // A Topic to retreive.
   message Value {
     // The ID of the Cluster tha Topic belongs to.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;
@@ -144,11 +136,7 @@ message ListTopicsRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID orthe specific Cluster to list topics for.
-  string cluster_id = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 3 [(buf.validate.field).required = true];
 }
 
 message ListTopicsResponse {
@@ -162,11 +150,7 @@ message ListTopicsResponse {
 
 message CreateTopicRequest {
   // The ID of the Cluster to create the topic on.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The Topic name.
   string topic_name = 2 [
     (buf.validate.field).string.min_len = 1,
@@ -189,11 +173,7 @@ message CreateTopicsRequest {
   // An individual request to create a Topic.
   message Value {
     // The ID of the Cluster to create the topic on.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The Topic name.
     string topic_name = 2 [
       (buf.validate.field).string.min_len = 1,
@@ -223,11 +203,7 @@ message CreateTopicsResponse {
 
 message UpdateTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -256,11 +232,7 @@ message UpdateTopicsRequest {
   // An individual request to update a Topic.
   message Value {
     // The ID of the Cluster tha Topic belongs to.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;
@@ -296,11 +268,7 @@ message UpdateTopicsResponse {
 
 message DeleteTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -321,11 +289,7 @@ message DeleteTopicsRequest {
   // A Topic to delete.
   message Value {
     // The ID of the Cluster tha Topic belongs to.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;

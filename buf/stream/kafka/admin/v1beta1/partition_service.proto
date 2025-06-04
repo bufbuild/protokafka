@@ -41,11 +41,7 @@ service PartitionService {
 
 message GetPartitionRequest {
   // The ID of the Cluster the Partition belongs to.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -74,11 +70,7 @@ message GetPartitionsRequest {
   // A Partition to retreive.
   message Value {
     // The ID of the Cluster the Partition belongs to.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;
@@ -122,11 +114,7 @@ message ListPartitionsRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID of the Cluster tha Partition belongs to.
-  string cluster_id = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 3 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;

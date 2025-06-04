@@ -165,11 +165,7 @@ message ProduceRecordsResponse {
 
 message FetchRecordRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -204,11 +200,7 @@ message FetchRecordsRequest {
   };
 
   // The ID of the Cluster.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;

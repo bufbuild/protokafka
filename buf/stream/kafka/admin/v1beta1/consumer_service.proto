@@ -39,11 +39,7 @@ service ConsumerService {
 
 message GetConsumerRequest {
   // The ID of the Cluster the Consumer belongs to.
-  string cluster_id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup the Consumer belongs to.
   string consumer_group_id = 2 [
     (buf.validate.field).string.min_len = 1,
@@ -67,11 +63,7 @@ message GetConsumersRequest {
   // A Consumer to retreive.
   message Value {
     // The ID of the Cluster the Consumer belongs to.
-    string cluster_id = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup the Consumer belongs to.
     string consumer_group_id = 2 [
       (buf.validate.field).string.min_len = 1,
@@ -110,11 +102,7 @@ message ListConsumersRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID of the Cluster the Consumer belongs to.
-  string cluster_id = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 3 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup the Consumer belongs to.
   string consumer_group_id = 4 [
     (buf.validate.field).string.min_len = 1,

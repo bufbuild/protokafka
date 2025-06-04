@@ -37,11 +37,7 @@ message ConsumerGroup {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The ID of the Cluster that contains the ConsumerGroup.
-  string cluster_id = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string cluster_id = 2 [(buf.validate.field).required = true];
   // True if the ConsumerHGroup is simple.
   bool is_simple = 3;
   // The classpath of the partition assignor.
