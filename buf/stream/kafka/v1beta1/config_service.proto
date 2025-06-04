@@ -117,8 +117,10 @@ message ListTopicConfigsResponse {
 }
 
 message UpdateConfigRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The configuration name.
-  string name = 1 [
+  string name = 2 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 256,
     (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
@@ -127,7 +129,7 @@ message UpdateConfigRequest {
   //
   // If not set, this indicates to delete any dynamically-set config and to revert to
   // the default.
-  string value = 2 [(buf.validate.field).string.max_len = 256];
+  string value = 3 [(buf.validate.field).string.max_len = 256];
 }
 
 message UpdateConfigResponse {
@@ -152,8 +154,10 @@ message UpdateConfigsRequest {
     // TODO: Is this the correct behavior?
     string value = 2 [(buf.validate.field).string.max_len = 256];
   }
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The Configs to update.
-  repeated Value values = 1 [
+  repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
