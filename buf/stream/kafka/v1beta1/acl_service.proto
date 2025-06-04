@@ -66,15 +66,19 @@ message ListACLsRequest {
   ResourceType resource_type = 4 [(buf.validate.field).enum.defined_only = true];
   // The ACL resource name to limit to.
   //
-  // TODO: pattern/max?
+  // Note that empty is different than "*". If this is the empty string, all resources
+  // that match other search terms will be listed. If this is "*", the "*" ACL entry
+  // for the resource name "*" will be listed.
   string resource_name = 5;
   // The ACL pattern type to limit to.
   PatternType pattern_type = 6 [(buf.validate.field).enum.defined_only = true];
   // The ACL principal to limit to.
-  //
-  // TODO: pattern/max?
   string principal = 7;
   // The ACL host to limit to.
+  //
+  // Note that empty is different than "*". If this is the empty string, all resources
+  // that match other search terms will be listed. If this is "*", the "*" ACL entry
+  // for the host "*" will be listed.
   string host = 8 [
     (buf.validate.field).cel = {
       id: "buf.stream.kafka.admin.v1beta1.ListACLsRequest.host"
@@ -224,7 +228,9 @@ message DeleteACLRequest {
   ];
   // The ACL resource name to limit to.
   //
-  // TODO: pattern/max?
+  // Note that empty is different than "*". If this is the empty string, all resources
+  // of the given ResourceType will be deleted. If this is "*", the "*" ACL entry
+  // for the given ResourceType will be deleted.
   string resource_name = 3;
   // The ACL pattern type to limit to.
   PatternType pattern_type = 4 [
@@ -236,6 +242,10 @@ message DeleteACLRequest {
   // TODO: pattern/max?
   string principal = 5;
   // The ACL host to limit to.
+  //
+  // Note that empty is different than "*". If this is the empty string, all resources
+  // that match other search terms will be deleted. If this is "*", the "*" ACL entry
+  // for the host "*" will be deleted.
   string host = 6 [
     (buf.validate.field).cel = {
       id: "buf.stream.kafka.admin.v1beta1.DeleteACLRequest.host"
@@ -270,7 +280,9 @@ message DeleteACLsRequest {
     ];
     // The ACL resource name to limit to.
     //
-    // TODO: pattern/max?
+    // Note that empty is different than "*". If this is the empty string, all resources
+    // of the given ResourceType will be deleted. If this is "*", the "*" ACL entry
+    // for the given ResourceType will be deleted.
     string resource_name = 2;
     // The ACL pattern type.
     PatternType pattern_type = 3 [
@@ -278,10 +290,12 @@ message DeleteACLsRequest {
       (buf.validate.field).enum.defined_only = true
     ];
     // The ACL principal to limit to.
-    //
-    // TODO: pattern/max?
     string principal = 4;
     // The ACL host to limit to.
+    //
+    // Note that empty is different than "*". If this is the empty string, all resources
+    // that match other search terms will be deleted. If this is "*", the "*" ACL entry
+    // for the host "*" will be deleted.
     string host = 5 [
       (buf.validate.field).cel = {
         id: "buf.stream.kafka.admin.v1beta1.DeleteACLsRequest.Value.host"
