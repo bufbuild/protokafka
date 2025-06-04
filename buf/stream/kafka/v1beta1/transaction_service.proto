@@ -84,27 +84,31 @@ message BeginTransactionRequest {
   //
   // This must remain consistent across restarts for a given producer to ensure fencing.
   string fence_id = 2;
-  // The previous session, if any.
+  // The previous transaction, if any.
   //
-  // The previous session must have been created with BeginTransaction or an error will be returned.
+  // The previous transaction must have been created with BeginTransaction or an error will be returned.
   string previous_transaction_id = 3;
 }
 
 message BeginTransactionResponse {
-  // The resulting session.
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The resulting transaction.
   //
-  // The session is purposefully opaque, and users should not rely on its shape. In typical
+  // The transaction is purposefully opaque, and users should not rely on its shape. In typical
   // implementations, this string will likely represent a Kakfa producer ID and producer epoch.
-  string transaction_id = 1 [(buf.validate.field).required = true];
+  string transaction_id = 2 [(buf.validate.field).required = true];
 }
 
 message EndTransactionRequest {
-  // The the transactional session to commit.
-  string transaction_id = 1 [(buf.validate.field).required = true];
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The transaction to commit.
+  string transaction_id = 2 [(buf.validate.field).required = true];
   // Whether to abort the transaction.
   //
   // If false, the transaction is committed.
-  bool abort = 2;
+  bool abort = 3;
 }
 
 message EndTransactionResponse {}

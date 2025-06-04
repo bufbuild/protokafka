@@ -1,0 +1,63 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta1;
+
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+
+service SessionService {
+  rpc BeginSession(BeginSessionRequest) returns (BeginSessionResponse) {}
+  rpc HeartbeatSession(HeartbeatSessionRequest) returns (HeartbeatSessionResponse) {}
+  rpc EndSession(EndSessionRequest) returns (EndSessionResponse) {}
+}
+
+message BeginSessionRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The ID of the ConsumerGroup to join as part of the session.
+  string consumer_group_id = 2 [(buf.validate.field).required = true];
+  // The previous session ID, if any.
+  string previous_session_id = 3 [(buf.validate.field).required = true];
+}
+
+message BeginSessionResponse {
+  // The new session ID.
+  //
+  // The transaction is purposefully opaque, and users should not rely on its shape. In typical
+  // implementations, this string will likely represent a Kakfa consumer group ID, consumer ID,
+  // and generation.
+  string session_id = 1 [(buf.validate.field).required = true];
+}
+
+message HeartbeatSessionRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The session ID.
+  string session_id = 2 [(buf.validate.field).required = true];
+}
+
+message HeartbeatSessionResponse {}
+
+message EndSessionRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The session ID.
+  string session_id = 2 [(buf.validate.field).required = true];
+}
+
+message EndSessionResponse {}
