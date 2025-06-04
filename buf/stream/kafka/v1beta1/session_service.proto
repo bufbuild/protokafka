@@ -17,6 +17,7 @@ syntax = "proto3";
 package buf.stream.kafka.v1beta1;
 
 import "buf/validate/validate.proto";
+import "google/protobuf/duration.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
@@ -33,6 +34,10 @@ message BeginSessionRequest {
   string consumer_group_id = 2 [(buf.validate.field).required = true];
   // The previous session ID, if any.
   string previous_session_id = 3 [(buf.validate.field).required = true];
+  // How long until timing the session out if there is no heartbeat.
+  google.protobuf.Duration timeout = 4;
+  // How long until the coordinator will wait for each consumer to rejoin.
+  google.protobuf.Duration rebalance_timeout = 5;
 }
 
 message BeginSessionResponse {
