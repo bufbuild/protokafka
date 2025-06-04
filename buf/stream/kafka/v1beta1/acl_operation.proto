@@ -21,22 +21,34 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // An operation for an ACL.
 enum ACLOperation {
   ACL_OPERATION_UNSPECIFIED = 0;
-
   // In a filter, matches any operation.
   ACL_OPERATION_ANY = 1;
-
+  // Operation to allow all actions on a resource.
   ACL_OPERATION_ALL = 2;
+  // Operation to allow reading data from a resource.
   ACL_OPERATION_READ = 3;
+  // Operation to allow writing data to a resource.
   ACL_OPERATION_WRITE = 4;
+  // Operation to allow creating new resources.
   ACL_OPERATION_CREATE = 5;
+  // Operation to allow deleting existing resources.
   ACL_OPERATION_DELETE = 6;
+  // Operation to allow altering the configuration of a resource.
   ACL_OPERATION_ALTER = 7;
+  // Operation to allow describing or listing resources and their metadata.
   ACL_OPERATION_DESCRIBE = 8;
+  // Operation to allow cluster-level actions such as creating topics or accessing cluster metadata.
   ACL_OPERATION_CLUSTER_ACTION = 9;
+  // Operation to allow describing configuration settings of resources.
   ACL_OPERATION_DESCRIBE_CONFIGS = 10;
+  // Operation to allow altering configuration settings of resources.
   ACL_OPERATION_ALTER_CONFIGS = 11;
+  // Operation to allow idempotent writes, which enables exactly-once semantics for producers.
   ACL_OPERATION_IDEMPOTENT_WRITE = 12;
+  // Operation to allow creating delegation tokens for authentication.
   ACL_OPERATION_CREATE_TOKENS = 13;
+  // Operation to allow describing delegation tokens and their metadata.
   ACL_OPERATION_DESCRIBE_TOKENS = 14;
+  // Operation to allow two-phase commit transactions for exactly-once processing.
   ACL_OPERATION_TWO_PHASE_COMMIT = 15;
 }
