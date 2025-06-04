@@ -26,15 +26,15 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 service RecordService {
   // Produce a single record.
   rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);
-    // Produce a batch of records and offset commits
+  // Produce a batch of records and offset commits
   rpc ProduceBatch(ProduceBatchRequest) returns (ProduceBatchResponse);
 }
 
 message ProduceRecordRequest {
   option (buf.validate.message).cel = {
-    id: "buf.stream.kafka.v1beta2.ProduceRecordRequest.partition_id_session_id"
-    message: "partition_id must be present if session_id is present"
-    expression: "!has(this.session_id) || has(this.partition_id)"
+    id: "buf.stream.kafka.v1beta2.ProduceRecordRequest.partition_id_safety"
+    message: "partition_id must be present if idempotent_id or transaction_id is present"
+    expression: "!(has(this.idempotent_id) || has(this.transaction_id)) || has(this.partition_id)"
   };
 
   // The ID of the Cluster.
@@ -54,25 +54,30 @@ message ProduceRecordRequest {
   // The Record to produce.
   Record record = 4 [(buf.validate.field).required = true];
 
-  // The below fields are optional when using this API.
-
   // A specific Partition ID to use.
   //
   // Optional. If not present, the server will hash the Record key (if present), and produce the
   // Record to a partition based on the hash. If no key present, a random partition will be chosen.
   //
-  // This must be present if using sessions to guarantee idempotency and/or atomicity.
+  // This must be present if idempotent_id or transaction_id is present.
   optional int32 partition_id = 5 [(buf.validate.field).int32.gte = 0];
 
-  // The below fields are only required if idempotency and/or atomicity are required.
+  // An idempotent or transaction ID to use to guarantee idempotency and/or atomicity.
+  //
+  // Optional. This is only required if idempotency and/or atomicity are required.
+  oneof safety {
+    // The idempotent ID created via CreateIdempotent.
+    string idempotent_id = 6;
+    // The transaction ID create via BeginTransaction.
+    //
+    // If the transaction ID has been ended, an error will be returned.
+    string transaction_id = 7;
+  }
 
-  // The ID of the associated idempotent or transactional session.
+  // The sequence number for the Record in the current idempotent session or transaction.
   //
-  // Optional. See the SessionService for documentation on how to guarantee atomicity and idempotency using sessions.
-  string session_id = 6;
-  // The sequence number for the Record in the current session.
-  //
-  // This must be present if session_id is present, however note that 0 is a valid (and typical) sequence number.
+  // This must be present if idempotent_id or transaction_id is present, however note
+  // that 0 is a valid (and typical) sequence number.
   int32 sequence_number = 7 [(buf.validate.field).int32.gte = 0];
 }
 
@@ -86,5 +91,84 @@ message ProduceRecordResponse {
   // The timestamp of the Record.
   google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
 
+  // The next sequence number for the Partition.
   int32 next_sequence_number = 7 [(buf.validate.field).int32.gte = 0];
+}
+
+message ProduceBatchRequest {
+  message RecordList {
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+
+    // A specific Partition ID to use.
+    //
+    // Optional if the operation is to produce a Record. If not present, the server will hash the Record
+    // key (if present), and produce the Record to a partition based on the hash. If no key present, a
+    // random partition will be chosen.
+    //
+    // This must be present if idempotent_id or transaction_id is present.
+    optional int32 partition_id = 5 [(buf.validate.field).int32.gte = 0];
+
+    // The Records to produce.
+    repeated Record records = 4 [(buf.validate.field).required = true];
+
+    // The sequence number for the first Record in the current idempotent session or transaction.
+    //
+    // This must be present if idempotent_id or transaction_id is present, however note
+    // that 0 is a valid (and typical) sequence number.
+    int32 sequence_number = 7 [(buf.validate.field).int32.gte = 0];
+  }
+
+  message Offset {
+    // The reference to the Topic, either an ID or a name.
+    oneof topic_ref {
+      option (buf.validate.oneof).required = true;
+      // The ID of the Topic.
+      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      // The name of the Topic.
+      string topic_name = 3 [
+        (buf.validate.field).string.min_len = 1,
+        (buf.validate.field).string.max_len = 249,
+        (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+      ];
+    }
+    // The specific Partition ID to use.
+    int32 partition_id = 5 [(buf.validate.field).int32.gte = 0];
+    // The new offset value.
+    int64 offset = 2 [(buf.validate.field).int64.gte = 0];
+    // Metadata to associate with the offset.
+    string metadata = 3;
+  }
+
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+
+  repeated RecordList record_lists = 2;
+  repeated Offset offsets = 3;
+
+  // An idempotent or transaction ID to use to guarantee idempotency and/or atomicity.
+  //
+  // Optional. This is only required if idempotency and/or atomicity are required.
+  oneof safety {
+    // The idempotent ID created via CreateIdempotent.
+    string idempotent_id = 6;
+    // The transaction ID create via BeginTransaction.
+    //
+    // If the transaction ID has been ended, an error will be returned.
+    string transaction_id = 7;
+  }
+}
+
+message ProduceBatchResponse {
+  repeated RecordLocation record_locations = 1;
 }

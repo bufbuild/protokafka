@@ -20,6 +20,8 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta2";
 
+// TODO: The below is copied in two places, figure out where to document.
+//
 // Create sessions for atomicity, idempotency and fencing.
 //
 // This service is used in conjunction with the RecordService when producing Records and
@@ -60,75 +62,18 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 // session IDs on commit/abort, for simplicity TODO make this documentation better.
 service SessionService {
   // Create a new idempotent session.
-  //
-  // The resulting session ID must be specified on relevant RPCs to achieve idempotency.
-  //
-  // Note that session IDs created with CreateIdempotentSession do not need to (and cannot) be
-  // completed via a commit or abort call.
-  rpc CreateIdempotentSession(CreateIdempotentSessionRequest) returns (CreateIdempotentSessionResponse);
-  // Begin a new idempotent and atomic session.
-  //
-  // The resulting session ID must be specified on relevant RPCs to achieve idempotency and atomicity.
-  //
-  // Each session must be completed via a call to CommitTransactionalSession or AbortTransactionalSession.
-  rpc BeginTransactionalSession(CreateTransactionalSessionRequest) returns (CreateTransactionalSessionResponse);
-  // Successfully complete a single transactional session.
-  //
-  //
-  // This can only be used with session IDs created with CreateTransactionalSession. If a session ID
-  // created with CreateIdempotentSession is given to this RPC, an error will be returned.
-  //
-  // If the session ID was already committed or aborted, and error will be returned.
-  rpc CommitTransactionalSession(CommitTransactionalSessionRequest) returns (CommitTransactionalSessionResponse);
-  // Abort a single transactional session.
-  //
-  // This can only be used with session IDs created with CreateTransactionalSession. If a session ID
-  // created with CreateIdempotentSession is given to this RPC, an error will be returned.
-  //
-  // If the session ID was already committed or aborted, and error will be returned.
-  rpc AbortTransactionalSession(AbortTransactionalSessionRequest) returns (AbortTransactionalSessionResponse);
+  rpc CreateIdempotent(CreateIdempotentRequest) returns (CreateIdempotentResponse);
 }
 
-message CreateIdempotentSessionRequest {
+message CreateIdempotentRequest {
   // The ID of the Cluster.
   string cluster_id = 1 [(buf.validate.field).required = true];
 }
 
-message CreateIdempotentSessionResponse {
-  // The resulting session.
+message CreateIdempotentResponse {
+  // The resulting idempotent ID.
   //
-  // The session is purposefully opaque, and users should not rely on its shape. In typical
+  // The ID is purposefully opaque, and users should not rely on its shape. In typical
   // implementations, this string will likely represent a Kakfa producer ID and producer epoch.
-  string session_id = 1 [(buf.validate.field).required = true];
+  string idempotent_id = 1 [(buf.validate.field).required = true];
 }
-
-message CreateTransactionalSessionRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
-  // The previous session, if any.
-  //
-  // The previous session must have been created with CreateTransactionalSession or an error will be returned.
-  string previous_session_id = 2;
-}
-
-message CreateTransactionalSessionResponse {
-  // The resulting session.
-  //
-  // The session is purposefully opaque, and users should not rely on its shape. In typical
-  // implementations, this string will likely represent a Kakfa producer ID and producer epoch.
-  string session_id = 1 [(buf.validate.field).required = true];
-}
-
-message CommitTransactionalSessionRequest {
-  // The the transactional session to commit.
-  string session_id = 1 [(buf.validate.field).required = true];
-}
-
-message CommitTransactionalSessionResponse {}
-
-message AbortTransactionalSessionRequest {
-  // The ID of the transactional session to abort.
-  string session_id = 1 [(buf.validate.field).required = true];
-}
-
-message AbortTransactionalSessionResponse {}
