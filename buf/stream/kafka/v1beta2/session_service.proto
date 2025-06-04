@@ -16,7 +16,6 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta2;
 
-import "buf/stream/kafka/v1beta2/producer_session.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta2";
@@ -120,7 +119,7 @@ message CommitTransactionalSessionResponse {}
 
 message AbortTransactionalSessionRequest {
   // The transactional session ID to abort.
-  string session_id  = 1 [(buf.validate.field).required = true];
+  string session_id = 1 [(buf.validate.field).required = true];
 }
 
 message AbortTransactionalSessionResponse {}

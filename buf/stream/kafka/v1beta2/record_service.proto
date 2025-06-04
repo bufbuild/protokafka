@@ -29,6 +29,12 @@ service RecordService {
 }
 
 message ProduceRecordRequest {
+  option (buf.validate.message).cel = {
+    id: "buf.stream.kafka.v1beta2.ProduceRecordRequest.partition_id_session_id"
+    message: "partition_id must be present if session_id is present"
+    expression: "!has(this.session_id) || has(this.partition_id)"
+  };
+
   // The ID of the Cluster.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
@@ -43,41 +49,30 @@ message ProduceRecordRequest {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
   }
+  // The Record to produce.
+  Record record = 4 [(buf.validate.field).required = true];
+
+  // The below fields are optional when using this API.
+
   // A specific Partition ID to use.
   //
-  // Optional. If not specified, the server will hash the Record key (if present), and produce the
+  // Optional. If not present, the server will hash the Record key (if present), and produce the
   // Record to a partition based on the hash. If no key present, a random partition will be chosen.
-  optional int32 partition_id = 4 [(buf.validate.field).int32.gte = 0];
-  // The Record to produce.
-  Record record = 5 [(buf.validate.field).required = true];
+  //
+  // This must be present if using sessions to guarantee idempotency and/or atomicity.
+  optional int32 partition_id = 5 [(buf.validate.field).int32.gte = 0];
 
+  // The below fields are only required if idempotency and/or atomicity are required.
 
+  // The ID of the associated idempotent or transactional session.
+  //
+  // Optional. See the SessionService for documentation on how to guarantee atomicity and idempotency using sessions.
   string session_id = 6;
-  int32 sequence_number = 2 [(buf.validate.field).int32.gte = 0];
-
-  // Information required to perform this operation using the transactions API.
+  // The sequence number for the Record in the current session.
   //
-  // If transactional_id is specified, atomicity is guaranteed but not idempotency.
-  //
-  // If producer_token is specified, idempotency is guaranteed, but atomicity is
-  // only guaranteed if the ProducerToken was created via a CreateProducerToken call
-  // that included a transactional_id.
-  oneof transaction_info {
-    string transactional_token = 7;
-    // The IdempotentToken and sequence number to use.
-    IdempotentSequence idempotent_sequence = 7;
-  }
+  // This must be present if session_id is present, however note that 0 is a valid (and typical) sequence number.
+  int32 sequence_number = 7 [(buf.validate.field).int32.gte = 0];
 }
-
-// Three levels:
-//
-// 1. No atomicity or idempotency guarantees
-// 2. Idempotency but no atomicity
-// 3. Idempotency and atomicity
-//
-// (1) is done by specifying nothing
-// (2) is done by using ProducerSequences
-// (3) is done by using a transactional_id
 
 message ProduceRecordResponse {
   // The ID of the Partition that the Record was written to.
