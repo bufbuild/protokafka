@@ -16,7 +16,74 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta2;
 
-//import "buf/validate/validate.proto";
+import "buf/stream/kafka/v1beta2/record.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta2";
 
+// Produce and fetch Records.
+service RecordService {
+  // Produce a single record.
+  rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);
+}
+
+message ProduceRecordRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // A specific Partition ID to use.
+  //
+  // Optional. If not specified, the server will hash the Record key (if present), and produce the
+  // Record to a partition based on the hash. If no key present, a random partition will be chosen.
+  optional int32 partition_id = 4 [(buf.validate.field).int32.gte = 0];
+  // The Record to produce.
+  Record record = 5 [(buf.validate.field).required = true];
+
+
+  string session_id = 6;
+  int32 sequence_number = 2 [(buf.validate.field).int32.gte = 0];
+
+  // Information required to perform this operation using the transactions API.
+  //
+  // If transactional_id is specified, atomicity is guaranteed but not idempotency.
+  //
+  // If producer_token is specified, idempotency is guaranteed, but atomicity is
+  // only guaranteed if the ProducerToken was created via a CreateProducerToken call
+  // that included a transactional_id.
+  oneof transaction_info {
+    string transactional_token = 7;
+    // The IdempotentToken and sequence number to use.
+    IdempotentSequence idempotent_sequence = 7;
+  }
+}
+
+// Three levels:
+//
+// 1. No atomicity or idempotency guarantees
+// 2. Idempotency but no atomicity
+// 3. Idempotency and atomicity
+//
+// (1) is done by specifying nothing
+// (2) is done by using ProducerSequences
+// (3) is done by using a transactional_id
+
+message ProduceRecordResponse {
+  // The ID of the Partition that the Record was written to.
+  int32 partition_id = 1 [(buf.validate.field).int32.gte = 0];
+  // The offset of the Record in the Partition.
+  int64 offset = 2 [(buf.validate.field).int64.gte = 0];
+  // The timestamp of the Record.
+  google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
+}

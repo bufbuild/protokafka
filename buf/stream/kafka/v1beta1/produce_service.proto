@@ -106,18 +106,11 @@ message ProduceRecordRequest {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
   }
-  // Information on how to choose what partition to produce the record to.
+  // A specific Partition ID to use.
   //
-  // If no value is specified, PARTITION_STRATEGY_ROUND_ROBIN will be used.
-  oneof partition {
-    // The PartitionStrategy to use.
-    PartitionStrategy partition_strategy = 4 [(buf.validate.field).enum.defined_only = true];
-    // A specific Partition ID to use.
-    int32 partition_id = 5 [
-      (buf.validate.field).int32.gte = 0,
-      (buf.validate.field).int32.lte = 65536
-    ];
-  }
+  // Optional. If not specified, the server will hash the Record key (if present), and produce the
+  // Record to a partition based on the hash. If no key present, a random partition will be chosen.
+  optional int32 partition_id = 5 [(buf.validate.field).int32.gte = 0];
   // The Record to produce.
   Record record = 6 [(buf.validate.field).required = true];
 }

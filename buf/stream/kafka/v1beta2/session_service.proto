@@ -1,0 +1,126 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta2;
+
+import "buf/stream/kafka/v1beta2/producer_session.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta2";
+
+// Create sessions for atomicity, idempotency and fencing.
+//
+// This service is used in conjunction with the RecordService when producing Records and
+// committing offsets.
+//
+// With respect to atomicity and idempotency guarantees using this API, there are three levels
+// of safety that can be provided.
+//
+// 1. No guarantees
+//
+// If neither atomicity nor idempotency is required, this service and the resulting session IDs
+// do not need to be used. Session IDs are always optional in RPCs that concern atomicity and
+// idempotency.
+//
+// 2. Idempotency
+//
+// If only idempotency is required, session IDs can be created using CreateIdempotentSession and
+// specifying the resulting session ID on relevant RPCs.
+//
+// 3. Idempotency, atomicity, and fencing
+//
+// If all properties are required, session IDs can be created using CreateTransactionalSession and
+// specifying the resulting session ID on relevant RPCs. Multiple transactions can result from
+// this single session ID. In this mode, the caller must complete each transaction using
+// CommitTransactionalSession or AbortTransactionalSession.
+//
+// To achieve idempotency, callers will also be required to specify sequence numbers when
+// producing Records.
+service SessionService {
+  // Create a new idempotent session.
+  //
+  // The resulting session ID must be specified (along with a sequence number) on relevant RPCs.
+  // Note that session IDs created with CreateIdempotentSession do not need to (and cannot) be
+  // completed via a commit or abort call.
+  rpc CreateIdempotentSession(CreateIdempotentSessionRequest) returns (CreateIdempotentSessionResponse);
+  // Create a new idempotent and atomic session.
+  //
+  // The resulting session ID must be specified (along with a sequence number) on relevant RPCs.
+  //
+  // The session can result in multiple transactions. Each transaction must be completed via a call
+  // to CommitTransactionalSession or AbortTransactionalSession using the resulting session ID.
+  rpc CreateTransactionalSession(CreateTransactionalSessionRequest) returns (CreateTransactionalSessionResponse);
+  // Commit a single transaction using a transactional session ID.
+  //
+  // Can be invoked multiple times for the same session ID. This will result in the current transaction
+  // being committed and a new transaction being created.
+  //
+  // This can only be used with session IDs created with CreateTransactionalSession. If a session ID
+  // created with CreateIdempotentSession is given to this RPC, an error will be returned
+  rpc CommitTransactionalSession(CommitTransactionalSessionRequest) returns (CommitTransactionalSessionResponse);
+  // Abort a single transaction using a transactional session ID.
+  //
+  // Can be invoked multiple times for the same session ID.This will result in the current transaction
+  // being aborted and a new transaction being created.
+  //
+  // This can only be used with session IDs created with CreateTransactionalSession. If a session ID
+  // created with CreateIdempotentSession is given to this RPC, an error will be returned
+  rpc AbortTransactionalSession(AbortTransactionalSessionRequest) returns (AbortTransactionalSessionResponse);
+}
+
+message CreateIdempotentSessionRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+}
+
+message CreateIdempotentSessionResponse {
+  // The resulting session.
+  //
+  // The session is purposefully opaque, and users should not rely on its shape. In typical
+  // implementations, this string will likely represent a Kakfa producer ID and producer epoch.
+  string session_id = 1 [(buf.validate.field).required = true];
+}
+
+message CreateTransactionalSessionRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The previous session, if any.
+  //
+  // The previous session must have been created with CreateTransactionalSession or an error will be returned.
+  string previous_session_id = 2;
+}
+
+message CreateTransactionalSessionResponse {
+  // The resulting session.
+  //
+  // The session is purposefully opaque, and users should not rely on its shape. In typical
+  // implementations, this string will likely represent a Kakfa producer ID and producer epoch.
+  string session_id = 1 [(buf.validate.field).required = true];
+}
+
+message CommitTransactionalSessionRequest {
+  // The transactional session ID to commit.
+  string session_id = 1 [(buf.validate.field).required = true];
+}
+
+message CommitTransactionalSessionResponse {}
+
+message AbortTransactionalSessionRequest {
+  // The transactional session ID to abort.
+  string session_id  = 1 [(buf.validate.field).required = true];
+}
+
+message AbortTransactionalSessionResponse {}

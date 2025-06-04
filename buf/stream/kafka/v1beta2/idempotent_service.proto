@@ -1,0 +1,47 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.stream.kafka.v1beta2;
+
+import "buf/stream/kafka/v1beta2/producer_token.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta2";
+
+// Create tokens for idempotency and fencing.
+service IdempotentTokenService {
+  // CreateIdempotentToken creates a new token on initialization of a producer.
+  //
+  // This is used for idempotent production and fencing. The returned token is
+  // provided to calls to the RecordService.
+  //
+  // Using idempotent tokens is optional. If tokens are not used, no idempotency guarantees
+  // can be made when using the RecordService.
+  rpc CreateIdempotentToken(CreateIdempotentTokenRequest) returns (CreateIdempotentTokenResponse);
+}
+
+message CreateIdempotentTokenRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+}
+
+message CreateIdempotentTokenResponse {
+  // The resulting token.
+  //
+  // The token is purposefully opaque, and users should not rely on its shape. In typical
+  // implementations, this string will represent a Kakfa producer ID and producer epoch.
+  string idempotent_token = 1 [(buf.validate.field).required = true];
+}
