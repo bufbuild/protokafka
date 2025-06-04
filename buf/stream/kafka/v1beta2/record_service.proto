@@ -19,6 +19,7 @@ package buf.stream.kafka.v1beta2;
 import "buf/stream/kafka/v1beta2/record.proto";
 import "buf/stream/kafka/v1beta2/record_location.proto";
 import "buf/validate/validate.proto";
+import "google/protobuf/duration.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta2";
 
@@ -28,6 +29,8 @@ service RecordService {
   rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);
   // Produce multiple Records.
   rpc ProduceRecords(ProduceRecordsRequest) returns (ProduceRecordsResponse);
+  // Fetch a single Record.
+  rpc FetchRecord(FetchRecordRequest) returns (FetchRecordResponse);
 }
 
 message ProduceRecordRequest {
@@ -158,4 +161,91 @@ message ProduceRecordsResponse {
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
+}
+
+message FetchRecordRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The Partition ID to use.
+  int32 partition_id = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
+  // The specific offset to fetch.
+  int64 offset = 5 [(buf.validate.field).int64.gte = 0];
+}
+
+message FetchRecordResponse {
+  // The fetched Record.
+  Record record = 1 [(buf.validate.field).required = true];
+}
+
+message FetchRecordsRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
+  // The reference to the Topic, either an ID or a name.
+  oneof topic_ref {
+    option (buf.validate.oneof).required = true;
+    // The ID of the Topic.
+    string topic_id = 2 [(buf.validate.field).string.uuid = true];
+    // The name of the Topic.
+    string topic_name = 3 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+  }
+  // The Partition ID to use.
+  int32 partition_id = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 65536
+  ];
+  // The specific offset of the first Record to fetch.
+  int64 offset = 5 [(buf.validate.field).int64.gte = 0];
+  // The maximum number of bytes of serialized Records to return.
+  //
+  // This is just a suggestion; the server may choose to send more Records.
+  uint32 max_bytes = 6;
+  // The minimum number of bytes of serialized Records to return.
+  //
+  // This is just a suggestion; the server may choose to send less Records.
+  //
+  // If max_wait is specified, a smaller amount of Records will be sent if the wait
+  // time is exceeded.
+  uint32 min_bytes = 7;
+  // The maximum amount of time to wait for a new Record.
+  //
+  // This is just a suggestion.
+  google.protobuf.Duration max_wait = 8;
+}
+
+message FetchRecordsResponse {
+  // The fetched Records.
+  //
+  // All Records will have timestamps and offsets.
+  repeated Record records = 1;
+  // The next offset for the given Topic and Partition.
+  //
+  // This may be higher than the offset of any Record returned.
+  int64 next_offset = 2 [(buf.validate.field).int64.gte = 0];
 }

@@ -20,6 +20,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 enum RecordLocation {
   RECORD_LOCATION_UNSPECIFIED = 0;
+  // The
   RECORD_LOCATION_LOW_WATERMARK = 1;
   RECORD_LOCATION_HIGH_WATERMARK = 2;
   RECORD_LOCATION_LAST_STABLE_OFFSET = 3;
