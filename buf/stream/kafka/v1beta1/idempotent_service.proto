@@ -60,7 +60,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 //
 // We've also chosen to make every transaction completely isolated, and not return new
 // session IDs on commit/abort, for simplicity TODO make this documentation better.
-service SessionService {
+service IdempotentService {
   // Create a new idempotent session.
   rpc CreateIdempotent(CreateIdempotentRequest) returns (CreateIdempotentResponse);
 }
