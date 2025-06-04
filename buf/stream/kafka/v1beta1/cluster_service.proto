@@ -51,10 +51,7 @@ message GetClustersRequest {
   // The IDs of the Clusters to request.
   repeated string cluster_ids = 1 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000,
-    (buf.validate.field).repeated.items.string.min_len = 1,
-    (buf.validate.field).repeated.items.string.max_len = 249,
-    (buf.validate.field).repeated.items.string.pattern = "^[a-zA-Z0-9._-]*$"
+    (buf.validate.field).repeated.max_items = 1000
   ];
 }
 

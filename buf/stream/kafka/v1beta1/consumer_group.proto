@@ -31,23 +31,17 @@ message ConsumerGroup {
   // The ID of the ConsumerGroup.
   //
   // Unique within a given Cluster.
-  string id = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string id = 1 [(buf.validate.field).required = true];
   // The ID of the Cluster that contains the ConsumerGroup.
   string cluster_id = 2 [(buf.validate.field).required = true];
   // True if the ConsumerHGroup is simple.
   bool is_simple = 3;
   // The classpath of the partition assignor.
   //
-  // Example: org.apache.kafka.clients.consumer.RoundRobinAssignor.
+  // TODO: What are valid classpaths?
   string partition_assignor = 4 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    // TODO: What are valid classpaths?
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9.]*$"
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.example = "org.apache.kafka.clients.consumer.RoundRobinAssignor"
   ];
   // The group state.
   GroupState group_state = 5 [

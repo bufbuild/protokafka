@@ -49,11 +49,7 @@ message GetConsumerGroupOffsetRequest {
   // The ID of the Cluster that contains the ConsumerGroup.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup.
-  string consumer_group_id = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string consumer_group_id = 2 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -84,11 +80,7 @@ message GetConsumerGroupOffsetsRequest {
     // The ID of the Cluster that contains the ConsumerGroup.
     string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup.
-    string consumer_group_id = 2 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string consumer_group_id = 2 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;
@@ -168,11 +160,7 @@ message UpdateConsumerGroupOffsetRequest {
   // The ID of the Cluster that contains the offset.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup that contains the offset.
-  string consumer_group_id = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string consumer_group_id = 2 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -206,11 +194,7 @@ message UpdateConsumerGroupOffsetsRequest {
     // The ID of the Cluster that contains the ConsumerGroup.
     string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup.
-    string consumer_group_id = 2 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string consumer_group_id = 2 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;
@@ -251,11 +235,7 @@ message DeleteConsumerGroupOffsetRequest {
   // The ID of the Cluster that contains the ConsumerGroup.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup.
-  string consumer_group_id = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string consumer_group_id = 2 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   oneof topic_ref {
     option (buf.validate.oneof).required = true;
@@ -283,11 +263,7 @@ message DeleteConsumerGroupOffsetsRequest {
     // The ID of the Cluster that contains the ConsumerGroup.
     string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup.
-    string consumer_group_id = 2 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string consumer_group_id = 2 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;

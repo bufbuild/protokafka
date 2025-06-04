@@ -37,11 +37,7 @@ message ACL {
   // The resource name, or "*" for all resources of the given type.
   //
   // TODO: unset for all resources of the given type?
-  // TODO: min/max?
-  string resource_name = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249
-  ];
+  string resource_name = 3 [(buf.validate.field).required = true];
   // The pattern type.
   PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
@@ -50,12 +46,7 @@ message ACL {
     (buf.validate.field).enum.not_in = 2 // PATTERN_TYPE_MATCH
   ];
   // The ACL principal.
-  //
-  // TODO: min/max?
-  string principal = 5 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249
-  ];
+  string principal = 5 [(buf.validate.field).required = true];
   // The ACL host, or "*" for all hosts.
   string host = 6 [
     (buf.validate.field).cel = {

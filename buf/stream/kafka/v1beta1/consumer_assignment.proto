@@ -25,17 +25,9 @@ message ConsumerAssignment {
   // The ID of the Cluster that contains the Consumer.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup that contains the Consumer.
-  string consumer_group_id = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string consumer_group_id = 2 [(buf.validate.field).required = true];
   // The ID of the Consumer.
-  string consumer_id = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string consumer_id = 3 [(buf.validate.field).required = true];
   // The ID of the Topic for the assignment.
   string topic_id = 4 [
     (buf.validate.field).required = true,

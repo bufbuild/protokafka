@@ -49,11 +49,7 @@ message GetConsumerGroupRequest {
   // The ID of the Cluster that contains the ConsumerGroup.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup.
-  string consumer_group_id = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string consumer_group_id = 2 [(buf.validate.field).required = true];
 }
 
 message GetConsumerGroupResponse {
@@ -67,11 +63,7 @@ message GetConsumerGroupsRequest {
     // The ID of the Cluster that contains the ConsumerGroup.
     string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup.
-    string consumer_group_id = 2 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string consumer_group_id = 2 [(buf.validate.field).required = true];
   }
   // The ConsumerGroups to request.
   repeated Value values = 1 [
@@ -114,11 +106,7 @@ message DeleteConsumerGroupRequest {
   // The ID of the Cluster that contains the ConsumerGroup.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup to delete.
-  string consumer_group_id = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string consumer_group_id = 2 [(buf.validate.field).required = true];
 }
 
 message DeleteConsumerGroupResponse {}
@@ -129,11 +117,7 @@ message DeleteConsumerGroupsRequest {
     // The ID of the Cluster that contains the ConsumerGroup.
     string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the ConsumerGroup to delete.
-    string consumer_group_id = 2 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
+    string consumer_group_id = 2 [(buf.validate.field).required = true];
   }
   // The ConsumerGroups to delete.
   repeated Value values = 1 [
@@ -147,17 +131,9 @@ message JoinConsumerGroupRequest {
   // The ID of the Cluster that contains the ConsumerGroup.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The ID of the ConsumerGroup.
-  string consumer_group_id = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string consumer_group_id = 2 [(buf.validate.field).required = true];
   // The client ID.
-  string client_id = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249,
-    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-  ];
+  string client_id = 3 [(buf.validate.field).required = true];
 }
 
 message JoinConsumerGroupResponse {

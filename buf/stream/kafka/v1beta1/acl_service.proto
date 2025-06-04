@@ -67,13 +67,13 @@ message ListACLsRequest {
   // The ACL resource name to limit to.
   //
   // TODO: pattern/max?
-  string resource_name = 5 [(buf.validate.field).string.max_len = 249];
+  string resource_name = 5;
   // The ACL pattern type to limit to.
   PatternType pattern_type = 6 [(buf.validate.field).enum.defined_only = true];
   // The ACL principal to limit to.
   //
   // TODO: pattern/max?
-  string principal = 7 [(buf.validate.field).string.max_len = 249];
+  string principal = 7;
   // The ACL host to limit to.
   string host = 8 [
     (buf.validate.field).cel = {
@@ -112,10 +112,7 @@ message CreateACLRequest {
   // The ACL resource name, or "*" for all resources of the given type.
   //
   // TODO: pattern/max?
-  string resource_name = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249
-  ];
+  string resource_name = 3 [(buf.validate.field).required = true];
   // The ACL pattern type.
   PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
@@ -126,10 +123,7 @@ message CreateACLRequest {
   // The ACL principal.
   //
   // TODO: pattern/max?
-  string principal = 5 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 249
-  ];
+  string principal = 5 [(buf.validate.field).required = true];
   // The ACL host, or "*" for all hosts.
   string host = 6 [
     (buf.validate.field).cel = {
@@ -171,12 +165,7 @@ message CreateACLsRequest {
       (buf.validate.field).enum.not_in = 1 // RESOURCE_TYPE_ANY
     ];
     // The ACL resource name, or "*" for all resources of the given type.
-    //
-    // TODO: pattern/max?
-    string resource_name = 3 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249
-    ];
+    string resource_name = 3 [(buf.validate.field).required = true];
     // The ACL pattern type.
     PatternType pattern_type = 4 [
       (buf.validate.field).required = true,
@@ -185,12 +174,7 @@ message CreateACLsRequest {
       (buf.validate.field).enum.not_in = 2 // PATTERN_TYPE_MATCH
     ];
     // The ACL principal.
-    //
-    // TODO: pattern/max?
-    string principal = 5 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249
-    ];
+    string principal = 5 [(buf.validate.field).required = true];
     // The ACL host, or "*" for all hosts.
     string host = 6 [
       (buf.validate.field).cel = {
@@ -240,7 +224,7 @@ message DeleteACLRequest {
   // The ACL resource name to limit to.
   //
   // TODO: pattern/max?
-  string resource_name = 3 [(buf.validate.field).string.max_len = 249];
+  string resource_name = 3;
   // The ACL pattern type to limit to.
   PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
@@ -249,7 +233,7 @@ message DeleteACLRequest {
   // The ACL principal to limit to.
   //
   // TODO: pattern/max?
-  string principal = 5 [(buf.validate.field).string.max_len = 249];
+  string principal = 5;
   // The ACL host to limit to.
   string host = 6 [
     (buf.validate.field).cel = {
@@ -288,7 +272,7 @@ message DeleteACLsRequest {
     // The ACL resource name to limit to.
     //
     // TODO: pattern/max?
-    string resource_name = 3 [(buf.validate.field).string.max_len = 249];
+    string resource_name = 3;
     // The ACL pattern type.
     PatternType pattern_type = 4 [
       (buf.validate.field).required = true,
@@ -297,7 +281,7 @@ message DeleteACLsRequest {
     // The ACL principal to limit to.
     //
     // TODO: pattern/max?
-    string principal = 5 [(buf.validate.field).string.max_len = 249];
+    string principal = 5;
     // The ACL host to limit to.
     string host = 6 [
       (buf.validate.field).cel = {
