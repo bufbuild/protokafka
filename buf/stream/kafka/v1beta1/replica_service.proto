@@ -62,7 +62,7 @@ message GetReplicaRequest {
     (buf.validate.field).int32.lte = 65536
   ];
   // The ID of the Broker.
-  uint32 broker_id = 5;
+  int32 broker_id = 5 [(buf.validate.field).int32.gte = 0];
 }
 
 message GetReplicaResponse {
@@ -93,7 +93,7 @@ message GetReplicasRequest {
       (buf.validate.field).int32.lte = 65536
     ];
     // The ID of the Broker.
-    uint32 broker_id = 5;
+    int32 broker_id = 5 [(buf.validate.field).int32.gte = 0];
   }
   // The Replicas to request.
   repeated Value values = 1 [
@@ -122,7 +122,7 @@ message ListReplicasByBrokerRequest {
   // The ID of the Cluster tha Replica belongs to.
   string cluster_id = 3 [(buf.validate.field).required = true];
   // The ID of the Broker.
-  uint32 broker_id = 4;
+  int32 broker_id = 4 [(buf.validate.field).int32.gte = 0];
 }
 
 message ListReplicasByBrokerResponse {
