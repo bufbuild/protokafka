@@ -50,17 +50,13 @@ message GetBrokerResponse {
 }
 
 message GetBrokersRequest {
-  // A Broker to retrieve.
-  message Value {
-    // The ID of the Cluster the Broker belongs to.
-    string cluster_id = 1 [(buf.validate.field).required = true];
-    // The ID of the Broker.
-    int32 broker_id = 2 [(buf.validate.field).int32.gte = 0];
-  }
-  // The the Brokers to request.
-  repeated Value values = 1 [
+  // The ID of the Cluster the Brokers belong to.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The IDs of the Brokers to request.
+  repeated int32 broker_ids = 2 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
+    (buf.validate.field).repeated.max_items = 1000,
+    (buf.validate.field).repeated.items.int32.gte = 0
   ];
 }
 

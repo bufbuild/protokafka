@@ -58,17 +58,13 @@ message GetConsumerGroupResponse {
 }
 
 message GetConsumerGroupsRequest {
-  // A ConsumerGroup to retrieve.
-  message Value {
-    // The ID of the Cluster that contains the ConsumerGroup.
-    string cluster_id = 1 [(buf.validate.field).required = true];
-    // The ID of the ConsumerGroup.
-    string consumer_group_id = 2 [(buf.validate.field).required = true];
-  }
-  // The ConsumerGroups to request.
-  repeated Value values = 1 [
+  // The ID of the Cluster that contains the ConsumerGroups.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The IDs of the ConsumerGroups to request.
+  repeated string consumer_group_ids = 2 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
+    (buf.validate.field).repeated.max_items = 1000,
+    (buf.validate.field).repeated.items.string.min_len = 1
   ];
 }
 
@@ -112,17 +108,13 @@ message DeleteConsumerGroupRequest {
 message DeleteConsumerGroupResponse {}
 
 message DeleteConsumerGroupsRequest {
-  // A ConsumerGroup to delete.
-  message Value {
-    // The ID of the Cluster that contains the ConsumerGroup.
-    string cluster_id = 1 [(buf.validate.field).required = true];
-    // The ID of the ConsumerGroup to delete.
-    string consumer_group_id = 2 [(buf.validate.field).required = true];
-  }
-  // The ConsumerGroups to delete.
-  repeated Value values = 1 [
+  // The ID of the Cluster that contains the ConsumerGroups.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The IDs of the ConsumerGroups to delete.
+  repeated string consumer_group_ids = 2 [
     (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
+    (buf.validate.field).repeated.max_items = 1000,
+    (buf.validate.field).repeated.items.string.min_len = 1
   ];
 }
 message DeleteConsumerGroupsResponse {}

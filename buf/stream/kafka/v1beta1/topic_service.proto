@@ -96,23 +96,24 @@ message GetTopicResponse {
 message GetTopicsRequest {
   // A Topic to retreive.
   message Value {
-    // The ID of the Cluster tha Topic belongs to.
-    string cluster_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;
       // The ID of the Topic.
-      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      string topic_id = 1 [(buf.validate.field).string.uuid = true];
       // The name of the Topic.
-      string topic_name = 3 [
+      string topic_name = 2 [
         (buf.validate.field).string.min_len = 1,
         (buf.validate.field).string.max_len = 249,
         (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
       ];
     }
   }
+
+  // The ID of the Cluster the Topics belong to.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The Topics to request.
-  repeated Value values = 1 [
+  repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
@@ -169,19 +170,20 @@ message CreateTopicResponse {
 message CreateTopicsRequest {
   // An individual request to create a Topic.
   message Value {
-    // The ID of the Cluster to create the topic on.
-    string cluster_id = 1 [(buf.validate.field).required = true];
     // The Topic name.
-    string topic_name = 2 [
+    string topic_name = 1 [
       (buf.validate.field).string.min_len = 1,
       (buf.validate.field).string.max_len = 249,
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
     // The number of partitions.
-    int32 partition_count = 8 [(buf.validate.field).int32.gte = 1];
+    int32 partition_count = 2 [(buf.validate.field).int32.gte = 1];
   }
+
+  // The ID of the Cluster to create the topics on.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The Topics to create.
-  repeated Value values = 1 [
+  repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
@@ -222,25 +224,26 @@ message UpdateTopicResponse {
 message UpdateTopicsRequest {
   // An individual request to update a Topic.
   message Value {
-    // The ID of the Cluster tha Topic belongs to.
-    string cluster_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;
       // The ID of the Topic.
-      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      string topic_id = 1 [(buf.validate.field).string.uuid = true];
       // The name of the Topic.
-      string topic_name = 3 [
+      string topic_name = 2 [
         (buf.validate.field).string.min_len = 1,
         (buf.validate.field).string.max_len = 249,
         (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
       ];
     }
     // The number of partitions.
-    optional int32 partition_count = 4 [(buf.validate.field).int32.gte = 1];
+    optional int32 partition_count = 3 [(buf.validate.field).int32.gte = 1];
   }
+
+  // The ID of the Cluster the Topics belong to.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The Topics to update.
-  repeated Value values = 1 [
+  repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
@@ -276,23 +279,24 @@ message DeleteTopicResponse {}
 message DeleteTopicsRequest {
   // A Topic to delete.
   message Value {
-    // The ID of the Cluster tha Topic belongs to.
-    string cluster_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
     oneof topic_ref {
       option (buf.validate.oneof).required = true;
       // The ID of the Topic.
-      string topic_id = 2 [(buf.validate.field).string.uuid = true];
+      string topic_id = 1 [(buf.validate.field).string.uuid = true];
       // The name of the Topic.
-      string topic_name = 3 [
+      string topic_name = 2 [
         (buf.validate.field).string.min_len = 1,
         (buf.validate.field).string.max_len = 249,
         (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
       ];
     }
   }
+
+  // The ID of the Cluster the Topics belong to.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The Topics to delete.
-  repeated Value values = 1 [
+  repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
