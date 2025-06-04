@@ -19,7 +19,6 @@ package buf.stream.kafka.v1beta2;
 import "buf/stream/kafka/v1beta2/record.proto";
 import "buf/stream/kafka/v1beta2/record_location.proto";
 import "buf/validate/validate.proto";
-import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta2";
 
@@ -80,16 +79,10 @@ message ProduceRecordRequest {
 }
 
 message ProduceRecordResponse {
-  // TODO: Should we reuse RecordLocation here?
-
-  // The ID of the Partition that the Record was written to.
-  int32 partition_id = 1 [(buf.validate.field).int32.gte = 0];
-  // The offset of the Record in the Partition.
-  int64 offset = 2 [(buf.validate.field).int64.gte = 0];
-  // The timestamp of the Record.
-  google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
+  // The RecordLocation for the produced Record.
+  RecordLocation record_location = 1 [(buf.validate.field).required = true];
   // The next sequence number for the Partition.
-  int32 next_sequence_number = 7 [(buf.validate.field).int32.gte = 0];
+  int32 next_sequence_number = 2 [(buf.validate.field).int32.gte = 0];
 }
 
 message ProduceRecordsRequest {

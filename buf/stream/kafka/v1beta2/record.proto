@@ -16,6 +16,7 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta2;
 
+import "buf/stream/kafka/v1beta2/record_header.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -23,16 +24,8 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // An individual record that is produced or fetched.
 message Record {
-  // A Record header.
-  message Header {
-    // The header key.
-    string key = 1 [(buf.validate.field).required = true];
-    // The header value.
-    bytes value = 2 [(buf.validate.field).required = true];
-  }
-
   // The headers for the Record.
-  repeated Header headers = 1;
+  repeated RecordHeader headers = 1;
   // The key for the Record.
   //
   // Record keys are optional in Kafka, and differentiate between empty and unset.
@@ -59,7 +52,6 @@ message Record {
   //
   // This will always be set when fetching a Record.
   google.protobuf.Timestamp timestamp = 4;
-
   // The offset of the Record.
   //
   // This should never be set by producing a Record, and will be ignored.
