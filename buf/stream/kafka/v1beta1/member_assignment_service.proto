@@ -16,23 +16,23 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/consumer_assignment.proto";
+import "buf/stream/kafka/v1beta1/member_assignment.proto";
 import "buf/stream/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// Operate on ConsumerAssignments.
-service ConsumerAssignmentService {
-  // TODO: Re-add Get operations if we put lag on ConsumerAssignment
+// Operate on MemberAssignments.
+service MemberAssignmentService {
+  // TODO: Re-add Get operations if we put lag on MemberAssignment
 
-  // List ConsumerAssignments.
-  rpc ListConsumerAssignments(ListConsumerAssignmentsRequest) returns (ListConsumerAssignmentsResponse) {
+  // List MemberAssignments.
+  rpc ListMemberAssignments(ListMemberAssignmentsRequest) returns (ListMemberAssignmentsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 }
 
-message ListConsumerAssignmentsRequest {
+message ListMemberAssignmentsRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
@@ -41,9 +41,9 @@ message ListConsumerAssignmentsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster the Consumer belongs to.
+  // The ID of the Cluster the Member belongs to.
   string cluster_id = 3 [(buf.validate.field).required = true];
-  // The ID of the Group the Consumer belongs to.
+  // The ID of the Group the Member belongs to.
   string group_id = 4 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
   //
@@ -51,11 +51,11 @@ message ListConsumerAssignmentsRequest {
   TopicRef topic_ref = 5;
 }
 
-message ListConsumerAssignmentsResponse {
+message ListMemberAssignmentsResponse {
   // The next page token.
   //
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
-  // The listed ConsumerAssignments.
-  repeated ConsumerAssignment consumer_assignments = 2 [(buf.validate.field).repeated.max_items = 1000];
+  // The listed MemberAssignments.
+  repeated MemberAssignment member_assignments = 2 [(buf.validate.field).repeated.max_items = 1000];
 }

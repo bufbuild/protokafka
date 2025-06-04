@@ -16,67 +16,67 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/consumer.proto";
+import "buf/stream/kafka/v1beta1/member.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// Operate on Consumers.
-service ConsumerService {
-  // Get a Consumer.
-  rpc GetConsumer(GetConsumerRequest) returns (GetConsumerResponse) {
+// Operate on Members.
+service MemberService {
+  // Get a Member.
+  rpc GetMember(GetMemberRequest) returns (GetMemberResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Get Consumers.
-  rpc GetConsumers(GetConsumersRequest) returns (GetConsumersResponse) {
+  // Get Members.
+  rpc GetMembers(GetMembersRequest) returns (GetMembersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // List Consumers for a Group.
-  rpc ListConsumers(ListConsumersRequest) returns (ListConsumersResponse) {
+  // List Members for a Group.
+  rpc ListMembers(ListMembersRequest) returns (ListMembersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 }
 
-message GetConsumerRequest {
-  // The ID of the Cluster the Consumer belongs to.
+message GetMemberRequest {
+  // The ID of the Cluster the Member belongs to.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The ID of the Group the Consumer belongs to.
+  // The ID of the Group the Member belongs to.
   string group_id = 2 [(buf.validate.field).required = true];
-  // The ID of the Consumer.
-  string consumer_id = 3 [(buf.validate.field).required = true];
+  // The ID of the Member.
+  string member_id = 3 [(buf.validate.field).required = true];
 }
 
-message GetConsumerResponse {
-  // The retrieved Consumer.
-  Consumer consumer = 1 [(buf.validate.field).required = true];
+message GetMemberResponse {
+  // The retrieved Member.
+  Member member = 1 [(buf.validate.field).required = true];
 }
 
-message GetConsumersRequest {
-  // A Consumer to retreive.
+message GetMembersRequest {
+  // A Member to retreive.
   message Value {
-    // The ID of the Cluster the Consumer belongs to.
+    // The ID of the Cluster the Member belongs to.
     string cluster_id = 1 [(buf.validate.field).required = true];
-    // The ID of the Group the Consumer belongs to.
+    // The ID of the Group the Member belongs to.
     string group_id = 2 [(buf.validate.field).required = true];
-    // The ID of the Consumer.
-    string consumer_id = 3 [(buf.validate.field).required = true];
+    // The ID of the Member.
+    string member_id = 3 [(buf.validate.field).required = true];
   }
-  // The Consumers to request.
+  // The Members to request.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
-message GetConsumersResponse {
-  // The retrieved Consumers in the same order as requested.
-  repeated Consumer consumers = 1 [
+message GetMembersResponse {
+  // The retrieved Members in the same order as requested.
+  repeated Member members = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
-message ListConsumersRequest {
+message ListMembersRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
@@ -85,9 +85,9 @@ message ListConsumersRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster the Consumer belongs to.
+  // The ID of the Cluster the Member belongs to.
   string cluster_id = 3 [(buf.validate.field).required = true];
-  // The ID of the Group the Consumer belongs to.
+  // The ID of the Group the Member belongs to.
   string group_id = 4 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
@@ -95,11 +95,11 @@ message ListConsumersRequest {
   ];
 }
 
-message ListConsumersResponse {
+message ListMembersResponse {
   // The next page token.
   //
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
-  // The listed Consumers.
-  repeated Consumer consumers = 2 [(buf.validate.field).repeated.max_items = 1000];
+  // The listed Members.
+  repeated Member members = 2 [(buf.validate.field).repeated.max_items = 1000];
 }

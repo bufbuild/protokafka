@@ -20,20 +20,18 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// A Kafka consumer.
+// A Kafka member.
 //
 // TODO: assignment, target_assignment, epoch, upgraded?
 // TODO instance_id/group_instance_id?
-//
-// TODO: member?
-message Consumer {
-  // The ID of the Consumer.
+message Member {
+  // The ID of the Member.
   //
   // Unique within a Group.
   string id = 1 [(buf.validate.field).required = true];
-  // The ID of the Cluster that contains the Consumer.
+  // The ID of the Cluster that contains the Member.
   string cluster_id = 2 [(buf.validate.field).required = true];
-  // The ID of the Group that contains the Consumer.
+  // The ID of the Group that contains the Member.
   string group_id = 3 [(buf.validate.field).required = true];
   // The client ID.
   string client_id = 4 [(buf.validate.field).required = true];
