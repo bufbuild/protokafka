@@ -22,19 +22,19 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// A Kafka consumer group.
+// A Kafka group.
 //
 // TODO: Lag summary?
 // TODO: authorized_operations, group_epoch, target_assignment_epoch?
-// TODO: is_mixed_consumer_group? Only on REST proxy.
-message ConsumerGroup {
-  // The ID of the ConsumerGroup.
+// TODO: is_mixed_group? Only on REST proxy.
+message Group {
+  // The ID of the Group.
   //
   // Unique within a given Cluster.
   string id = 1 [(buf.validate.field).required = true];
-  // The ID of the Cluster that contains the ConsumerGroup.
+  // The ID of the Cluster that contains the Group.
   string cluster_id = 2 [(buf.validate.field).required = true];
-  // True if the ConsumerHGroup is simple.
+  // True if the Group is simple.
   bool is_simple = 3;
   // The classpath of the partition assignor.
   //

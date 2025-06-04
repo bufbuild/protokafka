@@ -31,7 +31,7 @@ service ConsumerService {
   rpc GetConsumers(GetConsumersRequest) returns (GetConsumersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // List Consumers for a ConsumerGroup.
+  // List Consumers for a Group.
   rpc ListConsumers(ListConsumersRequest) returns (ListConsumersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
@@ -40,8 +40,8 @@ service ConsumerService {
 message GetConsumerRequest {
   // The ID of the Cluster the Consumer belongs to.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The ID of the ConsumerGroup the Consumer belongs to.
-  string consumer_group_id = 2 [(buf.validate.field).required = true];
+  // The ID of the Group the Consumer belongs to.
+  string group_id = 2 [(buf.validate.field).required = true];
   // The ID of the Consumer.
   string consumer_id = 3 [(buf.validate.field).required = true];
 }
@@ -56,8 +56,8 @@ message GetConsumersRequest {
   message Value {
     // The ID of the Cluster the Consumer belongs to.
     string cluster_id = 1 [(buf.validate.field).required = true];
-    // The ID of the ConsumerGroup the Consumer belongs to.
-    string consumer_group_id = 2 [(buf.validate.field).required = true];
+    // The ID of the Group the Consumer belongs to.
+    string group_id = 2 [(buf.validate.field).required = true];
     // The ID of the Consumer.
     string consumer_id = 3 [(buf.validate.field).required = true];
   }
@@ -87,8 +87,8 @@ message ListConsumersRequest {
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID of the Cluster the Consumer belongs to.
   string cluster_id = 3 [(buf.validate.field).required = true];
-  // The ID of the ConsumerGroup the Consumer belongs to.
-  string consumer_group_id = 4 [
+  // The ID of the Group the Consumer belongs to.
+  string group_id = 4 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"

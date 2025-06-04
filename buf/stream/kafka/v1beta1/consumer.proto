@@ -29,12 +29,12 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 message Consumer {
   // The ID of the Consumer.
   //
-  // Unique within a ConsumerGroup.
+  // Unique within a Group.
   string id = 1 [(buf.validate.field).required = true];
   // The ID of the Cluster that contains the Consumer.
   string cluster_id = 2 [(buf.validate.field).required = true];
-  // The ID of the ConsumerGroup that contains the Consumer.
-  string consumer_group_id = 3 [(buf.validate.field).required = true];
+  // The ID of the Group that contains the Consumer.
+  string group_id = 3 [(buf.validate.field).required = true];
   // The client ID.
   string client_id = 4 [(buf.validate.field).required = true];
 }

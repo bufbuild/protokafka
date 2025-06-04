@@ -20,12 +20,12 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// A Kafka consumer group offset.
-message ConsumerGroupOffset {
+// A Kafka group offset.
+message GroupOffset {
   // The ID of the Cluster that contains the offset.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The ID of the ConsumerGroup that contains the offset.
-  string consumer_group_id = 2 [(buf.validate.field).required = true];
+  // The ID of the Group that contains the offset.
+  string group_id = 2 [(buf.validate.field).required = true];
   // The ID of the Topic that contains the offset.
   string topic_id = 3 [
     (buf.validate.field).required = true,

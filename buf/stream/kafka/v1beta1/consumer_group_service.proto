@@ -16,67 +16,67 @@ syntax = "proto3";
 
 package buf.stream.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/consumer_group.proto";
+import "buf/stream/kafka/v1beta1/group.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
 
-// Operate on ConsumerGroups.
-service ConsumerGroupService {
-  // Get a ConsumerGroup.
-  rpc GetConsumerGroup(GetConsumerGroupRequest) returns (GetConsumerGroupResponse) {
+// Operate on Groups.
+service GroupService {
+  // Get a Group.
+  rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Get ConsumerGroups.
-  rpc GetConsumerGroups(GetConsumerGroupsRequest) returns (GetConsumerGroupsResponse) {
+  // Get Groups.
+  rpc GetGroups(GetGroupsRequest) returns (GetGroupsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // List ConsumerGroups for a specific Cluster.
-  rpc ListConsumerGroups(ListConsumerGroupsRequest) returns (ListConsumerGroupsResponse) {
+  // List Groups for a specific Cluster.
+  rpc ListGroups(ListGroupsRequest) returns (ListGroupsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Join a ConsumerGroup.
+  // Join a Group.
   //
-  // If no ConsumerGroup with the given ID exists, it will be created.
-  rpc JoinConsumerGroup(JoinConsumerGroupRequest) returns (JoinConsumerGroupResponse);
-  // Delete a ConsumerGroup.
-  rpc DeleteConsumerGroup(DeleteConsumerGroupRequest) returns (DeleteConsumerGroupResponse);
-  // Delete ConsumerGroups.
-  rpc DeleteConsumerGroups(DeleteConsumerGroupsRequest) returns (DeleteConsumerGroupsResponse);
+  // If no Group with the given ID exists, it will be created.
+  rpc JoinGroup(JoinGroupRequest) returns (JoinGroupResponse);
+  // Delete a Group.
+  rpc DeleteGroup(DeleteGroupRequest) returns (DeleteGroupResponse);
+  // Delete Groups.
+  rpc DeleteGroups(DeleteGroupsRequest) returns (DeleteGroupsResponse);
 }
 
-message GetConsumerGroupRequest {
-  // The ID of the Cluster that contains the ConsumerGroup.
+message GetGroupRequest {
+  // The ID of the Cluster that contains the Group.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The ID of the ConsumerGroup.
-  string consumer_group_id = 2 [(buf.validate.field).required = true];
+  // The ID of the Group.
+  string group_id = 2 [(buf.validate.field).required = true];
 }
 
-message GetConsumerGroupResponse {
-  // The retrieved ConsumerGroups.
-  ConsumerGroup consumer_group = 1 [(buf.validate.field).required = true];
+message GetGroupResponse {
+  // The retrieved Group.
+  Group group = 1 [(buf.validate.field).required = true];
 }
 
-message GetConsumerGroupsRequest {
-  // The ID of the Cluster that contains the ConsumerGroups.
+message GetGroupsRequest {
+  // The ID of the Cluster that contains the Groups.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The IDs of the ConsumerGroups to request.
-  repeated string consumer_group_ids = 2 [
+  // The IDs of the Groups to request.
+  repeated string group_ids = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000,
     (buf.validate.field).repeated.items.string.min_len = 1
   ];
 }
 
-message GetConsumerGroupsResponse {
-  // The retrieved ConsumerGroups in the same order as requested.
-  repeated ConsumerGroup consumer_groups = 1 [
+message GetGroupsResponse {
+  // The retrieved Groups in the same order as requested.
+  repeated Group groups = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
-message ListConsumerGroupsRequest {
+message ListGroupsRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
@@ -85,50 +85,50 @@ message ListConsumerGroupsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster to list ConsumerGroups for.
+  // The ID of the Cluster to list Groups for.
   string cluster_id = 3 [(buf.validate.field).required = true];
 }
 
-message ListConsumerGroupsResponse {
+message ListGroupsResponse {
   // The next page token.
   //
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
-  // The listed ConsumerGroups.
-  repeated ConsumerGroup consumer_groups = 2 [(buf.validate.field).repeated.max_items = 1000];
+  // The listed Groups.
+  repeated Group groups = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
-message DeleteConsumerGroupRequest {
-  // The ID of the Cluster that contains the ConsumerGroup.
+message DeleteGroupRequest {
+  // The ID of the Cluster that contains the Group.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The ID of the ConsumerGroup to delete.
-  string consumer_group_id = 2 [(buf.validate.field).required = true];
+  // The ID of the Group to delete.
+  string group_id = 2 [(buf.validate.field).required = true];
 }
 
-message DeleteConsumerGroupResponse {}
+message DeleteGroupResponse {}
 
-message DeleteConsumerGroupsRequest {
-  // The ID of the Cluster that contains the ConsumerGroups.
+message DeleteGroupsRequest {
+  // The ID of the Cluster that contains the Groups.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The IDs of the ConsumerGroups to delete.
-  repeated string consumer_group_ids = 2 [
+  // The IDs of the Groups to delete.
+  repeated string group_ids = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000,
     (buf.validate.field).repeated.items.string.min_len = 1
   ];
 }
-message DeleteConsumerGroupsResponse {}
+message DeleteGroupsResponse {}
 
-message JoinConsumerGroupRequest {
-  // The ID of the Cluster that contains the ConsumerGroup.
+message JoinGroupRequest {
+  // The ID of the Cluster that contains the Group.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The ID of the ConsumerGroup.
-  string consumer_group_id = 2 [(buf.validate.field).required = true];
+  // The ID of the Group.
+  string group_id = 2 [(buf.validate.field).required = true];
   // The client ID.
   string client_id = 3 [(buf.validate.field).required = true];
 }
 
-message JoinConsumerGroupResponse {
-  // The joined or created ConsumerGroup.
-  ConsumerGroup consumer_group = 1 [(buf.validate.field).required = true];
+message JoinGroupResponse {
+  // The joined or created Group.
+  Group group = 1 [(buf.validate.field).required = true];
 }

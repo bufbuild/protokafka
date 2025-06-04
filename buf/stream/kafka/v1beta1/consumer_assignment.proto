@@ -24,8 +24,8 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 message ConsumerAssignment {
   // The ID of the Cluster that contains the Consumer.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The ID of the ConsumerGroup that contains the Consumer.
-  string consumer_group_id = 2 [(buf.validate.field).required = true];
+  // The ID of the Group that contains the Consumer.
+  string group_id = 2 [(buf.validate.field).required = true];
   // The ID of the Consumer.
   string consumer_id = 3 [(buf.validate.field).required = true];
   // The ID of the Topic for the assignment.
