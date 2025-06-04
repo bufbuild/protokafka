@@ -54,15 +54,16 @@ message GetMemberResponse {
 message GetMembersRequest {
   // A Member to retreive.
   message Value {
-    // The ID of the Cluster the Member belongs to.
-    string cluster_id = 1 [(buf.validate.field).required = true];
     // The ID of the Group the Member belongs to.
-    string group_id = 2 [(buf.validate.field).required = true];
+    string group_id = 1 [(buf.validate.field).required = true];
     // The ID of the Member.
-    string member_id = 3 [(buf.validate.field).required = true];
+    string member_id = 2 [(buf.validate.field).required = true];
   }
+
+  // The ID of the Cluster the Members belong to.
+  string cluster_id = 1 [(buf.validate.field).required = true];
   // The Members to request.
-  repeated Value values = 1 [
+  repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
