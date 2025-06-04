@@ -40,8 +40,5 @@ message MemberAssignment {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The assigned partition.
-  int32 partition_id = 6 [
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 65536
-  ];
+  int32 partition_id = 6 [(buf.validate.field).int32.gte = 0];
 }

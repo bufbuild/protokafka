@@ -32,6 +32,10 @@ service RecordService {
   rpc ProduceRecords(ProduceRecordsRequest) returns (ProduceRecordsResponse);
   // Fetch a single Record.
   rpc FetchRecord(FetchRecordRequest) returns (FetchRecordResponse);
+  // Fetch multiple Records.
+  rpc FetchRecords(FetchRecordsRequest) returns (FetchRecordsResponse);
+  // Fetch Records for a Member session.
+  rpc FetchMemberSessionRecords(FetchMemberSessionRecordsRequest) returns (FetchMemberSessionRecordsResponse);
 }
 
 message ProduceRecordRequest {
@@ -207,4 +211,56 @@ message FetchRecordsResponse {
   //
   // This may be higher than the offset of any Record returned.
   int64 next_offset = 2 [(buf.validate.field).int64.gte = 0];
+}
+
+message FetchMemberSessionRecordsRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1 [(buf.validate.field).required = true];
+  // The ID of the session.
+  string member_session_id = 2 [(buf.validate.field).required = true];
+  // The maximum number of bytes of serialized Records to return.
+  //
+  // This is just a suggestion; the server may choose to send more Records.
+  uint32 max_bytes = 3;
+  // The minimum number of bytes of serialized Records to return.
+  //
+  // This is just a suggestion; the server may choose to send less Records.
+  //
+  // If max_wait is specified, a smaller amount of Records will be sent if the wait
+  // time is exceeded.
+  uint32 min_bytes = 4;
+  // The maximum amount of time to wait for a new Record.
+  //
+  // This is just a suggestion.
+  google.protobuf.Duration max_wait = 5;
+}
+
+message FetchMemberSessionRecordsResponse {
+  message Value {
+    // The ID of the Topic of the Records.
+    string topic_id = 1 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).string.uuid = true
+    ];
+    // The name of the Topic of the Records.
+    string topic_name = 2 [
+      (buf.validate.field).string.min_len = 1,
+      (buf.validate.field).string.max_len = 249,
+      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+    ];
+    // The Partition of the Records.
+    int32 partition_id = 3 [(buf.validate.field).int32.gte = 0];
+    // The fetched Records for this specific Topic and Partition.
+    //
+    // The Records will have timestamps and offsets.
+    repeated Record records = 4 [(buf.validate.field).required = true];
+    // The next offset for the Topic and Partition.
+    //
+    // This may be higher than the offset of any Record returned.
+    int64 next_offset = 5 [(buf.validate.field).int64.gte = 0];
+  }
+  // The Records by Topic and Partition.
+  //
+  // There will be exactly one Value for each Topic and Partition.
+  repeated Value values = 1;
 }
