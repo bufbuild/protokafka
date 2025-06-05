@@ -22,9 +22,9 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 
 // A partition within a Topic.
 message Partition {
-  // The Kafka ID of the Partition.
+  // The number of the Partition.
   //
-  // This ID will be between 0 and (num_partitions - 1).
+  // This will be between 0 and (num_partitions - 1).
   //
   // Unique within a given Topic.
   int32 id = 1 [
