@@ -20,15 +20,9 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-// TODO: The below is copied in two places, figure out where to document.
-//
 // Create sessions for idempotency.
 //
 // See the documentation on RecordService for more details.
-//
-// This service is used in conjunction with the RecordService when producing Records and
-// committing offsets.
-//
 service IdempotentService {
   // Create a new idempotent session.
   rpc CreateIdempotent(CreateIdempotentRequest) returns (CreateIdempotentResponse);
