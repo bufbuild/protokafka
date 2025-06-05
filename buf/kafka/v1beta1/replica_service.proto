@@ -130,10 +130,7 @@ message ListReplicasByPartitionRequest {
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 4 [(buf.validate.field).required = true];
   // The ID of the Partition.
-  int32 partition_number = 5 [
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 65536
-  ];
+  int32 partition_number = 5 [(buf.validate.field).int32.gte = 0];
 }
 
 message ListReplicasByPartitionResponse {
