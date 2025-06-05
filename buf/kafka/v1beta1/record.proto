@@ -29,11 +29,7 @@ message Record {
   // The key for the Record.
   //
   // Record keys are optional in Kafka, and differentiate between empty and unset.
-  // In a compact topic, an unset key is illegal.
-  // In a compact topic, an empty key is a key.
-  //
   // For non-compact topics, Record keys are optional.
-  //
   // For compact topics, Record keys are required, however the key may
   // be empty while satisfying the requirement.
   optional bytes key = 2;
@@ -54,7 +50,7 @@ message Record {
   google.protobuf.Timestamp timestamp = 4;
   // The offset of the Record.
   //
-  // This should never be set by producing a Record, and will be ignored.
+  // This should never be set when producing a Record, and will be ignored.
   //
   // This will always be set when fetching a Record.
   int64 offset = 5 [(buf.validate.field).int64.gte = 0];
