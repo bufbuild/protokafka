@@ -18,7 +18,7 @@ package buf.kafka.v1beta1;
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-// A state of a group.
+// The state of a Group.
 enum GroupState {
   GROUP_STATE_UNSPECIFIED = 0;
   // The group is preparing to rebalance partition assignments among members.

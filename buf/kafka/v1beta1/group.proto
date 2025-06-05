@@ -25,10 +25,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 // A Kafka group.
 //
 // This has typically been a consumer group, however group is the preferred
-// terminology going forward.
-//
-// TODO: authorized_operations, group_epoch, target_assignment_epoch?
-// TODO: is_mixed_group? Only on REST proxy.
+// terminology since 4.0.
 message Group {
   // The ID of the Group.
   //
@@ -36,25 +33,23 @@ message Group {
   string id = 1 [(buf.validate.field).required = true];
   // The ID of the Cluster that contains the Group.
   string cluster_id = 2;
-  // True if the Group is simple.
-  bool is_simple = 3;
   // The classpath of the partition assignor.
-  string partition_assignor = 4 [
+  string partition_assignor = 3 [
     (buf.validate.field).required = true,
     // This regex matches valid Java classpaths.
     (buf.validate.field).string.pattern = "^[a-zA-Z_$]([a-zA-Z0-9_$]*\\.)*[a-zA-Z0-9_$]*$",
     (buf.validate.field).string.example = "org.apache.kafka.clients.consumer.RoundRobinAssignor"
   ];
   // The group state.
-  GroupState group_state = 5 [
+  GroupState group_state = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // The group type.
-  GroupType group_type = 6 [
+  GroupType group_type = 5 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // The ID of the coordinator Broker.
-  int32 coordinator_broker_id = 7 [(buf.validate.field).int32.gte = 0];
+  int32 coordinator_broker_id = 6 [(buf.validate.field).int32.gte = 0];
 }

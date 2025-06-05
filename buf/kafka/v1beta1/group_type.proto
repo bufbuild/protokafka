@@ -18,9 +18,8 @@ package buf.kafka.v1beta1;
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-// A type of group.
+// The type of Group.
 enum GroupType {
-  // The group type is not specified.
   GROUP_TYPE_UNSPECIFIED = 0;
   // A consumer group using the new consumer group protocol with improved rebalancing and partition assignment.
   GROUP_TYPE_CONSUMER = 1;

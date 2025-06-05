@@ -35,13 +35,13 @@ service GroupService {
   rpc ListGroups(ListGroupsRequest) returns (ListGroupsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Join a Group.
-  //
-  // If no Group with the given ID exists, it will be created.
-  rpc JoinGroup(JoinGroupRequest) returns (JoinGroupResponse);
   // Delete a Group.
+  //
+  // Note that this will cause errors for active Members and their associated sessions.
   rpc DeleteGroup(DeleteGroupRequest) returns (DeleteGroupResponse);
   // Delete Groups.
+  //
+  // Note that this will cause errors for active Members and their associated sessions.
   rpc DeleteGroups(DeleteGroupsRequest) returns (DeleteGroupsResponse);
 }
 
@@ -117,18 +117,5 @@ message DeleteGroupsRequest {
     (buf.validate.field).repeated.items.string.min_len = 1
   ];
 }
+
 message DeleteGroupsResponse {}
-
-message JoinGroupRequest {
-  // The ID of the Cluster that contains the Group.
-  string cluster_id = 1;
-  // The ID of the Group.
-  string group_id = 2 [(buf.validate.field).required = true];
-  // The client ID.
-  string client_id = 3 [(buf.validate.field).required = true];
-}
-
-message JoinGroupResponse {
-  // The joined or created Group.
-  Group group = 1 [(buf.validate.field).required = true];
-}
