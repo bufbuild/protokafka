@@ -45,11 +45,7 @@ message Partition {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The earliest offset.
-  //
-  // TODO: Is this prohibitive performance-wise? Why is this split out in the Confluent REST Proxy?
   int64 earliest_offset = 5 [(buf.validate.field).int64.gte = 0];
   // The latest offset.
-  //
-  // TODO: Is this prohibitive performance-wise? Why is this split out in the Confluent REST Proxy?
   int64 latest_offset = 6 [(buf.validate.field).int64.gte = 0];
 }

@@ -27,7 +27,6 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 // This has typically been a consumer group, however group is the preferred
 // terminology going forward.
 //
-// TODO: Lag summary?
 // TODO: authorized_operations, group_epoch, target_assignment_epoch?
 // TODO: is_mixed_group? Only on REST proxy.
 message Group {
