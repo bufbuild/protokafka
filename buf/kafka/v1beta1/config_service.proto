@@ -16,37 +16,37 @@ syntax = "proto3";
 
 package buf.kafka.v1beta1;
 
-import "buf/kafka/v1beta1/config.proto";
+import "buf/kafka/v1beta1/config_entry.proto";
 import "buf/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-// Operate on Configs.
+// Operate on configuration.
 service ConfigService {
-  // List Configs for a specified Cluster.
-  rpc ListClusterConfigs(ListClusterConfigsRequest) returns (ListClusterConfigsResponse) {
+  // List Config entries for a specified Cluster.
+  rpc ListClusterConfigEntries(ListClusterConfigEntriesRequest) returns (ListClusterConfigEntriesResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // List Configs for a specified Broker.
-  rpc ListBrokerConfigs(ListBrokerConfigsRequest) returns (ListBrokerConfigsResponse) {
+  // List Config entries for a specified Broker.
+  rpc ListBrokerConfigEntries(ListBrokerConfigEntriesRequest) returns (ListBrokerConfigEntriesResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // List Configs for a specified Topic.
-  rpc ListTopicConfigs(ListTopicConfigsRequest) returns (ListTopicConfigsResponse) {
+  // List Config entries for a specified Topic.
+  rpc ListTopicConfigEntries(ListTopicConfigEntriesRequest) returns (ListTopicConfigEntriesResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Update a Config.
-  rpc UpdateConfig(UpdateConfigRequest) returns (UpdateConfigResponse) {
+  // Update a Config entry.
+  rpc UpdateConfigEntry(UpdateConfigEntryRequest) returns (UpdateConfigEntryResponse) {
     option idempotency_level = IDEMPOTENT;
   }
-  // Update Configs.
-  rpc UpdateConfigs(UpdateConfigsRequest) returns (UpdateConfigsResponse) {
+  // Update Config entries.
+  rpc UpdateConfigEntries(UpdateConfigEntriesRequest) returns (UpdateConfigEntriesResponse) {
     option idempotency_level = IDEMPOTENT;
   }
 }
 
-message ListClusterConfigsRequest {
+message ListClusterConfigEntriesRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
@@ -59,16 +59,16 @@ message ListClusterConfigsRequest {
   string cluster_id = 3 [(buf.validate.field).required = true];
 }
 
-message ListClusterConfigsResponse {
+message ListClusterConfigEntriesResponse {
   // The next page token.
   //
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
-  // The listed Configs.
-  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 1000];
+  // The listed Config entries.
+  repeated ConfigEntry config_entries = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
-message ListBrokerConfigsRequest {
+message ListBrokerConfigEntriesRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
@@ -83,16 +83,16 @@ message ListBrokerConfigsRequest {
   int32 broker_id = 4 [(buf.validate.field).int32.gte = 0];
 }
 
-message ListBrokerConfigsResponse {
+message ListBrokerConfigEntriesResponse {
   // The next page token.
   //
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
-  // The listed Configs.
-  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 1000];
+  // The listed Config entries.
+  repeated ConfigEntry config_entries = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
-message ListTopicConfigsRequest {
+message ListTopicConfigEntriesRequest {
   // The maximum number of items to return.
   //
   // The default value is 10.
@@ -107,16 +107,16 @@ message ListTopicConfigsRequest {
   TopicRef topic_ref = 4 [(buf.validate.field).required = true];
 }
 
-message ListTopicConfigsResponse {
+message ListTopicConfigEntriesResponse {
   // The next page token.
   //
   // If empty, there are no more pages.
   string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
-  // The listed Configs.
-  repeated Config configs = 2 [(buf.validate.field).repeated.max_items = 1000];
+  // The listed Config entries.
+  repeated ConfigEntry config_entries = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
-message UpdateConfigRequest {
+message UpdateConfigEntryRequest {
   // The ID of the Cluster.
   string cluster_id = 1 [(buf.validate.field).required = true];
   // The configuration name.
@@ -132,12 +132,12 @@ message UpdateConfigRequest {
   string value = 3 [(buf.validate.field).string.max_len = 256];
 }
 
-message UpdateConfigResponse {
-  // The updated Config.
-  Config config = 1 [(buf.validate.field).required = true];
+message UpdateConfigEntryResponse {
+  // The updated ConfigEntry.
+  ConfigEntry config_entry = 1 [(buf.validate.field).required = true];
 }
 
-message UpdateConfigsRequest {
+message UpdateConfigEntriesRequest {
   // An individual request to update a Config.
   message Value {
     // The configuration name.
@@ -156,16 +156,16 @@ message UpdateConfigsRequest {
   }
   // The ID of the Cluster.
   string cluster_id = 1 [(buf.validate.field).required = true];
-  // The Configs to update.
+  // The Config entries to update.
   repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
 }
 
-message UpdateConfigsResponse {
-  // The updated Configs in the same order as given on the request.
-  repeated Config configs = 1 [
+message UpdateConfigEntriesResponse {
+  // The updated Config entries in the same order as given on the request.
+  repeated ConfigEntry config_entries = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
