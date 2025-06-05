@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package buf.stream.kafka.v1beta1;
+package buf.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/acl.proto";
-import "buf/stream/kafka/v1beta1/acl_operation.proto";
-import "buf/stream/kafka/v1beta1/acl_permission.proto";
-import "buf/stream/kafka/v1beta1/pattern_type.proto";
-import "buf/stream/kafka/v1beta1/resource_type.proto";
+import "buf/kafka/v1beta1/acl.proto";
+import "buf/kafka/v1beta1/acl_operation.proto";
+import "buf/kafka/v1beta1/acl_permission.proto";
+import "buf/kafka/v1beta1/pattern_type.proto";
+import "buf/kafka/v1beta1/resource_type.proto";
 import "buf/validate/validate.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // Operate on ACLs.
 service ACLService {
@@ -81,7 +81,7 @@ message ListACLsRequest {
   // for the host "*" will be listed.
   string host = 8 [
     (buf.validate.field).cel = {
-      id: "buf.stream.kafka.admin.v1beta1.ListACLsRequest.host"
+      id: "buf.kafka.admin.v1beta1.ListACLsRequest.host"
       expression: "this == '' || this == '*' || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },
@@ -125,7 +125,7 @@ message CreateACLRequest {
   // The ACL host, or "*" for all hosts.
   string host = 6 [
     (buf.validate.field).cel = {
-      id: "buf.stream.kafka.admin.v1beta1.CreateACLRequest.host"
+      id: "buf.kafka.admin.v1beta1.CreateACLRequest.host"
       expression: "this == '*' || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },
@@ -170,7 +170,7 @@ message CreateACLsRequest {
     // The ACL host, or "*" for all hosts.
     string host = 5 [
       (buf.validate.field).cel = {
-        id: "buf.stream.kafka.admin.v1beta1.CreateACLsRequest.Value.host"
+        id: "buf.kafka.admin.v1beta1.CreateACLsRequest.Value.host"
         expression: "this == '*' || this.isHostname()"
         message: "Host must be a valid hostname or '*' for all hosts."
       },
@@ -234,7 +234,7 @@ message DeleteACLRequest {
   // for the host "*" will be deleted.
   string host = 6 [
     (buf.validate.field).cel = {
-      id: "buf.stream.kafka.admin.v1beta1.DeleteACLRequest.host"
+      id: "buf.kafka.admin.v1beta1.DeleteACLRequest.host"
       expression: "this == '' || this == '*' || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },
@@ -284,7 +284,7 @@ message DeleteACLsRequest {
     // for the host "*" will be deleted.
     string host = 5 [
       (buf.validate.field).cel = {
-        id: "buf.stream.kafka.admin.v1beta1.DeleteACLsRequest.Value.host"
+        id: "buf.kafka.admin.v1beta1.DeleteACLsRequest.Value.host"
         expression: "this == '' || this == '*' || this.isHostname()"
         message: "Host must be a valid hostname or '*' for all hosts."
       },

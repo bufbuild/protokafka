@@ -14,15 +14,15 @@
 
 syntax = "proto3";
 
-package buf.stream.kafka.v1beta1;
+package buf.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/acl_operation.proto";
-import "buf/stream/kafka/v1beta1/acl_permission.proto";
-import "buf/stream/kafka/v1beta1/pattern_type.proto";
-import "buf/stream/kafka/v1beta1/resource_type.proto";
+import "buf/kafka/v1beta1/acl_operation.proto";
+import "buf/kafka/v1beta1/acl_permission.proto";
+import "buf/kafka/v1beta1/pattern_type.proto";
+import "buf/kafka/v1beta1/resource_type.proto";
 import "buf/validate/validate.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // A Kafka ACL.
 message ACL {
@@ -46,7 +46,7 @@ message ACL {
   // The ACL host, or "*" for all hosts.
   string host = 6 [
     (buf.validate.field).cel = {
-      id: "buf.stream.kafka.admin.v1beta1.ACL.host"
+      id: "buf.kafka.admin.v1beta1.ACL.host"
       expression: "this == '*' || this.isHostname()"
       message: "Host must be a valid hostname or '*' for all hosts."
     },

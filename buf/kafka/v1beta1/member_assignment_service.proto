@@ -14,13 +14,13 @@
 
 syntax = "proto3";
 
-package buf.stream.kafka.v1beta1;
+package buf.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/member_assignment.proto";
-import "buf/stream/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/member_assignment.proto";
+import "buf/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // Operate on MemberAssignments.
 service MemberAssignmentService {

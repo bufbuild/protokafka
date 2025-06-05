@@ -14,9 +14,9 @@
 
 syntax = "proto3";
 
-package buf.stream.kafka.v1beta1;
+package buf.kafka.v1beta1;
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // A type of pattern to match the resource name on.
 enum PatternType {

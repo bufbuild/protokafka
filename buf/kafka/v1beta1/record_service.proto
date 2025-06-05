@@ -14,15 +14,15 @@
 
 syntax = "proto3";
 
-package buf.stream.kafka.v1beta1;
+package buf.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/record.proto";
-import "buf/stream/kafka/v1beta1/record_location.proto";
-import "buf/stream/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/record.proto";
+import "buf/kafka/v1beta1/record_location.proto";
+import "buf/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/duration.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // Produce and fetch Records.
 service RecordService {
@@ -40,7 +40,7 @@ service RecordService {
 
 message ProduceRecordRequest {
   option (buf.validate.message).cel = {
-    id: "buf.stream.kafka.v1beta2.ProduceRecordRequest.partition_id_safety"
+    id: "buf.kafka.v1beta2.ProduceRecordRequest.partition_id_safety"
     message: "partition_id must be present if idempotent_id or transaction_id is present"
     expression: "!(has(this.idempotent_id) || has(this.transaction_id)) || has(this.partition_id)"
   };
@@ -169,7 +169,7 @@ message FetchRecordResponse {
 
 message FetchRecordsRequest {
   option (buf.validate.message).cel = {
-    id: "buf.stream.kafka.v1beta2.FetchRecordsRequest.min_max_bytes"
+    id: "buf.kafka.v1beta2.FetchRecordsRequest.min_max_bytes"
     message: "min_bytes must be less than or equal to max_bytes"
     expression: "this.min_bytes <= this.max_bytes"
   };

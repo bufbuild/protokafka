@@ -14,13 +14,13 @@
 
 syntax = "proto3";
 
-package buf.stream.kafka.v1beta1;
+package buf.kafka.v1beta1;
 
-import "buf/stream/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/duration.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/stream/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 service MemberSessionService {
   rpc BeginMemberSession(BeginMemberSessionRequest) returns (BeginMemberSessionResponse);
@@ -30,7 +30,7 @@ service MemberSessionService {
 
 message BeginMemberSessionRequest {
   option (buf.validate.message).cel = {
-    id: "buf.stream.kafka.v1beta1.BeginMemberSessionRequest.topic_refs_topic_name_pattern"
+    id: "buf.kafka.v1beta1.BeginMemberSessionRequest.topic_refs_topic_name_pattern"
     message: "at least one of topic_refs or topic_name_pattern must be set"
     expression: "has(this.topic_refs) || has(this.topic_name_pattern)"
   };
