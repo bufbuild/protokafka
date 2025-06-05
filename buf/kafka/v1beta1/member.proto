@@ -30,7 +30,7 @@ message Member {
   // Unique within a Group.
   string id = 1 [(buf.validate.field).required = true];
   // The ID of the Cluster that contains the Member.
-  string cluster_id = 2 [(buf.validate.field).required = true];
+  string cluster_id = 2;
   // The ID of the Group that contains the Member.
   string group_id = 3 [(buf.validate.field).required = true];
   // The client ID.

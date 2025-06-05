@@ -27,7 +27,7 @@ message Broker {
   // Unique within a given Cluster.
   int32 id = 1 [(buf.validate.field).int32.gte = 0];
   // The ID of the Cluster the Broker belongs to.
-  string cluster_id = 2 [(buf.validate.field).required = true];
+  string cluster_id = 2;
   // The hostname of the Broker.
   string host = 3 [
     (buf.validate.field).required = true,

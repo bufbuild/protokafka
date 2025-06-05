@@ -47,7 +47,7 @@ service GroupService {
 
 message GetGroupRequest {
   // The ID of the Cluster that contains the Group.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ID of the Group.
   string group_id = 2 [(buf.validate.field).required = true];
 }
@@ -59,7 +59,7 @@ message GetGroupResponse {
 
 message GetGroupsRequest {
   // The ID of the Cluster that contains the Groups.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The IDs of the Groups to request.
   repeated string group_ids = 2 [
     (buf.validate.field).repeated.min_items = 1,
@@ -86,7 +86,7 @@ message ListGroupsRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID of the Cluster to list Groups for.
-  string cluster_id = 3 [(buf.validate.field).required = true];
+  string cluster_id = 3;
 }
 
 message ListGroupsResponse {
@@ -100,7 +100,7 @@ message ListGroupsResponse {
 
 message DeleteGroupRequest {
   // The ID of the Cluster that contains the Group.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ID of the Group to delete.
   string group_id = 2 [(buf.validate.field).required = true];
 }
@@ -109,7 +109,7 @@ message DeleteGroupResponse {}
 
 message DeleteGroupsRequest {
   // The ID of the Cluster that contains the Groups.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The IDs of the Groups to delete.
   repeated string group_ids = 2 [
     (buf.validate.field).repeated.min_items = 1,
@@ -121,7 +121,7 @@ message DeleteGroupsResponse {}
 
 message JoinGroupRequest {
   // The ID of the Cluster that contains the Group.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ID of the Group.
   string group_id = 2 [(buf.validate.field).required = true];
   // The client ID.

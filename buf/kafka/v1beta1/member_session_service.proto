@@ -36,7 +36,7 @@ message BeginMemberSessionRequest {
   };
 
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ID of the Group to join as part of the session.
   string group_id = 2 [(buf.validate.field).required = true];
   // The previous session ID, if any.
@@ -68,7 +68,7 @@ message BeginMemberSessionResponse {
 
 message HeartbeatMemberSessionRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The session ID.
   string member_session_id = 2 [(buf.validate.field).required = true];
 }
@@ -77,7 +77,7 @@ message HeartbeatMemberSessionResponse {}
 
 message EndMemberSessionRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The session ID.
   string member_session_id = 2 [(buf.validate.field).required = true];
 }

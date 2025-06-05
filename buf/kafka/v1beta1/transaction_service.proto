@@ -79,7 +79,7 @@ service TransactionService {
 
 message BeginTransactionRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The caller-specified ID that uniquely identifies the given producer.
   //
   // This must remain consistent across restarts for a given producer to ensure fencing.
@@ -92,7 +92,7 @@ message BeginTransactionRequest {
 
 message BeginTransactionResponse {
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The resulting transaction.
   //
   // The transaction is purposefully opaque, and users should not rely on its shape. In typical
@@ -102,7 +102,7 @@ message BeginTransactionResponse {
 
 message EndTransactionRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The transaction to commit.
   string transaction_id = 2 [(buf.validate.field).required = true];
   // Whether to abort the transaction.

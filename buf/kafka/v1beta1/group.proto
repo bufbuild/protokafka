@@ -35,7 +35,7 @@ message Group {
   // Unique within a given Cluster.
   string id = 1 [(buf.validate.field).required = true];
   // The ID of the Cluster that contains the Group.
-  string cluster_id = 2 [(buf.validate.field).required = true];
+  string cluster_id = 2;
   // True if the Group is simple.
   bool is_simple = 3;
   // The classpath of the partition assignor.

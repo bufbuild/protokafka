@@ -67,7 +67,7 @@ service IdempotentService {
 
 message CreateIdempotentRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
 }
 
 message CreateIdempotentResponse {

@@ -74,7 +74,7 @@ service TopicService {
 
 message GetTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
 }
@@ -86,7 +86,7 @@ message GetTopicResponse {
 
 message GetTopicsRequest {
   // The ID of the Cluster the Topics belong to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The Topics to request.
   repeated TopicRef topic_refs = 2 [
     (buf.validate.field).repeated.min_items = 1,
@@ -113,7 +113,7 @@ message ListTopicsRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID orthe specific Cluster to list topics for.
-  string cluster_id = 3 [(buf.validate.field).required = true];
+  string cluster_id = 3;
 }
 
 message ListTopicsResponse {
@@ -127,7 +127,7 @@ message ListTopicsResponse {
 
 message CreateTopicRequest {
   // The ID of the Cluster to create the topic on.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The Topic name.
   string topic_name = 2 [
     (buf.validate.field).string.min_len = 1,
@@ -157,7 +157,7 @@ message CreateTopicsRequest {
   }
 
   // The ID of the Cluster to create the topics on.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The Topics to create.
   repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
@@ -175,7 +175,7 @@ message CreateTopicsResponse {
 
 message UpdateTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
   // The number of partitions.
@@ -197,7 +197,7 @@ message UpdateTopicsRequest {
   }
 
   // The ID of the Cluster the Topics belong to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The Topics to update.
   repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
@@ -215,7 +215,7 @@ message UpdateTopicsResponse {
 
 message DeleteTopicRequest {
   // The ID of the Cluster tha Topic belongs to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
 }
@@ -224,7 +224,7 @@ message DeleteTopicResponse {}
 
 message DeleteTopicsRequest {
   // The ID of the Cluster the Topics belong to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The Topics to delete.
   repeated TopicRef topic_refs = 2 [
     (buf.validate.field).repeated.min_items = 1,

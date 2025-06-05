@@ -48,7 +48,7 @@ service GroupOffsetService {
 
 message GetGroupOffsetRequest {
   // The ID of the Cluster that contains the Group.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ID of the Group.
   string group_id = 2 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
@@ -69,7 +69,7 @@ message GetGroupOffsetsRequest {
   // A GroupOffset to retrieve.
   message Value {
     // The ID of the Cluster that contains the Group.
-    string cluster_id = 1 [(buf.validate.field).required = true];
+    string cluster_id = 1;
     // The ID of the Group.
     string group_id = 2 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
@@ -106,7 +106,7 @@ message ListGroupOffsetsRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID of the Cluster that contains the Group.
-  string cluster_id = 3 [(buf.validate.field).required = true];
+  string cluster_id = 3;
   // The ID of the Group.
   string group_id = 4 [
     (buf.validate.field).string.min_len = 1,
@@ -130,7 +130,7 @@ message ListGroupOffsetsResponse {
 
 message UpdateGroupOffsetRequest {
   // The ID of the Cluster that contains the offset.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ID of the Group that contains the offset.
   string group_id = 2 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
@@ -178,7 +178,7 @@ message UpdateGroupOffsetsRequest {
   }
 
   // The ID of the Cluster that contains the Groups.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The GroupOffsets to update.
   repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
@@ -196,7 +196,7 @@ message UpdateGroupOffsetsResponse {
 
 message DeleteGroupOffsetRequest {
   // The ID of the Cluster that contains the Group.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ID of the Group.
   string group_id = 2 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
@@ -228,7 +228,7 @@ message DeleteGroupOffsetsRequest {
   }
 
   // The ID of the Cluster that contains the Groups.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The GroupOffsets to delete.
   repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,

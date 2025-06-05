@@ -27,7 +27,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 // A Kafka ACL.
 message ACL {
   // The ID of the Cluster the ACL belongs to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The resource type.
   ResourceType resource_type = 2 [
     (buf.validate.field).required = true,

@@ -46,7 +46,7 @@ message ProduceRecordRequest {
   };
 
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
   // A specific Partition ID to use.
@@ -108,7 +108,7 @@ message ProduceRecordsRequest {
   }
 
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The Records to produce.
   repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
@@ -150,7 +150,7 @@ message ProduceRecordsResponse {
 
 message FetchRecordRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
   // The Partition ID to use.
@@ -175,7 +175,7 @@ message FetchRecordsRequest {
   };
 
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
   // The Partition ID to use.
@@ -215,7 +215,7 @@ message FetchRecordsResponse {
 
 message FetchMemberSessionRecordsRequest {
   // The ID of the Cluster.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ID of the session.
   string member_session_id = 2 [(buf.validate.field).required = true];
   // The maximum number of bytes of serialized Records to return.

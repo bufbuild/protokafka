@@ -61,7 +61,7 @@ message ListACLsRequest {
   // The ID of the Cluster tha ACL belongs to.
   //
   // This is the only required parameter.
-  string cluster_id = 3 [(buf.validate.field).required = true];
+  string cluster_id = 3;
   // The ACL resource type to limit to.
   ResourceType resource_type = 4 [(buf.validate.field).enum.defined_only = true];
   // The ACL resource name to limit to.
@@ -106,7 +106,7 @@ message ListACLsResponse {
 
 message CreateACLRequest {
   // The ID of the Cluster the ACL belongs to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ACL resource type.
   ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
@@ -190,7 +190,7 @@ message CreateACLsRequest {
   }
 
   // The ID of the Cluster the ACLs belong to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ACLs to create.
   repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,
@@ -208,7 +208,7 @@ message CreateACLsResponse {
 
 message DeleteACLRequest {
   // The ID of the Cluster the ACL belongs to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ACL resource type to limit to.
   ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
@@ -305,7 +305,7 @@ message DeleteACLsRequest {
   }
 
   // The ID of the Cluster the ACLs belong to.
-  string cluster_id = 1 [(buf.validate.field).required = true];
+  string cluster_id = 1;
   // The ACLs to delete.
   repeated Value values = 2 [
     (buf.validate.field).repeated.min_items = 1,

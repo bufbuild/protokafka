@@ -42,7 +42,7 @@ message ListMemberAssignmentsRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The ID of the Cluster the Member belongs to.
-  string cluster_id = 3 [(buf.validate.field).required = true];
+  string cluster_id = 3;
   // The ID of the Group the Member belongs to.
   string group_id = 4 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.

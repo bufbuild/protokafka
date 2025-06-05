@@ -38,7 +38,7 @@ message Topic {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The ID of the Cluster that contains the Topic.
-  string cluster_id = 5 [(buf.validate.field).required = true];
+  string cluster_id = 5;
   // True if this Topic is an internal Topic.
   bool is_internal = 6;
   // The replication factor.
