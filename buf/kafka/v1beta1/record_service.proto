@@ -38,12 +38,16 @@ service RecordService {
   //
   // This is a lower-level RPC that requires a specific offset. Typical fetching of Records will
   // use FetchMemberRecords.
-  rpc FetchRecord(FetchRecordRequest) returns (FetchRecordResponse);
+  rpc FetchRecord(FetchRecordRequest) returns (FetchRecordResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
   // Fetch multiple Records.
   //
   // This is a lower-level RPC that requires a specific offset. Typical fetching of Records will
   // use FetchMemberRecords.
-  rpc FetchRecords(FetchRecordsRequest) returns (FetchRecordsResponse);
+  rpc FetchRecords(FetchRecordsRequest) returns (FetchRecordsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
 }
 
 message ProduceRecordRequest {

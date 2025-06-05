@@ -32,41 +32,31 @@ service TopicService {
   rpc GetTopics(GetTopicsRequest) returns (GetTopicsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-
-  // List Topics, usually for a specific Cluster.
+  // List Topics.
   rpc ListTopics(ListTopicsRequest) returns (ListTopicsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-
   // Create a new Topic.
   rpc CreateTopic(CreateTopicRequest) returns (CreateTopicResponse) {
     option idempotency_level = IDEMPOTENT;
   }
   // Create new Topics.
-  //
-  // This operation is atomic. Either all Topics are created or an error is returned.
   rpc CreateTopics(CreateTopicsRequest) returns (CreateTopicsResponse) {
     option idempotency_level = IDEMPOTENT;
   }
-
   // Update an existing Topic.
   rpc UpdateTopic(UpdateTopicRequest) returns (UpdateTopicResponse) {
     option idempotency_level = IDEMPOTENT;
   }
   // Update existing Topics.
-  //
-  // This operation is atomic. Either all Topics are updated or an error is returned.
   rpc UpdateTopics(UpdateTopicsRequest) returns (UpdateTopicsResponse) {
     option idempotency_level = IDEMPOTENT;
   }
-
   // Delete an existing Topic.
   rpc DeleteTopic(DeleteTopicRequest) returns (DeleteTopicResponse) {
     option idempotency_level = IDEMPOTENT;
   }
   // Delete existing Topics.
-  //
-  // This operation is atomic. Either all Topics are deleted or an error is returned.
   rpc DeleteTopics(DeleteTopicsRequest) returns (DeleteTopicsResponse) {
     option idempotency_level = IDEMPOTENT;
   }

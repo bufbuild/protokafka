@@ -36,13 +36,13 @@ service MemberAssignmentService {
   }
   // Update all MemberAssignments for a given Member session.
   rpc UpdateMemberAssignments(UpdateMemberAssignmentsRequest) returns (UpdateMemberAssignmentsResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
+    option idempotency_level = IDEMPOTENT;
   }
   // Fail all MemberAssignments for a given Member session.
   //
   // This will set a failure for the assignments in the given Member session.
   rpc FailMemberAssignments(FailMemberAssignmentsRequest) returns (FailMemberAssignmentsResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
+    option idempotency_level = IDEMPOTENT;
   }
 }
 

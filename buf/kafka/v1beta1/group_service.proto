@@ -38,11 +38,15 @@ service GroupService {
   // Delete a Group.
   //
   // Note that this will cause errors for active Members and their associated sessions.
-  rpc DeleteGroup(DeleteGroupRequest) returns (DeleteGroupResponse);
+  rpc DeleteGroup(DeleteGroupRequest) returns (DeleteGroupResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   // Delete Groups.
   //
   // Note that this will cause errors for active Members and their associated sessions.
-  rpc DeleteGroups(DeleteGroupsRequest) returns (DeleteGroupsResponse);
+  rpc DeleteGroups(DeleteGroupsRequest) returns (DeleteGroupsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }
 
 message GetGroupRequest {

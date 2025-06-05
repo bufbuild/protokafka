@@ -40,13 +40,21 @@ service GroupOffsetService {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
   // Update the offset for a group, topic, and partition.
-  rpc UpdateGroupOffset(UpdateGroupOffsetRequest) returns (UpdateGroupOffsetResponse);
+  rpc UpdateGroupOffset(UpdateGroupOffsetRequest) returns (UpdateGroupOffsetResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   // Update the offsets for a list of group, topic, and partitions.
-  rpc UpdateGroupOffsets(UpdateGroupOffsetsRequest) returns (UpdateGroupOffsetsResponse);
+  rpc UpdateGroupOffsets(UpdateGroupOffsetsRequest) returns (UpdateGroupOffsetsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   // Delete the offset for a group, topic, and partition.
-  rpc DeleteGroupOffset(DeleteGroupOffsetRequest) returns (DeleteGroupOffsetResponse);
+  rpc DeleteGroupOffset(DeleteGroupOffsetRequest) returns (DeleteGroupOffsetResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   // Delete the offsets for a list of group, topic, and partitions.
-  rpc DeleteGroupOffsets(DeleteGroupOffsetsRequest) returns (DeleteGroupOffsetsResponse);
+  rpc DeleteGroupOffsets(DeleteGroupOffsetsRequest) returns (DeleteGroupOffsetsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }
 
 message GetGroupOffsetRequest {
