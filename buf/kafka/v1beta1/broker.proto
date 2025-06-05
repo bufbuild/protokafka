@@ -21,8 +21,6 @@ import "buf/validate/validate.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // A Kafka broker.
-//
-// TODO: bool is_fenced?
 message Broker {
   // The ID of the Broker.
   //
@@ -40,9 +38,16 @@ message Broker {
     (buf.validate.field).uint32.gte = 1,
     (buf.validate.field).uint32.lte = 65535
   ];
-  // The rack (or zone) of the Broker.
+  // The rack of the Broker.
   //
-  // TODO: pattern/max?
-  // TODO: Rename to zone? location?
-  string rack = 5 [(buf.validate.field).required = true];
+  // In object-store-backed Kafka implementations, this is commonly used
+  // for the availability zone.
+  string rack = 5;
+  // True if the Broker is fenced.
+  //
+  // A fenced Broker is a Broker that is registered with the cluster but temporarily unavailable
+  // for client operations. Fenced Brokers don't appear in metadata responses to clients and can't
+  // serve requests, but remain part of the cluster for configuration purposes like Topic
+  // creation with higher replication factors.
+  bool is_fenced = 6;
 }
