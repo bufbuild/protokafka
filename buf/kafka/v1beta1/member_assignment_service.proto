@@ -24,14 +24,37 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 
 // Operate on MemberAssignments.
 service MemberAssignmentService {
+  // Get a MemberAssignment for a given Member and Topic.
+  //
+  // Returns a not foudn error if the Member is not assigned to the given Topic.
+  rpc GetMemberAssignment(GetMemberAssignmentRequest) returns (GetMemberAssignmentResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
   // List MemberAssignments for a given Group.
   rpc ListMemberAssignments(ListMemberAssignmentsRequest) returns (ListMemberAssignmentsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
   // Update all MemberAssignments for a given Group.
+  // TODO
   rpc UpdateMemberAssignments(UpdateMemberAssignmentsRequest) returns (UpdateMemberAssignmentsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+}
+
+message GetMemberAssignmentRequest {
+  // The ID of the Cluster the Member belongs to.
+  string cluster_id = 1;
+  // The ID of the Group the Member belongs to.
+  string group_id = 2 [(buf.validate.field).required = true];
+  // The ID of the Member.
+  string member_id = 3 [(buf.validate.field).required = true];
+  // The reference to the Topic of the assignment, either an ID or a name.
+  TopicRef topic_ref = 4 [(buf.validate.field).required = true];
+}
+
+message GetMemberAssignmentResponse {
+  // The MemberAssignment.
+  MemberAssignment member_assignments = 1 [(buf.validate.field).required = true];
 }
 
 message ListMemberAssignmentsRequest {
@@ -47,10 +70,11 @@ message ListMemberAssignmentsRequest {
   string cluster_id = 3;
   // The ID of the Group the Member belongs to.
   string group_id = 4 [(buf.validate.field).required = true];
-  // The reference to the Topic, either an ID or a name.
+  // The ID of the Member.
   //
-  // This is optional.
-  TopicRef topic_ref = 5;
+  // Optional. If not specified, all MemberAssignments for all Members in the Group
+  // are listed.
+  string member_id = 5;
 }
 
 message ListMemberAssignmentsResponse {

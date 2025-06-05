@@ -25,8 +25,12 @@ message MemberSubscription {
   // The ID of the Cluster that contains the Member.
   string cluster_id = 1;
   // The ID of the Group that contains the Member.
+  //
+  // Unique within a given Cluster.
   string group_id = 2 [(buf.validate.field).required = true];
   // The ID of the Member.
+  //
+  // Unique within a given Group.
   string member_id = 3 [(buf.validate.field).required = true];
   // The ID of the Topic for the subscription.
   string topic_id = 4 [

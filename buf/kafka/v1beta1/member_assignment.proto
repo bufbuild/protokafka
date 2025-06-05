@@ -20,13 +20,17 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-// An assignment of a Partition to a specific Member.
+// An assignment of Partitions to a specific Member.
 message MemberAssignment {
   // The ID of the Cluster that contains the Member.
   string cluster_id = 1;
   // The ID of the Group that contains the Member.
+  //
+  // Unique within a given Cluster.
   string group_id = 2 [(buf.validate.field).required = true];
   // The ID of the Member.
+  //
+  // Unique within a given Group.
   string member_id = 3 [(buf.validate.field).required = true];
   // The ID of the Topic for the assignment.
   string topic_id = 4 [
@@ -39,6 +43,9 @@ message MemberAssignment {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The assigned partition.
-  int32 partition_id = 6 [(buf.validate.field).int32.gte = 0];
+  // The assigned Partitions.
+  repeated int32 partition_ids = 6 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.int32.gte = 0
+  ];
 }
