@@ -34,9 +34,14 @@ service MemberAssignmentService {
   rpc ListMemberAssignments(ListMemberAssignmentsRequest) returns (ListMemberAssignmentsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Update all MemberAssignments for a given Group.
-  // TODO
+  // Update all MemberAssignments for a given Member session.
   rpc UpdateMemberAssignments(UpdateMemberAssignmentsRequest) returns (UpdateMemberAssignmentsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // Fail all MemberAssignments for a given Member session.
+  //
+  // This will set a failure for the assignments in the given Member session.
+  rpc FailMemberAssignments(FailMemberAssignmentsRequest) returns (FailMemberAssignmentsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 }
@@ -86,6 +91,46 @@ message ListMemberAssignmentsResponse {
   repeated MemberAssignment member_assignments = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
-message UpdateMemberAssignmentsRequest {}
+message UpdateMemberAssignmentsRequest {
+  // A single Member and its assigments to set.
+  message Value {
+    // The ID of the Member.
+    string member_id = 1 [(buf.validate.field).required = true];
+    // The reference to the Topic, either an ID or a name.
+    TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+    // The Partitions to assign.
+    repeated int32 partition_numbers = 3 [
+      (buf.validate.field).repeated.min_items = 1,
+      (buf.validate.field).repeated.items.int32.gte = 0
+    ];
+  }
+
+  // The ID of the Cluster that contains the Group.
+  string cluster_id = 1;
+  // The ID of the Group that contains the Members.
+  string group_id = 2 [(buf.validate.field).required = true];
+  // A required Member session ID. The MemberAssignments
+  // will only be updated if the session is still valid.
+  string member_session_id = 3 [(buf.validate.field).required = true];
+  // The Members and the assigments to set.
+  repeated Value values = 4 [(buf.validate.field).repeated.min_items = 1];
+}
 
 message UpdateMemberAssignmentsResponse {}
+
+message FailMemberAssignmentsRequest {
+  // The ID of the Cluster that contains the Group.
+  string cluster_id = 1;
+  // The ID of the Group that contains the Members.
+  string group_id = 2 [(buf.validate.field).required = true];
+  // A required Member session ID. The MemberAssignments
+  // will only be faild if the session is still valid.
+  string member_session_id = 3 [(buf.validate.field).required = true];
+  // The error code to set.
+  int32 error_code = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.lte = 255
+  ];
+}
+
+message FailMemberAssignmentsResponse {}

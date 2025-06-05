@@ -22,6 +22,7 @@ import "google/protobuf/duration.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
+// TODO docs
 service MemberSessionService {
   rpc BeginMemberSession(BeginMemberSessionRequest) returns (BeginMemberSessionResponse);
   rpc HeartbeatMemberSession(HeartbeatMemberSessionRequest) returns (HeartbeatMemberSessionResponse);
