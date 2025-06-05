@@ -19,8 +19,6 @@ package buf.kafka.v1beta1;
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // A configuration source.
-//
-// TODO: How to reconcile the REST Proxy list vs the Kafka list?
 enum ConfigSource {
   CONFIG_SOURCE_UNSPECIFIED = 0;
   // Dynamic topic configuration for a specific topic.

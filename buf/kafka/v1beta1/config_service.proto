@@ -121,15 +121,14 @@ message UpdateConfigEntryRequest {
   string cluster_id = 1;
   // The configuration name.
   string name = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 256,
+    (buf.validate.field).required = true,
     (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
   ];
   // The configuration value.
   //
-  // If not set, this indicates to delete any dynamically-set config and to revert to
-  // the default.
-  string value = 3 [(buf.validate.field).string.max_len = 256];
+  // If not present, this indicates to delete any dynamically-set config and
+  // to revert to the default.
+  optional string value = 3;
 }
 
 message UpdateConfigEntryResponse {
@@ -142,17 +141,14 @@ message UpdateConfigEntriesRequest {
   message Value {
     // The configuration name.
     string name = 1 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 256,
+      (buf.validate.field).required = true,
       (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
     ];
     // The configuration value.
     //
-    // If not set, this indicates to delete any dynamically-set config and to revert to
-    // the default.
-    //
-    // TODO: Is this the correct behavior?
-    string value = 2 [(buf.validate.field).string.max_len = 256];
+    // If not present, this indicates to delete any dynamically-set config and
+    // to revert to the default.
+    optional string value = 2;
   }
   // The ID of the Cluster.
   string cluster_id = 1;
