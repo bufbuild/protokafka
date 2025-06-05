@@ -24,28 +24,18 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 // A configuration entry.
 message Config {
   // The configuration name.
-  //
-  // TODO: max
   string name = 1 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 256,
+    (buf.validate.field).required = true,
     (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
   ];
   // The configuration value.
-  //
-  // TODO: max
-  string value = 2 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 256
-  ];
+  string value = 2 [(buf.validate.field).required = true];
   // The configuration source.
   ConfigSource source = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // True if the configuration is default configuration.
-  //
-  // TODO: Do we want this?
   bool is_default = 4;
   // True if the configuration is sensitive.
   bool is_sensitive = 5;
