@@ -20,9 +20,12 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // A type of resource for ACL permissions.
 enum ResourceType {
+  // In the Kafka protocol, the value 1 maps to RESOURCE_TYPE_ANY, which has
+  // no purpose in the Protobuf API here. While not necessary, to make the
+  // rest of the values map to the same numbers, we skip 1 here.
+  reserved 1;
+
   RESOURCE_TYPE_UNSPECIFIED = 0;
-  // In a filter, matches any resource type.
-  RESOURCE_TYPE_ANY = 1;
   // A Kafka topic resource.
   RESOURCE_TYPE_TOPIC = 2;
   // A consumer group resource.

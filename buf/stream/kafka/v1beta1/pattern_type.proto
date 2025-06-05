@@ -20,13 +20,15 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/str
 
 // A type of pattern to match the resource name on.
 enum PatternType {
+  // In the Kafka protocol, the value 1 maps to PATTERN_TYPE_ANY, which has
+  // no purpose in the Protobuf API here. While not necessary, to make the
+  // rest of the values map to the same numbers, we skip 1 here.
+  reserved 1;
+
   PATTERN_TYPE_UNSPECIFIED = 0;
 
-  // In a filter, matches any pattern type.
-  PATTERN_TYPE_ANY = 1;
   // In a filter, performs pattern matching.
   PATTERN_TYPE_MATCH = 2;
-
   PATTERN_TYPE_LITERAL = 3;
   PATTERN_TYPE_PREFIXED = 4;
 }

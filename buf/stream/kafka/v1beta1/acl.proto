@@ -31,8 +31,7 @@ message ACL {
   // The resource type.
   ResourceType resource_type = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true,
-    (buf.validate.field).enum.not_in = 1 // RESOURCE_TYPE_ANY
+    (buf.validate.field).enum.defined_only = true
   ];
   // The resource name, or "*" for all resources of the given type.
   string resource_name = 3 [(buf.validate.field).required = true];
@@ -40,7 +39,6 @@ message ACL {
   PatternType pattern_type = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true,
-    (buf.validate.field).enum.not_in = 1, // PATTERN_TYPE_ANY
     (buf.validate.field).enum.not_in = 2 // PATTERN_TYPE_MATCH
   ];
   // The ACL principal.
@@ -58,13 +56,11 @@ message ACL {
   // The ACL operation.
   ACLOperation operation = 7 [
     (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true,
-    (buf.validate.field).enum.not_in = 1 // ACL_OPERATION_ANY
+    (buf.validate.field).enum.defined_only = true
   ];
   // The ACL permission.
   ACLPermission permission = 8 [
     (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true,
-    (buf.validate.field).enum.not_in = 1 // ACL_PERMISSION_ANY
+    (buf.validate.field).enum.defined_only = true
   ];
 }
