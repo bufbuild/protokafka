@@ -20,7 +20,7 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-// A Kafka member assignment.
+// An assignment of a Partition to a specific Member.
 message MemberAssignment {
   // The ID of the Cluster that contains the Member.
   string cluster_id = 1;

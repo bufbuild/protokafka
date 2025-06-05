@@ -20,10 +20,7 @@ import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-// A Kafka member.
-//
-// TODO: assignment, target_assignment, epoch, upgraded?
-// TODO instance_id/group_instance_id?
+// A Kafka member, aka a consumer.
 message Member {
   // The ID of the Member.
   //
@@ -33,6 +30,15 @@ message Member {
   string cluster_id = 2;
   // The ID of the Group that contains the Member.
   string group_id = 3 [(buf.validate.field).required = true];
-  // The client ID.
+  // The client ID as specified by the caller.
+  //
+  // As part of the Kafka protocol, every Kafka client specifies a client ID.
+  // If not specified, the default value "protokafka" will be used if the Member
+  // was created via Protokafka.
   string client_id = 4 [(buf.validate.field).required = true];
+  // The instance ID.
+  //
+  // This is a caller-provided identifer to maintain assigments across multiple
+  // group sessions. Most users will never need to worry about this.
+  string instance_id = 5;
 }

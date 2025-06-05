@@ -24,10 +24,12 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 
 // Operate on MemberAssignments.
 service MemberAssignmentService {
-  // TODO: Re-add Get operations if we put lag on MemberAssignment
-
-  // List MemberAssignments.
+  // List MemberAssignments for a given Group.
   rpc ListMemberAssignments(ListMemberAssignmentsRequest) returns (ListMemberAssignmentsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // Update all MemberAssignments for a given Group.
+  rpc UpdateMemberAssignments(UpdateMemberAssignmentsRequest) returns (UpdateMemberAssignmentsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 }
@@ -59,3 +61,7 @@ message ListMemberAssignmentsResponse {
   // The listed MemberAssignments.
   repeated MemberAssignment member_assignments = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
+
+message UpdateMemberAssignmentsRequest {}
+
+message UpdateMemberAssignmentsResponse {}

@@ -1,0 +1,54 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package buf.kafka.v1beta1;
+
+import "buf/kafka/v1beta1/member_subscription.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
+
+// Operate on MemberSubscriptions.
+service MemberSubscriptionService {
+  // List MemberSubscriptions for a given Group.
+  rpc ListMemberSubscriptions(ListMemberSubscriptionsRequest) returns (ListMemberSubscriptionsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message ListMemberSubscriptionsRequest {
+  // The maximum number of items to return.
+  //
+  // The default value is 10.
+  uint32 page_size = 1 [(buf.validate.field).uint32.lte = 1000];
+  // The page to start from.
+  //
+  // If empty, the first page is returned.
+  string page_token = 2 [(buf.validate.field).string.max_len = 4096];
+  // The ID of the Cluster the Member belongs to.
+  string cluster_id = 3;
+  // The ID of the Group the Member belongs to.
+  string group_id = 4 [(buf.validate.field).required = true];
+}
+
+message ListMemberSubscriptionsResponse {
+  // The next page token.
+  //
+  // If empty, there are no more pages.
+  string next_page_token = 1 [(buf.validate.field).string.max_len = 4096];
+  // The listed MemberSubscriptions.
+  repeated MemberSubscription member_subscriptions = 2 [(buf.validate.field).repeated.max_items = 1000];
+}

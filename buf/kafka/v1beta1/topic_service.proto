@@ -112,8 +112,10 @@ message ListTopicsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID orthe specific Cluster to list topics for.
+  // The ID of the specific Cluster to list topics for.
   string cluster_id = 3;
+  // An optional RE2 pattern of Topics to list.
+  string topic_name_pattern = 4;
 }
 
 message ListTopicsResponse {
