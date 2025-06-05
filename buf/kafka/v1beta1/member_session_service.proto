@@ -22,10 +22,16 @@ import "google/protobuf/duration.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
-// TODO docs
+// Manage sessions for fetching Records and updating Group offsets.
 service MemberSessionService {
+  // Begin a session for a Member.
+  //
+  // This is the equivalent of joining a Group. The resulting Member session ID must be
+  // used when fetching Records and updating Group offsets.
   rpc BeginMemberSession(BeginMemberSessionRequest) returns (BeginMemberSessionResponse);
+  // Issue a heartbest for a session.
   rpc HeartbeatMemberSession(HeartbeatMemberSessionRequest) returns (HeartbeatMemberSessionResponse);
+  // End the session.
   rpc EndMemberSession(EndMemberSessionRequest) returns (EndMemberSessionResponse);
 }
 

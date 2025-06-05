@@ -25,6 +25,41 @@ import "google/protobuf/duration.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // Produce and fetch Records.
+//
+// Ideempotency, atomicity, and fencing are provided using idempotent and transaction IDs from
+// the IdempotentService and TransactionService.  There are three levels of safety that
+// can be provided.
+//
+// 1. No guarantees
+//
+// If neither atomicity nor idempotency is required, idempotent and transaction IDs do not
+// need to be used. These are always optional.
+//
+// 2. Idempotency
+//
+// If only idempotency is required, idempotent IDs can be created using CreateIdempotent and
+// specifying the resulting idempotent ID on relevant RPCs.
+//
+// 3. Idempotency, atomicity, and fencing
+//
+// If all properties are required, transaction IDs can be created using BeginTransaction and
+// specifying the resulting session ID on relevant RPCs. In this mode, the caller must complete each
+// transaction using CommitTransaction or AbortTransaction.
+//
+// To achieve idempotency, callers will also be required to specify sequence numbers when
+// producing Records.
+//
+// Note to advanced Kafka users:
+//
+// This service is primarily designed to work with versions 4.0+ of the Kafka protocol, and
+// specifically the new transaction API. It is possible to implement this API on top of
+// older versions of the Kafka protocol, however this API will not allow the same session
+// to be used for multiple transactions. This, however, has been proven to be unsafe since
+// Kafka RPCs can arrive out of order and older commits/aborts can commit or abort newer
+// transactions. See https://jepsen.io/analyses/bufstream-0.1.0 for more details.
+//
+// We've also chosen to make every transaction completely isolated, and not return new
+// session IDs on commit/abort, for simplicity.
 service RecordService {
   // Produce a single Record.
   rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);

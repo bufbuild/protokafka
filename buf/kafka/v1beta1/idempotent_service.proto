@@ -22,44 +22,13 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 
 // TODO: The below is copied in two places, figure out where to document.
 //
-// Create sessions for atomicity, idempotency and fencing.
+// Create sessions for idempotency.
+//
+// See the documentation on RecordService for more details.
 //
 // This service is used in conjunction with the RecordService when producing Records and
 // committing offsets.
 //
-// With respect to atomicity and idempotency guarantees using this API, there are three levels
-// of safety that can be provided.
-//
-// 1. No guarantees
-//
-// If neither atomicity nor idempotency is required, this service and the resulting session IDs
-// do not need to be used. Session IDs are always optional.
-//
-// 2. Idempotency
-//
-// If only idempotency is required, session IDs can be created using CreateIdempotentSession and
-// specifying the resulting session ID on relevant RPCs.
-//
-// 3. Idempotency, atomicity, and fencing
-//
-// If all properties are required, session IDs can be created using BeginTransactionalSession and
-// specifying the resulting session ID on relevant RPCs. In this mode, the caller must complete each
-// transactional session using CommitTransactionalSession or AbortTransactionalSession.
-//
-// To achieve idempotency, callers will also be required to specify sequence numbers when
-// producing Records.
-//
-// Note to advanced Kafka users:
-//
-// This service is primarily designed to work with versions 4.0+ of the Kafka protocol, and
-// specifically the new transaction API. It is possible to implement this API on top of
-// older versions of the Kafka protocol, however this API will not allow the same session
-// to be used for multiple transactions. This, however, has been proven to be unsafe since
-// Kafka RPCs can arrive out of order and older commits/aborts can commit or abort newer
-// transactions. See https://jepsen.io/analyses/bufstream-0.1.0 for more details.
-//
-// We've also chosen to make every transaction completely isolated, and not return new
-// session IDs on commit/abort, for simplicity TODO make this documentation better.
 service IdempotentService {
   // Create a new idempotent session.
   rpc CreateIdempotent(CreateIdempotentRequest) returns (CreateIdempotentResponse);
