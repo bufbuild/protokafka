@@ -24,6 +24,9 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 
 // A Kafka group.
 //
+// This has typically been a consumer group, however group is the preferred
+// terminology going forward.
+//
 // TODO: Lag summary?
 // TODO: authorized_operations, group_epoch, target_assignment_epoch?
 // TODO: is_mixed_group? Only on REST proxy.
@@ -37,10 +40,10 @@ message Group {
   // True if the Group is simple.
   bool is_simple = 3;
   // The classpath of the partition assignor.
-  //
-  // TODO: What are valid classpaths?
   string partition_assignor = 4 [
     (buf.validate.field).required = true,
+    // This regex matches valid Java classpaths.
+    (buf.validate.field).string.pattern = "^[a-zA-Z_$]([a-zA-Z0-9_$]*\\.)*[a-zA-Z0-9_$]*$",
     (buf.validate.field).string.example = "org.apache.kafka.clients.consumer.RoundRobinAssignor"
   ];
   // The group state.
