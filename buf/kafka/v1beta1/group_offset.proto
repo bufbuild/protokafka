@@ -38,7 +38,7 @@ message GroupOffset {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The ID of the Partition that contains the offset.
-  int32 partition_id = 6 [
+  int32 partition_number = 6 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];

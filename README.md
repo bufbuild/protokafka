@@ -43,7 +43,7 @@ curl -X POST -d @- https://localhost:9092/buf.kafka.v1beta1.RecordService/Produc
         "key": "key-1",
         "value": "value-1"
     },
-    "partition_id": 1
+    "partition_number": 1
 }
 EOF
 ```
@@ -68,7 +68,7 @@ curl -X POST -d @- https://localhost:9092/buf.kafka.v1beta1.RecordService/Produc
         "key": "key-1",
         "value": "value-1"
     },
-    "partition_id": 1,
+    "partition_number": 1,
     "transaction_id": "${TRANSACTION_ID}"
 }
 EOF
@@ -82,7 +82,7 @@ curl -X POST -d @- https://localhost:9092/buf.kafka.v1beta1.RecordService/Produc
         "key": "key-1",
         "value": "value-1"
     },
-    "partition_id": 1,
+    "partition_number": 1,
     "transaction_id": "${TRANSACTION_ID}",
     "sequence_number": 1
 }

@@ -24,7 +24,7 @@ option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kaf
 // The location of a Record within a Topic.
 message RecordLocation {
   // The ID of the Partition that the Record was written to.
-  int32 partition_id = 1 [(buf.validate.field).int32.gte = 0];
+  int32 partition_number = 1 [(buf.validate.field).int32.gte = 0];
   // The offset of the Record within the Partition.
   int64 offset = 2 [(buf.validate.field).int64.gte = 0];
   // The Timestamp of the Record.

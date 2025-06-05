@@ -42,7 +42,7 @@ message Replica {
   // This ID will be between 0 and (num_partitions - 1).
   //
   // Unique within a given Topic.
-  int32 partition_id = 4 [
+  int32 partition_number = 4 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];

@@ -57,7 +57,7 @@ message GetGroupOffsetRequest {
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 3 [(buf.validate.field).required = true];
   // The partition number.
-  int32 partition_id = 4 [(buf.validate.field).int32.gte = 0];
+  int32 partition_number = 4 [(buf.validate.field).int32.gte = 0];
 }
 
 message GetGroupOffsetResponse {
@@ -75,7 +75,7 @@ message GetGroupOffsetsRequest {
     // The reference to the Topic, either an ID or a name.
     TopicRef topic_ref = 3 [(buf.validate.field).required = true];
     // The partition id.
-    int32 partition_id = 4 [(buf.validate.field).int32.gte = 0];
+    int32 partition_number = 4 [(buf.validate.field).int32.gte = 0];
   }
 
   // The GroupOffsets to request.
@@ -129,7 +129,7 @@ message UpdateGroupOffsetRequest {
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 3 [(buf.validate.field).required = true];
   // The ID of the Partition that contains the offset.
-  int32 partition_id = 4 [
+  int32 partition_number = 4 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
@@ -156,7 +156,7 @@ message UpdateGroupOffsetsRequest {
     // The reference to the Topic, either an ID or a name.
     TopicRef topic_ref = 2 [(buf.validate.field).required = true];
     // The partition ID to update.
-    int32 partition_id = 3 [(buf.validate.field).int32.gte = 0];
+    int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
     // The offset to set.
     int64 offset = 4 [(buf.validate.field).int64.gte = 0];
     // An optional Member session ID. If this is present, the GroupOffsets
@@ -194,7 +194,7 @@ message DeleteGroupOffsetRequest {
   // The partition IDs to limit to.
   //
   // If empty, offsets for all partitions are deleted.
-  repeated int32 partition_ids = 4 [
+  repeated int32 partition_numbers = 4 [
     (buf.validate.field).repeated.max_items = 1000,
     (buf.validate.field).repeated.items.int32.gte = 0
   ];
@@ -212,7 +212,7 @@ message DeleteGroupOffsetsRequest {
     // The partition IDs to limit to.
     //
     // If empty, offsets for all partitions are deleted.
-    repeated int32 partition_ids = 3 [
+    repeated int32 partition_numbers = 3 [
       (buf.validate.field).repeated.max_items = 1000,
       (buf.validate.field).repeated.items.int32.gte = 0
     ];

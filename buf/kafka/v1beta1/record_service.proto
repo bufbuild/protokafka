@@ -40,9 +40,9 @@ service RecordService {
 
 message ProduceRecordRequest {
   option (buf.validate.message).cel = {
-    id: "buf.kafka.v1beta2.ProduceRecordRequest.partition_id_safety"
-    message: "partition_id must be present if idempotent_id or transaction_id is present"
-    expression: "!(has(this.idempotent_id) || has(this.transaction_id)) || has(this.partition_id)"
+    id: "buf.kafka.v1beta2.ProduceRecordRequest.partition_number_safety"
+    message: "partition_number must be present if idempotent_id or transaction_id is present"
+    expression: "!(has(this.idempotent_id) || has(this.transaction_id)) || has(this.partition_number)"
   };
 
   // The ID of the Cluster.
@@ -55,7 +55,7 @@ message ProduceRecordRequest {
   // Record to a partition based on the hash. If no key present, a random partition will be chosen.
   //
   // This must be present if idempotent_id or transaction_id is present.
-  optional int32 partition_id = 3 [(buf.validate.field).int32.gte = 0];
+  optional int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
   // The Record to produce.
   Record record = 4 [(buf.validate.field).required = true];
   // An idempotent or transaction ID to use to guarantee idempotency and/or atomicity.
@@ -94,7 +94,7 @@ message ProduceRecordsRequest {
     // Record to a partition based on the hash. If no key present, a random partition will be chosen.
     //
     // This must be present if idempotent_id or transaction_id is present.
-    optional int32 partition_id = 2 [(buf.validate.field).int32.gte = 0];
+    optional int32 partition_number = 2 [(buf.validate.field).int32.gte = 0];
     // The Records to produce.
     repeated Record records = 3 [
       (buf.validate.field).repeated.min_items = 1,
@@ -138,7 +138,7 @@ message ProduceRecordsResponse {
     //
     // If no idempotent_id or transaction_id was present on the request, this will be 0 and
     // have no meaning. Otherwise, if an idempotent_id or transaction_id was present, a
-    // partition_id must have been present on the Value.
+    // partition_number must have been present on the Value.
     int32 next_sequence_number = 2 [(buf.validate.field).int32.gte = 0];
   }
   // The values in the same order as given on the request.
@@ -154,7 +154,7 @@ message FetchRecordRequest {
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
   // The Partition ID to use.
-  int32 partition_id = 3 [
+  int32 partition_number = 3 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
@@ -179,7 +179,7 @@ message FetchRecordsRequest {
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
   // The Partition ID to use.
-  int32 partition_id = 3 [
+  int32 partition_number = 3 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
@@ -249,7 +249,7 @@ message FetchMemberSessionRecordsResponse {
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
     // The Partition of the Records.
-    int32 partition_id = 3 [(buf.validate.field).int32.gte = 0];
+    int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
     // The fetched Records for this specific Topic and Partition.
     //
     // The Records will have timestamps and offsets.

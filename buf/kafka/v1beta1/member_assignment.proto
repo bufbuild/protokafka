@@ -44,7 +44,7 @@ message MemberAssignment {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The assigned Partitions.
-  repeated int32 partition_ids = 6 [
+  repeated int32 partition_numbers = 6 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.items.int32.gte = 0
   ];
