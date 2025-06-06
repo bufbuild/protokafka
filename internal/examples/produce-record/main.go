@@ -12,23 +12,46 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package main implements the simplest possible call to produce a record.
+//
+// The first argument to the program is the host:port of the API server, defaulting to localhost:9092.
 package main
 
 import (
 	"context"
+	"net/http"
 
+	"connectrpc.com/connect"
 	kafkav1beta1 "github.com/bufbuild/protokafka/internal/examples/gen/go/buf/kafka/v1beta1"
 	kafkav1beta1connect "github.com/bufbuild/protokafka/internal/examples/gen/go/buf/kafka/v1beta1/kafkav1beta1connect"
 	"github.com/bufbuild/protokafka/internal/examples/internal"
 )
-
-var _ = kafkav1beta1.ACL{}
-var _ kafkav1beta1connect.ACLServiceClient
 
 func main() {
 	internal.Main(run)
 }
 
 func run(ctx context.Context) error {
-	return nil
+	baseURL, err := internal.GetBaseURL()
+	if err != nil {
+		return err
+	}
+	recordServiceClient := kafkav1beta1connect.NewRecordServiceClient(http.DefaultClient, baseURL)
+	_, err = recordServiceClient.ProduceRecord(
+		ctx,
+		connect.NewRequest(
+			&kafkav1beta1.ProduceRecordRequest{
+				TopicRef: &kafkav1beta1.TopicRef{
+					Value: &kafkav1beta1.TopicRef_Name{
+						Name: "topic-1",
+					},
+				},
+				Record: &kafkav1beta1.Record{
+					Key:   []byte("key-1"),
+					Value: []byte("value-1"),
+				},
+			},
+		),
+	)
+	return err
 }
