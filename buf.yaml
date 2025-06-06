@@ -1,5 +1,5 @@
 version: v2
-name: buf.build/bufbuild/stream
+name: buf.build/bufbuild/protokafka
 deps:
   - buf.build/bufbuild/protovalidate
 lint:

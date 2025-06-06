@@ -16,7 +16,7 @@ syntax = "proto3";
 
 package buf.kafka.v1beta1;
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf/kafka/v1beta1";
 
 // The type of Group.
 enum GroupType {

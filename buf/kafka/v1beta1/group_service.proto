@@ -19,7 +19,7 @@ package buf.kafka.v1beta1;
 import "buf/kafka/v1beta1/group.proto";
 import "buf/validate/validate.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf/kafka/v1beta1";
 
 // Operate on Groups.
 service GroupService {

@@ -20,7 +20,7 @@ import "buf/kafka/v1beta1/topic_ref.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/duration.proto";
 
-option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
+option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf/kafka/v1beta1";
 
 // Manage sessions for fetching Records and updating Group offsets.
 service GroupSessionService {
