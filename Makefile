@@ -29,7 +29,7 @@ clean: ## Delete intermediate build artifacts
 
 .PHONY: build
 build: $(BIN)/buf ## Build all APIs
-	go build ./...
+	cd ./internal/examples; go build ./...
 	buf build
 
 .PHONY: lint
