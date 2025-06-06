@@ -14,7 +14,8 @@
 
 // Package main implements the simplest possible call to produce a record.
 //
-// The first argument to the program is the host:port of the API server, defaulting to localhost:9092.
+// The record will be sent to a partition based on a hash of its key, or to a
+// random partition if no key is present.
 package main
 
 import (
@@ -37,7 +38,8 @@ func run(ctx context.Context) error {
 		return err
 	}
 	recordServiceClient := kafkav1beta1connect.NewRecordServiceClient(http.DefaultClient, baseURL)
-	_, err = recordServiceClient.ProduceRecord(
+
+	if _, err := recordServiceClient.ProduceRecord(
 		ctx,
 		connect.NewRequest(
 			&kafkav1beta1.ProduceRecordRequest{
@@ -52,6 +54,8 @@ func run(ctx context.Context) error {
 				},
 			},
 		),
-	)
-	return err
+	); err != nil {
+		return err
+	}
+	return nil
 }
