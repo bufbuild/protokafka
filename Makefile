@@ -7,7 +7,7 @@ MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --no-builtin-rules
 MAKEFLAGS += --no-print-directory
 BIN := .tmp/bin
-export PATH := $(BIN):$(PATH)
+export PATH := $(abspath $(BIN)):$(PATH)
 export GOBIN := $(abspath $(BIN))
 
 COPYRIGHT_YEARS := 2025
@@ -29,6 +29,7 @@ clean: ## Delete intermediate build artifacts
 
 .PHONY: build
 build: $(BIN)/buf ## Build all APIs
+	go build ./...
 	buf build
 
 .PHONY: lint
@@ -38,10 +39,13 @@ lint: $(BIN)/buf ## Lint all APIs
 
 .PHONY: upgrade
 upgrade: $(BIN)/buf ## Upgrade dependencies
+	cd ./internal/examples; go get -u -t ./...
+	cd ./internal/examples; go mod tidy -v
 	buf mod update
 
 .PHONY: generate
-generate: $(BIN)/buf $(BIN)/license-header ## Format and regenerate license headers
+generate: $(BIN)/buf $(BIN)/license-header $(BIN)/protoc-gen-go $(BIN)/protoc-gen-connect-go ## Format and regenerate license headers
+	cd ./internal/examples; buf generate
 	license-header \
 		--license-type apache \
 		--copyright-holder "Buf Technologies, Inc." \
@@ -60,3 +64,13 @@ $(BIN)/buf: Makefile
 $(BIN)/license-header: Makefile
 	@mkdir -p $(@D)
 	go install github.com/bufbuild/buf/private/pkg/licenseheader/cmd/license-header@latest
+
+.PHONY: $(BIN)/protoc-gen-go
+$(BIN)/protoc-gen-go:
+	@mkdir -p $(@D)
+	go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+
+.PHONY: $(BIN)/protoc-gen-connect-go
+$(BIN)/protoc-gen-connect-go:
+	@mkdir -p $(@D)
+	go install connectrpc.com/connect/cmd/protoc-gen-connect-go@latest
