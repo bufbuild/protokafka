@@ -5,7 +5,16 @@
 ![License](https://img.shields.io/github/license/bufbuild/stream-proto)
 [![Slack](https://img.shields.io/badge/Slack-Buf-%23e01563)](https://buf.build/links/slack)
 
-The definitive Protobuf API for Kafka.
+
+## Motivation
+
+The Kafka protocol is a disaster. No one wants to use raw TCP and poorly-maintained clients. We want HTTP and the entire ecosystem around it. We should be able to `curl` Kafka endpoints, and use a modern RPC framework with it. We should get consistent SDKs in every language we care about out of the box. And this should come with no performance penalty.
+
+Enter Protokafka: the definitive Protobuf API for Kafka. Buf decided that this is something the world needs, so it took its decades of Protobuf expertise and just built it.
+
+Protokafka has **all** of the power of the Kafka API: all of the admin API, and full transaction and EOS support. No compromises, yet so much simpler. Protokafka works using [Connect](https://connectrpc.com), meaning Protokafka endpoints can be called either using gRPC or simple HTTP/1.1 with JSON.
+
+Buf has released [protokafka-proxy](TODO) alongside Protokafka to give users the power of this API with any Kafka implementation. However, proxies are brittle and have a performance cost. As such, Buf has built Protokafka directly into Bufstream, and it is just as performant as the Kafka protocol itself.
 
 ## Getting started
 
@@ -110,13 +119,13 @@ GROUP_SESSION_ID=$(
     {
         "group_id": "group-1",
         "topic-name-pattern": "foo-.*",
-        "timeout": "3s"
+        "timeout": "45s"
     }
     EOF | jq -r '.group_session_id'
 )
 ```
 
-In a separate thread (or terminal), heartbeat the group session less than every three seconds:
+In a separate thread (or terminal), heartbeat the group session less than every 45 seconds:
 
 ```bash
 while true; do
@@ -124,8 +133,8 @@ while true; do
     {
         "group_session_id": "${GROUP_SESSION_ID}"
     }
-    # 2 seconds is less than 3.
-    sleep 2
+    # 3 seconds is less than 45.
+    sleep 3
 done
 ```
 
@@ -140,6 +149,15 @@ while true; do
       "max_bytes": 1048576
     } | jq '.values[]'
 done
+```
+
+When done, stop heartbeating. Then, it is good practice to explicitly end your session instead of waiting for it to timeout via no heartbeats:
+
+```
+curl -X POST -d @- https://localhost:9092/buf.kafka.v1beta1.GroupSessionService/EndGroupSession <<EOF
+{
+    "group_session_id": "${GROUP_SESSION_ID}"
+}
 ```
 
 For more information, see the `RecordService` documentation.

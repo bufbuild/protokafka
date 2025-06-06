@@ -35,6 +35,9 @@ service GroupSessionService {
   // as a default timeout. If the session is not hearbeated, the session will expire.
   rpc HeartbeatGroupSession(HeartbeatGroupSessionRequest) returns (HeartbeatGroupSessionResponse);
   // End the session.
+  //
+  // The session will automatically end if not heartbeated, but it is good practice to clean
+  // up your session explicitly with this RPC.
   rpc EndGroupSession(EndGroupSessionRequest) returns (EndGroupSessionResponse);
 }
 
@@ -73,7 +76,8 @@ message BeginGroupSessionRequest {
   string topic_name_pattern = 7;
   // How long until timing the session out if there is no heartbeat.
   //
-  // The default timeout is configurable within each Kafka implementation.
+  // If not specified, this uses the cluster-configured value. Most Kafka implementations default
+  // this to 45 seconds.
   google.protobuf.Duration timeout = 8;
   // How long until the coordinator will wait for each member to rejoin.
   google.protobuf.Duration rebalance_timeout = 9;
@@ -86,6 +90,12 @@ message BeginGroupSessionResponse {
   // implementations, this string will likely represent a Kakfa group ID, member ID,
   // and generation.
   string group_session_id = 1 [(buf.validate.field).required = true];
+  // How long until timing the session out if there is no heartbeat.
+  //
+  // This will be copied from the request if this was present in the request, or will otherwise
+  // use the configured value from the cluster. Callers should heartbeat at least often as
+  // this timeout. For a typical 45 second timeout, it is recommended to heartbeat every 3 seconds.
+  google.protobuf.Duration timeout = 2;
 }
 
 message HeartbeatGroupSessionRequest {
