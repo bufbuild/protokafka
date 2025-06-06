@@ -23,21 +23,24 @@ import "google/protobuf/duration.proto";
 option go_package = "buf.build/gen/go/bufbuild/stream/protocolbuffers/go/buf/kafka/v1beta1";
 
 // Manage sessions for fetching Records and updating Group offsets.
-service MemberSessionService {
-  // Begin a session for a Member.
+service GroupSessionService {
+  // Begin a session within a Group.
   //
-  // This is the equivalent of joining a Group. The resulting Member session ID must be
+  // This is the equivalent of joining a Group. The resulting session ID must be
   // used when fetching Records and updating Group offsets.
-  rpc BeginMemberSession(BeginMemberSessionRequest) returns (BeginMemberSessionResponse);
-  // Issue a heartbest for a session.
-  rpc HeartbeatMemberSession(HeartbeatMemberSessionRequest) returns (HeartbeatMemberSessionResponse);
+  rpc BeginGroupSession(BeginGroupSessionRequest) returns (BeginGroupSessionResponse);
+  // Issue a heartbeat for a session.
+  //
+  // This must be done within the timeout limit specified on BeginGroupSession or configured
+  // as a default timeout. If the session is not hearbeated, the session will expire.
+  rpc HeartbeatGroupSession(HeartbeatGroupSessionRequest) returns (HeartbeatGroupSessionResponse);
   // End the session.
-  rpc EndMemberSession(EndMemberSessionRequest) returns (EndMemberSessionResponse);
+  rpc EndGroupSession(EndGroupSessionRequest) returns (EndGroupSessionResponse);
 }
 
-message BeginMemberSessionRequest {
+message BeginGroupSessionRequest {
   option (buf.validate.message).cel = {
-    id: "buf.kafka.v1beta1.BeginMemberSessionRequest.topic_refs_topic_name_pattern"
+    id: "buf.kafka.v1beta1.BeginGroupSessionRequest.topic_refs_topic_name_pattern"
     message: "at least one of topic_refs or topic_name_pattern must be set"
     expression: "has(this.topic_refs) || has(this.topic_name_pattern)"
   };
@@ -57,7 +60,7 @@ message BeginMemberSessionRequest {
   // group sessions. Most users will never need to worry about this.
   string instance_id = 4;
   // The previous session ID, if any.
-  string previous_member_session_id = 5;
+  string previous_group_session_id = 5;
   // The Topics that the Member is subscribing to.
   //
   // Either this must contain a value or topic_pattern must be set (and match a Topic name).
@@ -69,34 +72,36 @@ message BeginMemberSessionRequest {
   // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
   string topic_name_pattern = 7;
   // How long until timing the session out if there is no heartbeat.
+  //
+  // The default timeout is configurable within each Kafka implementation.
   google.protobuf.Duration timeout = 8;
   // How long until the coordinator will wait for each member to rejoin.
   google.protobuf.Duration rebalance_timeout = 9;
 }
 
-message BeginMemberSessionResponse {
+message BeginGroupSessionResponse {
   // The new session ID.
   //
   // The transaction is purposefully opaque, and users should not rely on its shape. In typical
   // implementations, this string will likely represent a Kakfa group ID, member ID,
   // and generation.
-  string member_session_id = 1 [(buf.validate.field).required = true];
+  string group_session_id = 1 [(buf.validate.field).required = true];
 }
 
-message HeartbeatMemberSessionRequest {
+message HeartbeatGroupSessionRequest {
   // The ID of the Cluster.
   string cluster_id = 1;
   // The session ID.
-  string member_session_id = 2 [(buf.validate.field).required = true];
+  string group_session_id = 2 [(buf.validate.field).required = true];
 }
 
-message HeartbeatMemberSessionResponse {}
+message HeartbeatGroupSessionResponse {}
 
-message EndMemberSessionRequest {
+message EndGroupSessionRequest {
   // The ID of the Cluster.
   string cluster_id = 1;
   // The session ID.
-  string member_session_id = 2 [(buf.validate.field).required = true];
+  string group_session_id = 2 [(buf.validate.field).required = true];
 }
 
-message EndMemberSessionResponse {}
+message EndGroupSessionResponse {}

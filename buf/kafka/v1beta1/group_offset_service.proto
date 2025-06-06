@@ -145,7 +145,7 @@ message UpdateGroupOffsetRequest {
   int64 offset = 5 [(buf.validate.field).int64.gte = 0];
   // An optional Member session ID. If this is present, the GroupOffsets
   // will only be updated if the session is still valid.
-  string member_session_id = 6;
+  string group_session_id = 6;
   // An optional transaction ID. If this is present, the GroupOffsets
   // we be updated as part of this transaction.
   string transaction_id = 7;
@@ -169,7 +169,7 @@ message UpdateGroupOffsetsRequest {
     int64 offset = 4 [(buf.validate.field).int64.gte = 0];
     // An optional Member session ID. If this is present, the GroupOffsets
     // will only be updated if the session is still valid.
-    string member_session_id = 5;
+    string group_session_id = 5;
     // An optional transaction ID. If this is present, the GroupOffsets
     // we be updated as part of this transaction.
     string transaction_id = 6;

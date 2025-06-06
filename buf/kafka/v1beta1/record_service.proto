@@ -68,18 +68,18 @@ service RecordService {
   // Fetch Records for a Member within a session.
   //
   // When using Groups, this is the most common way to fetch Records.
-  rpc FetchMemberRecords(FetchMemberRecordsRequest) returns (FetchMemberRecordsResponse);
+  rpc FetchGroupSessionRecords(FetchGroupSessionRecordsRequest) returns (FetchGroupSessionRecordsResponse);
   // Fetch a single Record.
   //
   // This is a lower-level RPC that requires a specific offset. Typical fetching of Records will
-  // use FetchMemberRecords.
+  // use FetchGroupSessionRecords.
   rpc FetchRecord(FetchRecordRequest) returns (FetchRecordResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
   // Fetch multiple Records.
   //
   // This is a lower-level RPC that requires a specific offset. Typical fetching of Records will
-  // use FetchMemberRecords.
+  // use FetchGroupSessionRecords.
   rpc FetchRecords(FetchRecordsRequest) returns (FetchRecordsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
@@ -195,11 +195,11 @@ message ProduceRecordsResponse {
   ];
 }
 
-message FetchMemberRecordsRequest {
+message FetchGroupSessionRecordsRequest {
   // The ID of the Cluster.
   string cluster_id = 1;
   // The ID of the session.
-  string member_session_id = 2 [(buf.validate.field).required = true];
+  string group_session_id = 2 [(buf.validate.field).required = true];
   // The maximum number of bytes of serialized Records to return.
   //
   // This is just a suggestion; the server may choose to send more Records.
@@ -217,7 +217,7 @@ message FetchMemberRecordsRequest {
   google.protobuf.Duration max_wait = 5;
 }
 
-message FetchMemberRecordsResponse {
+message FetchGroupSessionRecordsResponse {
   message Value {
     // The ID of the Topic of the Records.
     string topic_id = 1 [
