@@ -290,6 +290,21 @@ In effect, Bufstream's batch size scales with the round-trip time (in this case,
 
 Bufstream is actively working to improve on even this, and use round-robin instead of randomization.
 
+However, this is all ridiculous. You know what would solve this? Actually parallel streams.
+
+Kafka's protocol doesn't allow for actual parallel streams. Fundamentally, a TCP connection is just *one stream*.
+
+Technologies like HTTP/2 use fragmentation to solve head-of-line blocking and *multiplex multiple logical streams over one TCP stream*.
+
+Kafka set out to implement a custom protocol on top of TCP because of performance problems with HTTP in 2010. However, Kafka's protocol has fallen victim the one of the oldest immutable laws in the world: economies of scale. Kafka is just one (very hard-working) group of engineers; the entire software world, in comparison, has invested orders of magnitude more in improving HTTP in the subsequent 15 years since Kafka's creation. The streaming and multiplexing capabilities of HTTP/2 now drastically outpace that of Kafka's protocol itself. Of course, Kafka could fix these problems in its own protocol, but in effect they'd just be re-implementing HTTP/2, which kind of proves the point.
+
+This protocol is all at the cost of not being compatible with HTTP/1.1, including in cases where we just want compatibility, and don't care about performance! You can't `curl` a Kafka broker, and need thick clients to do just about anything. No one should have to choose between performance and usability: Kafka should be able to handle both. HTTP provides the capability to both improve Kafka's performance and usability.
+
+No one has done this: all the HTTP energy for Kafka has gone into proxies. Proxies will always, by definition, be worse: we're adding a layer on *top* of the Kafka protocol, both reducing reliability (another hop) and adding latency. The only way forward is to implement HTTP support into the brokers themselves.
+
+## Let's talk about overhead
+
+Kafka's protocol results in fetch requests being sent over and over.
 
 ## Notes
 
