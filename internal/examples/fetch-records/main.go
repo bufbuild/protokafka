@@ -80,6 +80,9 @@ func run(ctx context.Context) error {
 		}
 	}()
 
+	// Track offsets: topicID -> partitionNumber -> nextOffset
+	offsetMap := make(map[string]map[int32]int64)
+
 	for i := 0; i < 10; i++ {
 		fetchGroupSessionRecordsResponse, err := recordServiceClient.FetchGroupSessionRecords(
 			ctx,
@@ -105,6 +108,48 @@ func run(ctx context.Context) error {
 					return err
 				}
 			}
+
+			// Track the next offset for this topic/partition
+			topicID := value.GetTopicId()
+			partitionNumber := value.GetPartitionNumber()
+			nextOffset := value.GetNextOffset()
+
+			if offsetMap[topicID] == nil {
+				offsetMap[topicID] = make(map[int32]int64)
+			}
+			offsetMap[topicID][partitionNumber] = nextOffset
+		}
+	}
+
+	// Update group offsets with all collected offsets
+	if len(offsetMap) > 0 {
+		var updateValues []*kafkav1beta1.UpdateGroupOffsetsRequest_Value
+		for topicID, partitionOffsets := range offsetMap {
+			for partitionNumber, nextOffset := range partitionOffsets {
+				updateValues = append(updateValues, &kafkav1beta1.UpdateGroupOffsetsRequest_Value{
+					GroupId: "group-1",
+					TopicRef: &kafkav1beta1.TopicRef{
+						Value: &kafkav1beta1.TopicRef_Id{
+							Id: topicID,
+						},
+					},
+					PartitionNumber: partitionNumber,
+					Offset:          nextOffset,
+					GroupSessionId:  groupSessionID,
+				})
+			}
+		}
+		if _, err := groupOffsetServiceClient.UpdateGroupOffsets(
+			ctx,
+			connect.NewRequest(
+				&kafkav1beta1.UpdateGroupOffsetsRequest{
+					Values: updateValues,
+				},
+			),
+		); err != nil {
+			cancel()
+			<-errC
+			return err
 		}
 	}
 
@@ -129,6 +174,6 @@ func processRecord(
 	partitionNumber int,
 	record *kafkav1beta1.Record,
 ) error {
-	log.Printf("topicID=%s topicName=%s partitionNumber=%s record=%v\n", topicID, topicName, partitionNumber, record)
+	log.Printf("topicID=%s topicName=%s partitionNumber=%d record=%v\n", topicID, topicName, partitionNumber, record)
 	return nil
 }
