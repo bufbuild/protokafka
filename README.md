@@ -173,11 +173,21 @@ The Kafka protocol is a disaster for both maintainers and consumers. And it's no
 
 However, a lot has changed in the last 15 years. Of course, we no longer talk about what rack our brokers are on, as cloud computing has largely deprecated the concept of physical servers. Cloud computing has also had another effect: the complete and utter dominance of HTTP as the protocol of choice. While HTTP was always ubiquitous, cloud computing's rise has led to an ecosystem of libraries, frameworks, and services completely reliant on HTTP as the singular choice for network communications. When attempting to use anything else, you almost immediately run into roadblocks:
 
-- Infrastructure: proxies, load balancers, serverless, you name it – all standard infrastructure relies on HTTP
+- Infrastructure: proxies, load balancers, serverless, you name it – all standard infrastructure relies on HTTP. Exposing Kafka outside of an internal network is a nightmare.
 - Tooling: debugging, testing, monitoring and observability, interception – all reliant on HTTP
 - Library support: HTTP libraries are some of the best-tested in any language
-- Developer knowledge: Engineers understand HTTP.
+- Developer knowledge: Engineers understand HTTP and how to tune it.
 - TODO all of the above. Flesh it out and make the argument better.
+
+The real pain, however, lies in Kafka's custom wire protocol. Instead of using a modern standard like Protobuf or OpenAPI, Kafka's protocol is effectively defined in the Apache Kafka codebase:
+
+- Message types are defined in [custom JSON files](https://github.com/apache/kafka/tree/trunk/clients/src/main/resources/common/message) that require specialized parsing by downstream tools.
+- Serialization is defined in the [protocol package](https://github.com/apache/kafka/tree/trunk/clients/src/main/java/org/apache/kafka/common/protocol).
+- An attempt has been made to provide [English-language documentation](https://kafka.apache.org/protocol) for the protocol, but this documentation is incomplete.
+
+This leaves the ecosystem in a lurch. The only well-supported client library for the Kafka protocol is the library that Apache Kafka exposes itself, from its Java codebase. If you're trying to interact with Kafka using a well-maintained and tested library outside of Java, you'll need some luck. The system is fragmented, and is largely held up on the whims of volunteers. The best-in-class library for Go, for example, is maintained by a [Redpanda engineer](https://github.com/twmb/franz-go) from his own personal GitHub account. Because of the custom nature of its definition, and its direct use of TCP, maintaining a Kafka library (and keepin up with Kafka protocol changes) is too onerous to make quality Kafka libraries ubiquitous.
+
+This inevitably leads to quality and performance issues across the ecosystem - performance issues that the Kafka protocol was intended to solve.
 
 ## Status: Beta
 
