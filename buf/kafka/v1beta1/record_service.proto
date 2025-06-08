@@ -85,6 +85,12 @@ service RecordService {
   rpc FetchRecords(FetchRecordsRequest) returns (FetchRecordsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  rpc CommitFetchRecordBatch(CommitFetchRecordBatchRequest) returns (CommitFetchRecordBatchResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc CommitFetchRecordBatches(CommitFetchRecordBatchesRequest) returns (CommitFetchRecordBatchesResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }
 
 message ProduceRecordRequest {
@@ -220,6 +226,12 @@ message FetchGroupSessionRecordsRequest {
 }
 
 message FetchGroupSessionRecordsResponse {
+  option (buf.validate.message).cel = {
+    id: "buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.values_batch_id"
+    expression: "has(this.values) == has(this.batch_id)"
+    message: "batch_id must be non-empty if values is non-empty"
+  };
+
   message Value {
     // The ID of the Topic of the Records.
     string topic_id = 1 [
@@ -247,6 +259,11 @@ message FetchGroupSessionRecordsResponse {
   //
   // There will be exactly one Value for each Topic and Partition.
   repeated Value values = 1;
+  // The batch ID. This ID identifies specific records that were fetched, and the
+  // system will update the offsets to be past these Records.
+  //
+  // This will only be empty if values is empty.
+  string batch_id = 2;
 }
 
 message FetchRecordRequest {
@@ -266,6 +283,9 @@ message FetchRecordRequest {
 message FetchRecordResponse {
   // The fetched Record.
   Record record = 1 [(buf.validate.field).required = true];
+  // The batch ID. This ID identifies specific record that was fetched, and the
+  // system will update the offsets to be past this Record.
+  string batch_id = 2 [(buf.validate.field).required = true];
 }
 
 message FetchRecordsRequest {
@@ -312,4 +332,37 @@ message FetchRecordsResponse {
   //
   // This may be higher than the offset of any Record returned.
   int64 next_offset = 2 [(buf.validate.field).int64.gte = 0];
+  // The batch ID. This ID identifies specific records that were fetched, and the
+  // system will update the offsets to be past these Records.
+  string batch_id = 3 [(buf.validate.field).required = true];
 }
+
+message CommitFetchRecordBatchRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1;
+  // The ID of the session.
+  string group_session_id = 2 [(buf.validate.field).required = true];
+  // The batch ID. This ID identifies specific records that were fetched, and the
+  // system will update the offsets to be past these Records.
+  string batch_id = 3 [(buf.validate.field).required = true];
+  // An optional transaction ID. If this is present, the GroupOffsets
+  // we be updated as part of this transaction.
+  string transaction_id = 4;
+}
+
+message CommitFetchRecordBatchResponse {}
+
+message CommitFetchRecordBatchesRequest {
+  // The ID of the Cluster.
+  string cluster_id = 1;
+  // The ID of the session.
+  string group_session_id = 2 [(buf.validate.field).required = true];
+  // The batch IDs. These IDs identify specific records that were fetched, and the
+  // system will update the offsets to be past these Records.
+  repeated string batch_ids = 3 [(buf.validate.field).required = true];
+  // An optional transaction ID. If this is present, the GroupOffsets
+  // we be updated as part of this transaction.
+  string transaction_id = 4;
+}
+
+message CommitFetchRecordBatchesResponse {}

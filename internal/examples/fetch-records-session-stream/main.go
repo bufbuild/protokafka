@@ -67,7 +67,9 @@ func run(ctx context.Context) (retErr error) {
 		fetchGroupSessionRecordsResponse, err := recordServiceClient.FetchGroupSessionRecords(
 			ctx,
 			connect.NewRequest(
-				&kafkav1beta1.FetchGroupSessionRecordsRequest{},
+				&kafkav1beta1.FetchGroupSessionRecordsRequest{
+					GroupSessionId: groupSessionID,
+				},
 			),
 		)
 		if err != nil {

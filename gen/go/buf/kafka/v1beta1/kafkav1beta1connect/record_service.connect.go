@@ -62,6 +62,12 @@ const (
 	// RecordServiceFetchRecordsProcedure is the fully-qualified name of the RecordService's
 	// FetchRecords RPC.
 	RecordServiceFetchRecordsProcedure = "/buf.kafka.v1beta1.RecordService/FetchRecords"
+	// RecordServiceCommitFetchRecordBatchProcedure is the fully-qualified name of the RecordService's
+	// CommitFetchRecordBatch RPC.
+	RecordServiceCommitFetchRecordBatchProcedure = "/buf.kafka.v1beta1.RecordService/CommitFetchRecordBatch"
+	// RecordServiceCommitFetchRecordBatchesProcedure is the fully-qualified name of the RecordService's
+	// CommitFetchRecordBatches RPC.
+	RecordServiceCommitFetchRecordBatchesProcedure = "/buf.kafka.v1beta1.RecordService/CommitFetchRecordBatches"
 )
 
 // RecordServiceClient is a client for the buf.kafka.v1beta1.RecordService service.
@@ -84,6 +90,8 @@ type RecordServiceClient interface {
 	// This is a lower-level RPC that requires a specific offset. Typical fetching of Records will
 	// use FetchGroupSessionRecords.
 	FetchRecords(context.Context, *connect.Request[v1beta1.FetchRecordsRequest]) (*connect.Response[v1beta1.FetchRecordsResponse], error)
+	CommitFetchRecordBatch(context.Context, *connect.Request[v1beta1.CommitFetchRecordBatchRequest]) (*connect.Response[v1beta1.CommitFetchRecordBatchResponse], error)
+	CommitFetchRecordBatches(context.Context, *connect.Request[v1beta1.CommitFetchRecordBatchesRequest]) (*connect.Response[v1beta1.CommitFetchRecordBatchesResponse], error)
 }
 
 // NewRecordServiceClient constructs a client for the buf.kafka.v1beta1.RecordService service. By
@@ -129,6 +137,20 @@ func NewRecordServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
+		commitFetchRecordBatch: connect.NewClient[v1beta1.CommitFetchRecordBatchRequest, v1beta1.CommitFetchRecordBatchResponse](
+			httpClient,
+			baseURL+RecordServiceCommitFetchRecordBatchProcedure,
+			connect.WithSchema(recordServiceMethods.ByName("CommitFetchRecordBatch")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
+			connect.WithClientOptions(opts...),
+		),
+		commitFetchRecordBatches: connect.NewClient[v1beta1.CommitFetchRecordBatchesRequest, v1beta1.CommitFetchRecordBatchesResponse](
+			httpClient,
+			baseURL+RecordServiceCommitFetchRecordBatchesProcedure,
+			connect.WithSchema(recordServiceMethods.ByName("CommitFetchRecordBatches")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -139,6 +161,8 @@ type recordServiceClient struct {
 	fetchGroupSessionRecords *connect.Client[v1beta1.FetchGroupSessionRecordsRequest, v1beta1.FetchGroupSessionRecordsResponse]
 	fetchRecord              *connect.Client[v1beta1.FetchRecordRequest, v1beta1.FetchRecordResponse]
 	fetchRecords             *connect.Client[v1beta1.FetchRecordsRequest, v1beta1.FetchRecordsResponse]
+	commitFetchRecordBatch   *connect.Client[v1beta1.CommitFetchRecordBatchRequest, v1beta1.CommitFetchRecordBatchResponse]
+	commitFetchRecordBatches *connect.Client[v1beta1.CommitFetchRecordBatchesRequest, v1beta1.CommitFetchRecordBatchesResponse]
 }
 
 // ProduceRecord calls buf.kafka.v1beta1.RecordService.ProduceRecord.
@@ -166,6 +190,16 @@ func (c *recordServiceClient) FetchRecords(ctx context.Context, req *connect.Req
 	return c.fetchRecords.CallUnary(ctx, req)
 }
 
+// CommitFetchRecordBatch calls buf.kafka.v1beta1.RecordService.CommitFetchRecordBatch.
+func (c *recordServiceClient) CommitFetchRecordBatch(ctx context.Context, req *connect.Request[v1beta1.CommitFetchRecordBatchRequest]) (*connect.Response[v1beta1.CommitFetchRecordBatchResponse], error) {
+	return c.commitFetchRecordBatch.CallUnary(ctx, req)
+}
+
+// CommitFetchRecordBatches calls buf.kafka.v1beta1.RecordService.CommitFetchRecordBatches.
+func (c *recordServiceClient) CommitFetchRecordBatches(ctx context.Context, req *connect.Request[v1beta1.CommitFetchRecordBatchesRequest]) (*connect.Response[v1beta1.CommitFetchRecordBatchesResponse], error) {
+	return c.commitFetchRecordBatches.CallUnary(ctx, req)
+}
+
 // RecordServiceHandler is an implementation of the buf.kafka.v1beta1.RecordService service.
 type RecordServiceHandler interface {
 	// Produce a single Record.
@@ -186,6 +220,8 @@ type RecordServiceHandler interface {
 	// This is a lower-level RPC that requires a specific offset. Typical fetching of Records will
 	// use FetchGroupSessionRecords.
 	FetchRecords(context.Context, *connect.Request[v1beta1.FetchRecordsRequest]) (*connect.Response[v1beta1.FetchRecordsResponse], error)
+	CommitFetchRecordBatch(context.Context, *connect.Request[v1beta1.CommitFetchRecordBatchRequest]) (*connect.Response[v1beta1.CommitFetchRecordBatchResponse], error)
+	CommitFetchRecordBatches(context.Context, *connect.Request[v1beta1.CommitFetchRecordBatchesRequest]) (*connect.Response[v1beta1.CommitFetchRecordBatchesResponse], error)
 }
 
 // NewRecordServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -227,6 +263,20 @@ func NewRecordServiceHandler(svc RecordServiceHandler, opts ...connect.HandlerOp
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
+	recordServiceCommitFetchRecordBatchHandler := connect.NewUnaryHandler(
+		RecordServiceCommitFetchRecordBatchProcedure,
+		svc.CommitFetchRecordBatch,
+		connect.WithSchema(recordServiceMethods.ByName("CommitFetchRecordBatch")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
+		connect.WithHandlerOptions(opts...),
+	)
+	recordServiceCommitFetchRecordBatchesHandler := connect.NewUnaryHandler(
+		RecordServiceCommitFetchRecordBatchesProcedure,
+		svc.CommitFetchRecordBatches,
+		connect.WithSchema(recordServiceMethods.ByName("CommitFetchRecordBatches")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/buf.kafka.v1beta1.RecordService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case RecordServiceProduceRecordProcedure:
@@ -239,6 +289,10 @@ func NewRecordServiceHandler(svc RecordServiceHandler, opts ...connect.HandlerOp
 			recordServiceFetchRecordHandler.ServeHTTP(w, r)
 		case RecordServiceFetchRecordsProcedure:
 			recordServiceFetchRecordsHandler.ServeHTTP(w, r)
+		case RecordServiceCommitFetchRecordBatchProcedure:
+			recordServiceCommitFetchRecordBatchHandler.ServeHTTP(w, r)
+		case RecordServiceCommitFetchRecordBatchesProcedure:
+			recordServiceCommitFetchRecordBatchesHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -266,4 +320,12 @@ func (UnimplementedRecordServiceHandler) FetchRecord(context.Context, *connect.R
 
 func (UnimplementedRecordServiceHandler) FetchRecords(context.Context, *connect.Request[v1beta1.FetchRecordsRequest]) (*connect.Response[v1beta1.FetchRecordsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.RecordService.FetchRecords is not implemented"))
+}
+
+func (UnimplementedRecordServiceHandler) CommitFetchRecordBatch(context.Context, *connect.Request[v1beta1.CommitFetchRecordBatchRequest]) (*connect.Response[v1beta1.CommitFetchRecordBatchResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.RecordService.CommitFetchRecordBatch is not implemented"))
+}
+
+func (UnimplementedRecordServiceHandler) CommitFetchRecordBatches(context.Context, *connect.Request[v1beta1.CommitFetchRecordBatchesRequest]) (*connect.Response[v1beta1.CommitFetchRecordBatchesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.RecordService.CommitFetchRecordBatches is not implemented"))
 }

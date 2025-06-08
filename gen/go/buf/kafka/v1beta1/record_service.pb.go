@@ -482,7 +482,12 @@ type FetchGroupSessionRecordsResponse struct {
 	// The Records by Topic and Partition.
 	//
 	// There will be exactly one Value for each Topic and Partition.
-	Values        []*FetchGroupSessionRecordsResponse_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
+	Values []*FetchGroupSessionRecordsResponse_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
+	// The batch ID. This ID identifies specific records that were fetched, and the
+	// system will update the offsets to be past these Records.
+	//
+	// This will only be empty if values is empty.
+	BatchId       string `protobuf:"bytes,2,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -522,6 +527,13 @@ func (x *FetchGroupSessionRecordsResponse) GetValues() []*FetchGroupSessionRecor
 		return x.Values
 	}
 	return nil
+}
+
+func (x *FetchGroupSessionRecordsResponse) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
 }
 
 type FetchRecordRequest struct {
@@ -599,7 +611,10 @@ func (x *FetchRecordRequest) GetOffset() int64 {
 type FetchRecordResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The fetched Record.
-	Record        *Record `protobuf:"bytes,1,opt,name=record,proto3" json:"record,omitempty"`
+	Record *Record `protobuf:"bytes,1,opt,name=record,proto3" json:"record,omitempty"`
+	// The batch ID. This ID identifies specific record that was fetched, and the
+	// system will update the offsets to be past this Record.
+	BatchId       string `protobuf:"bytes,2,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -639,6 +654,13 @@ func (x *FetchRecordResponse) GetRecord() *Record {
 		return x.Record
 	}
 	return nil
+}
+
+func (x *FetchRecordResponse) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
 }
 
 type FetchRecordsRequest struct {
@@ -758,7 +780,10 @@ type FetchRecordsResponse struct {
 	// The next offset for the given Topic and Partition.
 	//
 	// This may be higher than the offset of any Record returned.
-	NextOffset    int64 `protobuf:"varint,2,opt,name=next_offset,json=nextOffset,proto3" json:"next_offset,omitempty"`
+	NextOffset int64 `protobuf:"varint,2,opt,name=next_offset,json=nextOffset,proto3" json:"next_offset,omitempty"`
+	// The batch ID. This ID identifies specific records that were fetched, and the
+	// system will update the offsets to be past these Records.
+	BatchId       string `protobuf:"bytes,3,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -807,6 +832,233 @@ func (x *FetchRecordsResponse) GetNextOffset() int64 {
 	return 0
 }
 
+func (x *FetchRecordsResponse) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
+}
+
+type CommitFetchRecordBatchRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The ID of the Cluster.
+	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// The ID of the session.
+	GroupSessionId string `protobuf:"bytes,2,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	// The batch ID. This ID identifies specific records that were fetched, and the
+	// system will update the offsets to be past these Records.
+	BatchId string `protobuf:"bytes,3,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
+	// An optional transaction ID. If this is present, the GroupOffsets
+	// we be updated as part of this transaction.
+	TransactionId string `protobuf:"bytes,4,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommitFetchRecordBatchRequest) Reset() {
+	*x = CommitFetchRecordBatchRequest{}
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommitFetchRecordBatchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommitFetchRecordBatchRequest) ProtoMessage() {}
+
+func (x *CommitFetchRecordBatchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommitFetchRecordBatchRequest.ProtoReflect.Descriptor instead.
+func (*CommitFetchRecordBatchRequest) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CommitFetchRecordBatchRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *CommitFetchRecordBatchRequest) GetGroupSessionId() string {
+	if x != nil {
+		return x.GroupSessionId
+	}
+	return ""
+}
+
+func (x *CommitFetchRecordBatchRequest) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
+}
+
+func (x *CommitFetchRecordBatchRequest) GetTransactionId() string {
+	if x != nil {
+		return x.TransactionId
+	}
+	return ""
+}
+
+type CommitFetchRecordBatchResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommitFetchRecordBatchResponse) Reset() {
+	*x = CommitFetchRecordBatchResponse{}
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommitFetchRecordBatchResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommitFetchRecordBatchResponse) ProtoMessage() {}
+
+func (x *CommitFetchRecordBatchResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommitFetchRecordBatchResponse.ProtoReflect.Descriptor instead.
+func (*CommitFetchRecordBatchResponse) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{11}
+}
+
+type CommitFetchRecordBatchesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The ID of the Cluster.
+	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// The ID of the session.
+	GroupSessionId string `protobuf:"bytes,2,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	// The batch IDs. These IDs identify specific records that were fetched, and the
+	// system will update the offsets to be past these Records.
+	BatchIds []string `protobuf:"bytes,3,rep,name=batch_ids,json=batchIds,proto3" json:"batch_ids,omitempty"`
+	// An optional transaction ID. If this is present, the GroupOffsets
+	// we be updated as part of this transaction.
+	TransactionId string `protobuf:"bytes,4,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommitFetchRecordBatchesRequest) Reset() {
+	*x = CommitFetchRecordBatchesRequest{}
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommitFetchRecordBatchesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommitFetchRecordBatchesRequest) ProtoMessage() {}
+
+func (x *CommitFetchRecordBatchesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommitFetchRecordBatchesRequest.ProtoReflect.Descriptor instead.
+func (*CommitFetchRecordBatchesRequest) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *CommitFetchRecordBatchesRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *CommitFetchRecordBatchesRequest) GetGroupSessionId() string {
+	if x != nil {
+		return x.GroupSessionId
+	}
+	return ""
+}
+
+func (x *CommitFetchRecordBatchesRequest) GetBatchIds() []string {
+	if x != nil {
+		return x.BatchIds
+	}
+	return nil
+}
+
+func (x *CommitFetchRecordBatchesRequest) GetTransactionId() string {
+	if x != nil {
+		return x.TransactionId
+	}
+	return ""
+}
+
+type CommitFetchRecordBatchesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommitFetchRecordBatchesResponse) Reset() {
+	*x = CommitFetchRecordBatchesResponse{}
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommitFetchRecordBatchesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommitFetchRecordBatchesResponse) ProtoMessage() {}
+
+func (x *CommitFetchRecordBatchesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommitFetchRecordBatchesResponse.ProtoReflect.Descriptor instead.
+func (*CommitFetchRecordBatchesResponse) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{13}
+}
+
 // A single set of Records to produce to a given Topic and Partition.
 type ProduceRecordsRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -832,7 +1084,7 @@ type ProduceRecordsRequest_Value struct {
 
 func (x *ProduceRecordsRequest_Value) Reset() {
 	*x = ProduceRecordsRequest_Value{}
-	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[10]
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -844,7 +1096,7 @@ func (x *ProduceRecordsRequest_Value) String() string {
 func (*ProduceRecordsRequest_Value) ProtoMessage() {}
 
 func (x *ProduceRecordsRequest_Value) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[10]
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -904,7 +1156,7 @@ type ProduceRecordsResponse_Value struct {
 
 func (x *ProduceRecordsResponse_Value) Reset() {
 	*x = ProduceRecordsResponse_Value{}
-	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[11]
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -916,7 +1168,7 @@ func (x *ProduceRecordsResponse_Value) String() string {
 func (*ProduceRecordsResponse_Value) ProtoMessage() {}
 
 func (x *ProduceRecordsResponse_Value) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[11]
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -968,7 +1220,7 @@ type FetchGroupSessionRecordsResponse_Value struct {
 
 func (x *FetchGroupSessionRecordsResponse_Value) Reset() {
 	*x = FetchGroupSessionRecordsResponse_Value{}
-	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[12]
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -980,7 +1232,7 @@ func (x *FetchGroupSessionRecordsResponse_Value) String() string {
 func (*FetchGroupSessionRecordsResponse_Value) ProtoMessage() {}
 
 func (x *FetchGroupSessionRecordsResponse_Value) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[12]
+	mi := &file_buf_kafka_v1beta1_record_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1075,9 +1327,10 @@ const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12\x1b\n" +
 	"\tmax_bytes\x18\x03 \x01(\rR\bmaxBytes\x12\x1b\n" +
 	"\tmin_bytes\x18\x04 \x01(\rR\bminBytes\x124\n" +
-	"\bmax_wait\x18\x05 \x01(\v2\x19.google.protobuf.DurationR\amaxWait\"\x80\x03\n" +
+	"\bmax_wait\x18\x05 \x01(\v2\x19.google.protobuf.DurationR\amaxWait\"\xc4\x04\n" +
 	" FetchGroupSessionRecordsResponse\x12Q\n" +
-	"\x06values\x18\x01 \x03(\v29.buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.ValueR\x06values\x1a\x88\x02\n" +
+	"\x06values\x18\x01 \x03(\v29.buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.ValueR\x06values\x12\x19\n" +
+	"\bbatch_id\x18\x02 \x01(\tR\abatchId\x1a\x88\x02\n" +
 	"\x05Value\x12&\n" +
 	"\btopic_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
 	"\n" +
@@ -1085,15 +1338,17 @@ const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12;\n" +
 	"\arecords\x18\x04 \x03(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\arecords\x12(\n" +
 	"\vnext_offset\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
-	"nextOffset\"\xce\x01\n" +
+	"nextOffset:\xa6\x01\xbaH\xa2\x01\x1a\x9f\x01\n" +
+	"Bbuf.kafka.v1beta1.FetchGroupSessionRecordsResponse.values_batch_id\x121batch_id must be non-empty if values is non-empty\x1a&has(this.values) == has(this.batch_id)\"\xce\x01\n" +
 	"\x12FetchRecordRequest\x12\x1d\n" +
 	"\n" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
 	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x126\n" +
 	"\x10partition_number\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
-	"\x06offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\"P\n" +
+	"\x06offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\"s\n" +
 	"\x13FetchRecordResponse\x129\n" +
-	"\x06record\x18\x01 \x01(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\"\xd3\x03\n" +
+	"\x06record\x18\x01 \x01(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\x12!\n" +
+	"\bbatch_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\"\xd3\x03\n" +
 	"\x13FetchRecordsRequest\x12\x1d\n" +
 	"\n" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
@@ -1103,17 +1358,34 @@ const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\tmax_bytes\x18\x05 \x01(\rR\bmaxBytes\x12\x1b\n" +
 	"\tmin_bytes\x18\x06 \x01(\rR\bminBytes\x124\n" +
 	"\bmax_wait\x18\a \x01(\v2\x19.google.protobuf.DurationR\amaxWait:\x91\x01\xbaH\x8d\x01\x1a\x8a\x01\n" +
-	"3buf.kafka.v1beta2.FetchRecordsRequest.min_max_bytes\x121min_bytes must be less than or equal to max_bytes\x1a this.min_bytes <= this.max_bytes\"u\n" +
+	"3buf.kafka.v1beta2.FetchRecordsRequest.min_max_bytes\x121min_bytes must be less than or equal to max_bytes\x1a this.min_bytes <= this.max_bytes\"\x98\x01\n" +
 	"\x14FetchRecordsResponse\x123\n" +
 	"\arecords\x18\x01 \x03(\v2\x19.buf.kafka.v1beta1.RecordR\arecords\x12(\n" +
 	"\vnext_offset\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
-	"nextOffset2\xa9\x04\n" +
+	"nextOffset\x12!\n" +
+	"\bbatch_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\"\xba\x01\n" +
+	"\x1dCommitFetchRecordBatchRequest\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\x01 \x01(\tR\tclusterId\x120\n" +
+	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12!\n" +
+	"\bbatch_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\x12%\n" +
+	"\x0etransaction_id\x18\x04 \x01(\tR\rtransactionId\" \n" +
+	"\x1eCommitFetchRecordBatchResponse\"\xbe\x01\n" +
+	"\x1fCommitFetchRecordBatchesRequest\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\x01 \x01(\tR\tclusterId\x120\n" +
+	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12#\n" +
+	"\tbatch_ids\x18\x03 \x03(\tB\x06\xbaH\x03\xc8\x01\x01R\bbatchIds\x12%\n" +
+	"\x0etransaction_id\x18\x04 \x01(\tR\rtransactionId\"\"\n" +
+	" CommitFetchRecordBatchesResponse2\xb9\x06\n" +
 	"\rRecordService\x12b\n" +
 	"\rProduceRecord\x12'.buf.kafka.v1beta1.ProduceRecordRequest\x1a(.buf.kafka.v1beta1.ProduceRecordResponse\x12e\n" +
 	"\x0eProduceRecords\x12(.buf.kafka.v1beta1.ProduceRecordsRequest\x1a).buf.kafka.v1beta1.ProduceRecordsResponse\x12\x83\x01\n" +
 	"\x18FetchGroupSessionRecords\x122.buf.kafka.v1beta1.FetchGroupSessionRecordsRequest\x1a3.buf.kafka.v1beta1.FetchGroupSessionRecordsResponse\x12a\n" +
 	"\vFetchRecord\x12%.buf.kafka.v1beta1.FetchRecordRequest\x1a&.buf.kafka.v1beta1.FetchRecordResponse\"\x03\x90\x02\x01\x12d\n" +
-	"\fFetchRecords\x12&.buf.kafka.v1beta1.FetchRecordsRequest\x1a'.buf.kafka.v1beta1.FetchRecordsResponse\"\x03\x90\x02\x01B\xd7\x01\n" +
+	"\fFetchRecords\x12&.buf.kafka.v1beta1.FetchRecordsRequest\x1a'.buf.kafka.v1beta1.FetchRecordsResponse\"\x03\x90\x02\x01\x12\x82\x01\n" +
+	"\x16CommitFetchRecordBatch\x120.buf.kafka.v1beta1.CommitFetchRecordBatchRequest\x1a1.buf.kafka.v1beta1.CommitFetchRecordBatchResponse\"\x03\x90\x02\x02\x12\x88\x01\n" +
+	"\x18CommitFetchRecordBatches\x122.buf.kafka.v1beta1.CommitFetchRecordBatchesRequest\x1a3.buf.kafka.v1beta1.CommitFetchRecordBatchesResponse\"\x03\x90\x02\x02B\xd7\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\x12RecordServiceProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 
 var (
@@ -1128,7 +1400,7 @@ func file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP() []byte {
 	return file_buf_kafka_v1beta1_record_service_proto_rawDescData
 }
 
-var file_buf_kafka_v1beta1_record_service_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_buf_kafka_v1beta1_record_service_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_buf_kafka_v1beta1_record_service_proto_goTypes = []any{
 	(*ProduceRecordRequest)(nil),                   // 0: buf.kafka.v1beta1.ProduceRecordRequest
 	(*ProduceRecordResponse)(nil),                  // 1: buf.kafka.v1beta1.ProduceRecordResponse
@@ -1140,43 +1412,51 @@ var file_buf_kafka_v1beta1_record_service_proto_goTypes = []any{
 	(*FetchRecordResponse)(nil),                    // 7: buf.kafka.v1beta1.FetchRecordResponse
 	(*FetchRecordsRequest)(nil),                    // 8: buf.kafka.v1beta1.FetchRecordsRequest
 	(*FetchRecordsResponse)(nil),                   // 9: buf.kafka.v1beta1.FetchRecordsResponse
-	(*ProduceRecordsRequest_Value)(nil),            // 10: buf.kafka.v1beta1.ProduceRecordsRequest.Value
-	(*ProduceRecordsResponse_Value)(nil),           // 11: buf.kafka.v1beta1.ProduceRecordsResponse.Value
-	(*FetchGroupSessionRecordsResponse_Value)(nil), // 12: buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.Value
-	(*TopicRef)(nil),                               // 13: buf.kafka.v1beta1.TopicRef
-	(*Record)(nil),                                 // 14: buf.kafka.v1beta1.Record
-	(*RecordLocation)(nil),                         // 15: buf.kafka.v1beta1.RecordLocation
-	(*durationpb.Duration)(nil),                    // 16: google.protobuf.Duration
+	(*CommitFetchRecordBatchRequest)(nil),          // 10: buf.kafka.v1beta1.CommitFetchRecordBatchRequest
+	(*CommitFetchRecordBatchResponse)(nil),         // 11: buf.kafka.v1beta1.CommitFetchRecordBatchResponse
+	(*CommitFetchRecordBatchesRequest)(nil),        // 12: buf.kafka.v1beta1.CommitFetchRecordBatchesRequest
+	(*CommitFetchRecordBatchesResponse)(nil),       // 13: buf.kafka.v1beta1.CommitFetchRecordBatchesResponse
+	(*ProduceRecordsRequest_Value)(nil),            // 14: buf.kafka.v1beta1.ProduceRecordsRequest.Value
+	(*ProduceRecordsResponse_Value)(nil),           // 15: buf.kafka.v1beta1.ProduceRecordsResponse.Value
+	(*FetchGroupSessionRecordsResponse_Value)(nil), // 16: buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.Value
+	(*TopicRef)(nil),                               // 17: buf.kafka.v1beta1.TopicRef
+	(*Record)(nil),                                 // 18: buf.kafka.v1beta1.Record
+	(*RecordLocation)(nil),                         // 19: buf.kafka.v1beta1.RecordLocation
+	(*durationpb.Duration)(nil),                    // 20: google.protobuf.Duration
 }
 var file_buf_kafka_v1beta1_record_service_proto_depIdxs = []int32{
-	13, // 0: buf.kafka.v1beta1.ProduceRecordRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	14, // 1: buf.kafka.v1beta1.ProduceRecordRequest.record:type_name -> buf.kafka.v1beta1.Record
-	15, // 2: buf.kafka.v1beta1.ProduceRecordResponse.record_location:type_name -> buf.kafka.v1beta1.RecordLocation
-	10, // 3: buf.kafka.v1beta1.ProduceRecordsRequest.values:type_name -> buf.kafka.v1beta1.ProduceRecordsRequest.Value
-	11, // 4: buf.kafka.v1beta1.ProduceRecordsResponse.values:type_name -> buf.kafka.v1beta1.ProduceRecordsResponse.Value
-	16, // 5: buf.kafka.v1beta1.FetchGroupSessionRecordsRequest.max_wait:type_name -> google.protobuf.Duration
-	12, // 6: buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.values:type_name -> buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.Value
-	13, // 7: buf.kafka.v1beta1.FetchRecordRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	14, // 8: buf.kafka.v1beta1.FetchRecordResponse.record:type_name -> buf.kafka.v1beta1.Record
-	13, // 9: buf.kafka.v1beta1.FetchRecordsRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	16, // 10: buf.kafka.v1beta1.FetchRecordsRequest.max_wait:type_name -> google.protobuf.Duration
-	14, // 11: buf.kafka.v1beta1.FetchRecordsResponse.records:type_name -> buf.kafka.v1beta1.Record
-	13, // 12: buf.kafka.v1beta1.ProduceRecordsRequest.Value.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	14, // 13: buf.kafka.v1beta1.ProduceRecordsRequest.Value.records:type_name -> buf.kafka.v1beta1.Record
-	15, // 14: buf.kafka.v1beta1.ProduceRecordsResponse.Value.record_locations:type_name -> buf.kafka.v1beta1.RecordLocation
-	14, // 15: buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.Value.records:type_name -> buf.kafka.v1beta1.Record
+	17, // 0: buf.kafka.v1beta1.ProduceRecordRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
+	18, // 1: buf.kafka.v1beta1.ProduceRecordRequest.record:type_name -> buf.kafka.v1beta1.Record
+	19, // 2: buf.kafka.v1beta1.ProduceRecordResponse.record_location:type_name -> buf.kafka.v1beta1.RecordLocation
+	14, // 3: buf.kafka.v1beta1.ProduceRecordsRequest.values:type_name -> buf.kafka.v1beta1.ProduceRecordsRequest.Value
+	15, // 4: buf.kafka.v1beta1.ProduceRecordsResponse.values:type_name -> buf.kafka.v1beta1.ProduceRecordsResponse.Value
+	20, // 5: buf.kafka.v1beta1.FetchGroupSessionRecordsRequest.max_wait:type_name -> google.protobuf.Duration
+	16, // 6: buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.values:type_name -> buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.Value
+	17, // 7: buf.kafka.v1beta1.FetchRecordRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
+	18, // 8: buf.kafka.v1beta1.FetchRecordResponse.record:type_name -> buf.kafka.v1beta1.Record
+	17, // 9: buf.kafka.v1beta1.FetchRecordsRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
+	20, // 10: buf.kafka.v1beta1.FetchRecordsRequest.max_wait:type_name -> google.protobuf.Duration
+	18, // 11: buf.kafka.v1beta1.FetchRecordsResponse.records:type_name -> buf.kafka.v1beta1.Record
+	17, // 12: buf.kafka.v1beta1.ProduceRecordsRequest.Value.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
+	18, // 13: buf.kafka.v1beta1.ProduceRecordsRequest.Value.records:type_name -> buf.kafka.v1beta1.Record
+	19, // 14: buf.kafka.v1beta1.ProduceRecordsResponse.Value.record_locations:type_name -> buf.kafka.v1beta1.RecordLocation
+	18, // 15: buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.Value.records:type_name -> buf.kafka.v1beta1.Record
 	0,  // 16: buf.kafka.v1beta1.RecordService.ProduceRecord:input_type -> buf.kafka.v1beta1.ProduceRecordRequest
 	2,  // 17: buf.kafka.v1beta1.RecordService.ProduceRecords:input_type -> buf.kafka.v1beta1.ProduceRecordsRequest
 	4,  // 18: buf.kafka.v1beta1.RecordService.FetchGroupSessionRecords:input_type -> buf.kafka.v1beta1.FetchGroupSessionRecordsRequest
 	6,  // 19: buf.kafka.v1beta1.RecordService.FetchRecord:input_type -> buf.kafka.v1beta1.FetchRecordRequest
 	8,  // 20: buf.kafka.v1beta1.RecordService.FetchRecords:input_type -> buf.kafka.v1beta1.FetchRecordsRequest
-	1,  // 21: buf.kafka.v1beta1.RecordService.ProduceRecord:output_type -> buf.kafka.v1beta1.ProduceRecordResponse
-	3,  // 22: buf.kafka.v1beta1.RecordService.ProduceRecords:output_type -> buf.kafka.v1beta1.ProduceRecordsResponse
-	5,  // 23: buf.kafka.v1beta1.RecordService.FetchGroupSessionRecords:output_type -> buf.kafka.v1beta1.FetchGroupSessionRecordsResponse
-	7,  // 24: buf.kafka.v1beta1.RecordService.FetchRecord:output_type -> buf.kafka.v1beta1.FetchRecordResponse
-	9,  // 25: buf.kafka.v1beta1.RecordService.FetchRecords:output_type -> buf.kafka.v1beta1.FetchRecordsResponse
-	21, // [21:26] is the sub-list for method output_type
-	16, // [16:21] is the sub-list for method input_type
+	10, // 21: buf.kafka.v1beta1.RecordService.CommitFetchRecordBatch:input_type -> buf.kafka.v1beta1.CommitFetchRecordBatchRequest
+	12, // 22: buf.kafka.v1beta1.RecordService.CommitFetchRecordBatches:input_type -> buf.kafka.v1beta1.CommitFetchRecordBatchesRequest
+	1,  // 23: buf.kafka.v1beta1.RecordService.ProduceRecord:output_type -> buf.kafka.v1beta1.ProduceRecordResponse
+	3,  // 24: buf.kafka.v1beta1.RecordService.ProduceRecords:output_type -> buf.kafka.v1beta1.ProduceRecordsResponse
+	5,  // 25: buf.kafka.v1beta1.RecordService.FetchGroupSessionRecords:output_type -> buf.kafka.v1beta1.FetchGroupSessionRecordsResponse
+	7,  // 26: buf.kafka.v1beta1.RecordService.FetchRecord:output_type -> buf.kafka.v1beta1.FetchRecordResponse
+	9,  // 27: buf.kafka.v1beta1.RecordService.FetchRecords:output_type -> buf.kafka.v1beta1.FetchRecordsResponse
+	11, // 28: buf.kafka.v1beta1.RecordService.CommitFetchRecordBatch:output_type -> buf.kafka.v1beta1.CommitFetchRecordBatchResponse
+	13, // 29: buf.kafka.v1beta1.RecordService.CommitFetchRecordBatches:output_type -> buf.kafka.v1beta1.CommitFetchRecordBatchesResponse
+	23, // [23:30] is the sub-list for method output_type
+	16, // [16:23] is the sub-list for method input_type
 	16, // [16:16] is the sub-list for extension type_name
 	16, // [16:16] is the sub-list for extension extendee
 	0,  // [0:16] is the sub-list for field type_name
@@ -1198,14 +1478,14 @@ func file_buf_kafka_v1beta1_record_service_proto_init() {
 		(*ProduceRecordsRequest_IdempotentId)(nil),
 		(*ProduceRecordsRequest_TransactionId)(nil),
 	}
-	file_buf_kafka_v1beta1_record_service_proto_msgTypes[10].OneofWrappers = []any{}
+	file_buf_kafka_v1beta1_record_service_proto_msgTypes[14].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_buf_kafka_v1beta1_record_service_proto_rawDesc), len(file_buf_kafka_v1beta1_record_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
