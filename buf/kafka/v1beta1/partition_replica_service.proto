@@ -55,7 +55,7 @@ message GetPartitionReplicaResponse {
 }
 
 message GetPartitionReplicasRequest {
-  // A PartitionReplica to retreive.
+  // A PartitionReplica to retrieve.
   message Value {
     // The reference to the Topic, either an ID or a name.
     TopicRef topic_ref = 1 [(buf.validate.field).required = true];

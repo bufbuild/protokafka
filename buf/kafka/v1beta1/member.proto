@@ -38,7 +38,7 @@ message Member {
   string client_id = 4 [(buf.validate.field).required = true];
   // The instance ID.
   //
-  // This is a caller-provided identifer to maintain assigments across multiple
+  // This is a caller-provided identifier to maintain assignments across multiple
   // group sessions. Most users will never need to worry about this.
   string instance_id = 5;
 }

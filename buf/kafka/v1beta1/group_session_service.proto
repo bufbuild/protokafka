@@ -32,7 +32,7 @@ service GroupSessionService {
   // Issue a heartbeat for a session.
   //
   // This must be done within the timeout limit specified on BeginGroupSession or configured
-  // as a default timeout. If the session is not hearbeated, the session will expire.
+  // as a default timeout. If the session is not heartbeated, the session will expire.
   rpc HeartbeatGroupSession(HeartbeatGroupSessionRequest) returns (HeartbeatGroupSessionResponse);
   // End the session.
   //
@@ -59,7 +59,7 @@ message BeginGroupSessionRequest {
   string client_id = 3;
   // The instance ID.
   //
-  // This is a caller-provided identifer to maintain assigments across multiple
+  // This is a caller-provided identifer to maintain assignments across multiple
   // group sessions. Most users will never need to worry about this.
   string instance_id = 4;
   // The previous session ID, if any.

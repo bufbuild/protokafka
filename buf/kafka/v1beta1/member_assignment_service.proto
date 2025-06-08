@@ -26,7 +26,7 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 service MemberAssignmentService {
   // Get a MemberAssignment for a given Member and Topic.
   //
-  // Returns a not foudn error if the Member is not assigned to the given Topic.
+  // Returns a not found error if the Member is not assigned to the given Topic.
   rpc GetMemberAssignment(GetMemberAssignmentRequest) returns (GetMemberAssignmentResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
@@ -92,7 +92,7 @@ message ListMemberAssignmentsResponse {
 }
 
 message UpdateMemberAssignmentsRequest {
-  // A single Member and its assigments to set.
+  // A single Member and its assignments to set.
   message Value {
     // The ID of the Member.
     string member_id = 1 [(buf.validate.field).required = true];
@@ -112,7 +112,7 @@ message UpdateMemberAssignmentsRequest {
   // A required Member session ID. The MemberAssignments
   // will only be updated if the session is still valid.
   string group_session_id = 3 [(buf.validate.field).required = true];
-  // The Members and the assigments to set.
+  // The Members and the assignments to set.
   repeated Value values = 4 [(buf.validate.field).repeated.min_items = 1];
 }
 
@@ -124,7 +124,7 @@ message FailMemberAssignmentsRequest {
   // The ID of the Group that contains the Members.
   string group_id = 2 [(buf.validate.field).required = true];
   // A required Member session ID. The MemberAssignments
-  // will only be faild if the session is still valid.
+  // will only be failed if the session is still valid.
   string group_session_id = 3 [(buf.validate.field).required = true];
   // The error code to set.
   int32 error_code = 4 [
