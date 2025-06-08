@@ -306,6 +306,10 @@ No one has done this: all the HTTP energy for Kafka has gone into proxies. Proxi
 
 Kafka's protocol results in fetch requests being sent over and over. Even if you are sending tiny unary messages over HTTP (which no one does), your overhead is at worse 2-3x in terms of size. Instead, if you were using parallel streams per partition, you'd only send this information once: when you establish your connection. Kafka's protocol effectively just puts the headers into the protocol directly: hostname is sent repeatedly. Any savings is minimal, and is massively overtaken by the chattiness of Kafka's protocol.
 
+## Head-of-line blocking
+
+True multiplexing solves head-of-line-blocking. The lack of true multiplexing is a huge problem in the Kafka protocol. I can send new requests over before getting responses, but responses need to come back out of order. If I have a fetch request with a large fetch response, that response needs to be sent before responses to any subsequent responses can be sent. It's ridiculous.
+
 ## Notes
 
 A common reason that Kafka protocol defenders give to its necessity is HTTP's lack of multiplexing and consequent inability to perform operations in parallel across a single connection. Not only is this no longer an issue - HTTP/2 introduced multiplexing over a decade ago, and is now widely available - but Kafka's implementation of "multiplexing" is so compromised that HTTP/2 actually *wins* on performance over Kafka's custom protocol. In our own testing, when performing massively parallel tasks, Protokafka performs *better* than the Kafka protocol for massively parallel operations, while also having lower latency. All of this without Kafka's notorious fairness and starvation problems. The Kafka protocol performance win has been completely debunked, you're welcome.
