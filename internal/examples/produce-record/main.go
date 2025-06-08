@@ -23,8 +23,8 @@ import (
 	"net/http"
 
 	"connectrpc.com/connect"
-	kafkav1beta1 "github.com/bufbuild/protokafka/internal/examples/gen/go/buf/kafka/v1beta1"
-	kafkav1beta1connect "github.com/bufbuild/protokafka/internal/examples/gen/go/buf/kafka/v1beta1/kafkav1beta1connect"
+	kafkav1beta1 "github.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1"
+	kafkav1beta1connect "github.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1/kafkav1beta1connect"
 	"github.com/bufbuild/protokafka/internal/examples/internal"
 )
 

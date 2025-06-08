@@ -29,7 +29,7 @@ clean: ## Delete intermediate build artifacts
 
 .PHONY: build
 build: $(BIN)/buf ## Build all APIs
-	cd ./internal/examples; go build ./...
+	go build ./...
 	buf build
 
 .PHONY: lint
@@ -39,13 +39,13 @@ lint: $(BIN)/buf ## Lint all APIs
 
 .PHONY: upgrade
 upgrade: $(BIN)/buf ## Upgrade dependencies
-	cd ./internal/examples; go get -u -t ./...
-	cd ./internal/examples; go mod tidy -v
+	go get -u -t ./...
+	go mod tidy -v
 	buf mod update
 
 .PHONY: generate
 generate: $(BIN)/buf $(BIN)/license-header $(BIN)/protoc-gen-go $(BIN)/protoc-gen-connect-go ## Format and regenerate license headers
-	cd ./internal/examples; buf generate
+	buf generate
 	license-header \
 		--license-type apache \
 		--copyright-holder "Buf Technologies, Inc." \
