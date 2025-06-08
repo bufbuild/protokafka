@@ -56,6 +56,9 @@ const (
 	// GroupSessionServiceEndGroupSessionProcedure is the fully-qualified name of the
 	// GroupSessionService's EndGroupSession RPC.
 	GroupSessionServiceEndGroupSessionProcedure = "/buf.kafka.v1beta1.GroupSessionService/EndGroupSession"
+	// GroupSessionServiceStreamGroupSessionProcedure is the fully-qualified name of the
+	// GroupSessionService's StreamGroupSession RPC.
+	GroupSessionServiceStreamGroupSessionProcedure = "/buf.kafka.v1beta1.GroupSessionService/StreamGroupSession"
 )
 
 // GroupSessionServiceClient is a client for the buf.kafka.v1beta1.GroupSessionService service.
@@ -75,6 +78,16 @@ type GroupSessionServiceClient interface {
 	// The session will automatically end if not heartbeated, but it is good practice to clean
 	// up your session explicitly with this RPC.
 	EndGroupSession(context.Context, *connect.Request[v1beta1.EndGroupSessionRequest]) (*connect.Response[v1beta1.EndGroupSessionResponse], error)
+	// Begin a session within a group, automatically heartbeat the session as long as
+	// the stream stays open, and end the session either when the client closes the
+	// stream, or the client is fenced.
+	//
+	// The server stram will only send a single response at startup. This response will
+	// contain the sessiobb ID.
+	//
+	// This simplifies session logic for most clients. A client does not need to worry about
+	// heartbeating or ending a session.
+	StreamGroupSession(context.Context, *connect.Request[v1beta1.StreamGroupSessionRequest]) (*connect.ServerStreamForClient[v1beta1.StreamGroupSessionResponse], error)
 }
 
 // NewGroupSessionServiceClient constructs a client for the buf.kafka.v1beta1.GroupSessionService
@@ -106,6 +119,12 @@ func NewGroupSessionServiceClient(httpClient connect.HTTPClient, baseURL string,
 			connect.WithSchema(groupSessionServiceMethods.ByName("EndGroupSession")),
 			connect.WithClientOptions(opts...),
 		),
+		streamGroupSession: connect.NewClient[v1beta1.StreamGroupSessionRequest, v1beta1.StreamGroupSessionResponse](
+			httpClient,
+			baseURL+GroupSessionServiceStreamGroupSessionProcedure,
+			connect.WithSchema(groupSessionServiceMethods.ByName("StreamGroupSession")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -114,6 +133,7 @@ type groupSessionServiceClient struct {
 	beginGroupSession     *connect.Client[v1beta1.BeginGroupSessionRequest, v1beta1.BeginGroupSessionResponse]
 	heartbeatGroupSession *connect.Client[v1beta1.HeartbeatGroupSessionRequest, v1beta1.HeartbeatGroupSessionResponse]
 	endGroupSession       *connect.Client[v1beta1.EndGroupSessionRequest, v1beta1.EndGroupSessionResponse]
+	streamGroupSession    *connect.Client[v1beta1.StreamGroupSessionRequest, v1beta1.StreamGroupSessionResponse]
 }
 
 // BeginGroupSession calls buf.kafka.v1beta1.GroupSessionService.BeginGroupSession.
@@ -129,6 +149,11 @@ func (c *groupSessionServiceClient) HeartbeatGroupSession(ctx context.Context, r
 // EndGroupSession calls buf.kafka.v1beta1.GroupSessionService.EndGroupSession.
 func (c *groupSessionServiceClient) EndGroupSession(ctx context.Context, req *connect.Request[v1beta1.EndGroupSessionRequest]) (*connect.Response[v1beta1.EndGroupSessionResponse], error) {
 	return c.endGroupSession.CallUnary(ctx, req)
+}
+
+// StreamGroupSession calls buf.kafka.v1beta1.GroupSessionService.StreamGroupSession.
+func (c *groupSessionServiceClient) StreamGroupSession(ctx context.Context, req *connect.Request[v1beta1.StreamGroupSessionRequest]) (*connect.ServerStreamForClient[v1beta1.StreamGroupSessionResponse], error) {
+	return c.streamGroupSession.CallServerStream(ctx, req)
 }
 
 // GroupSessionServiceHandler is an implementation of the buf.kafka.v1beta1.GroupSessionService
@@ -149,6 +174,16 @@ type GroupSessionServiceHandler interface {
 	// The session will automatically end if not heartbeated, but it is good practice to clean
 	// up your session explicitly with this RPC.
 	EndGroupSession(context.Context, *connect.Request[v1beta1.EndGroupSessionRequest]) (*connect.Response[v1beta1.EndGroupSessionResponse], error)
+	// Begin a session within a group, automatically heartbeat the session as long as
+	// the stream stays open, and end the session either when the client closes the
+	// stream, or the client is fenced.
+	//
+	// The server stram will only send a single response at startup. This response will
+	// contain the sessiobb ID.
+	//
+	// This simplifies session logic for most clients. A client does not need to worry about
+	// heartbeating or ending a session.
+	StreamGroupSession(context.Context, *connect.Request[v1beta1.StreamGroupSessionRequest], *connect.ServerStream[v1beta1.StreamGroupSessionResponse]) error
 }
 
 // NewGroupSessionServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -176,6 +211,12 @@ func NewGroupSessionServiceHandler(svc GroupSessionServiceHandler, opts ...conne
 		connect.WithSchema(groupSessionServiceMethods.ByName("EndGroupSession")),
 		connect.WithHandlerOptions(opts...),
 	)
+	groupSessionServiceStreamGroupSessionHandler := connect.NewServerStreamHandler(
+		GroupSessionServiceStreamGroupSessionProcedure,
+		svc.StreamGroupSession,
+		connect.WithSchema(groupSessionServiceMethods.ByName("StreamGroupSession")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/buf.kafka.v1beta1.GroupSessionService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case GroupSessionServiceBeginGroupSessionProcedure:
@@ -184,6 +225,8 @@ func NewGroupSessionServiceHandler(svc GroupSessionServiceHandler, opts ...conne
 			groupSessionServiceHeartbeatGroupSessionHandler.ServeHTTP(w, r)
 		case GroupSessionServiceEndGroupSessionProcedure:
 			groupSessionServiceEndGroupSessionHandler.ServeHTTP(w, r)
+		case GroupSessionServiceStreamGroupSessionProcedure:
+			groupSessionServiceStreamGroupSessionHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -203,4 +246,8 @@ func (UnimplementedGroupSessionServiceHandler) HeartbeatGroupSession(context.Con
 
 func (UnimplementedGroupSessionServiceHandler) EndGroupSession(context.Context, *connect.Request[v1beta1.EndGroupSessionRequest]) (*connect.Response[v1beta1.EndGroupSessionResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.GroupSessionService.EndGroupSession is not implemented"))
+}
+
+func (UnimplementedGroupSessionServiceHandler) StreamGroupSession(context.Context, *connect.Request[v1beta1.StreamGroupSessionRequest], *connect.ServerStream[v1beta1.StreamGroupSessionResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.GroupSessionService.StreamGroupSession is not implemented"))
 }

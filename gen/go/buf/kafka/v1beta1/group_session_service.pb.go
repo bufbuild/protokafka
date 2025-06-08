@@ -411,6 +411,200 @@ func (*EndGroupSessionResponse) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_session_service_proto_rawDescGZIP(), []int{5}
 }
 
+type StreamGroupSessionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The ID of the Cluster.
+	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// The ID of the Group to join as part of the session.
+	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	// The client ID as specified by the caller.
+	//
+	// As part of the Kafka protocol, every Kafka client specifies a client ID.
+	// If not specified, the default value "protokafka" will be used.
+	ClientId string `protobuf:"bytes,3,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	// The instance ID.
+	//
+	// This is a caller-provided identifer to maintain assignments across multiple
+	// group sessions. Most users will never need to worry about this.
+	InstanceId string `protobuf:"bytes,4,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	// The previous session ID, if any.
+	PreviousGroupSessionId string `protobuf:"bytes,5,opt,name=previous_group_session_id,json=previousGroupSessionId,proto3" json:"previous_group_session_id,omitempty"`
+	// The Topics that the Member is subscribing to.
+	//
+	// Either this must contain a value or topic_pattern must be set (and match a Topic name).
+	// Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
+	TopicRefs []*TopicRef `protobuf:"bytes,6,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
+	// The RE2 pattern of Topics that the Member is subscribing to.
+	//
+	// Either this must contain a value (and match a Topic name) or topic_refs must be non-empty.
+	// Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
+	TopicNamePattern string `protobuf:"bytes,7,opt,name=topic_name_pattern,json=topicNamePattern,proto3" json:"topic_name_pattern,omitempty"`
+	// How long until timing the session out if there is no heartbeat.
+	//
+	// If not specified, this uses the cluster-configured value. Most Kafka implementations default
+	// this to 45 seconds.
+	Timeout *durationpb.Duration `protobuf:"bytes,8,opt,name=timeout,proto3" json:"timeout,omitempty"`
+	// How long until the coordinator will wait for each member to rejoin.
+	RebalanceTimeout *durationpb.Duration `protobuf:"bytes,9,opt,name=rebalance_timeout,json=rebalanceTimeout,proto3" json:"rebalance_timeout,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *StreamGroupSessionRequest) Reset() {
+	*x = StreamGroupSessionRequest{}
+	mi := &file_buf_kafka_v1beta1_group_session_service_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StreamGroupSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StreamGroupSessionRequest) ProtoMessage() {}
+
+func (x *StreamGroupSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_group_session_service_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StreamGroupSessionRequest.ProtoReflect.Descriptor instead.
+func (*StreamGroupSessionRequest) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_group_session_service_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *StreamGroupSessionRequest) GetClusterId() string {
+	if x != nil {
+		return x.ClusterId
+	}
+	return ""
+}
+
+func (x *StreamGroupSessionRequest) GetGroupId() string {
+	if x != nil {
+		return x.GroupId
+	}
+	return ""
+}
+
+func (x *StreamGroupSessionRequest) GetClientId() string {
+	if x != nil {
+		return x.ClientId
+	}
+	return ""
+}
+
+func (x *StreamGroupSessionRequest) GetInstanceId() string {
+	if x != nil {
+		return x.InstanceId
+	}
+	return ""
+}
+
+func (x *StreamGroupSessionRequest) GetPreviousGroupSessionId() string {
+	if x != nil {
+		return x.PreviousGroupSessionId
+	}
+	return ""
+}
+
+func (x *StreamGroupSessionRequest) GetTopicRefs() []*TopicRef {
+	if x != nil {
+		return x.TopicRefs
+	}
+	return nil
+}
+
+func (x *StreamGroupSessionRequest) GetTopicNamePattern() string {
+	if x != nil {
+		return x.TopicNamePattern
+	}
+	return ""
+}
+
+func (x *StreamGroupSessionRequest) GetTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.Timeout
+	}
+	return nil
+}
+
+func (x *StreamGroupSessionRequest) GetRebalanceTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.RebalanceTimeout
+	}
+	return nil
+}
+
+type StreamGroupSessionResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The new session ID.
+	//
+	// The transaction is purposefully opaque, and users should not rely on its shape. In typical
+	// implementations, this string will likely represent a Kakfa group ID, member ID,
+	// and generation.
+	GroupSessionId string `protobuf:"bytes,1,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	// How long until timing the session out if there is no heartbeat.
+	//
+	// This will be copied from the request if this was present in the request, or will otherwise
+	// use the configured value from the cluster. Callers should heartbeat at least often as
+	// this timeout. For a typical 45 second timeout, it is recommended to heartbeat every 3 seconds.
+	Timeout       *durationpb.Duration `protobuf:"bytes,2,opt,name=timeout,proto3" json:"timeout,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StreamGroupSessionResponse) Reset() {
+	*x = StreamGroupSessionResponse{}
+	mi := &file_buf_kafka_v1beta1_group_session_service_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StreamGroupSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StreamGroupSessionResponse) ProtoMessage() {}
+
+func (x *StreamGroupSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_group_session_service_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StreamGroupSessionResponse.ProtoReflect.Descriptor instead.
+func (*StreamGroupSessionResponse) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_group_session_service_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *StreamGroupSessionResponse) GetGroupSessionId() string {
+	if x != nil {
+		return x.GroupSessionId
+	}
+	return ""
+}
+
+func (x *StreamGroupSessionResponse) GetTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.Timeout
+	}
+	return nil
+}
+
 var File_buf_kafka_v1beta1_group_session_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_group_session_service_proto_rawDesc = "" +
@@ -442,11 +636,29 @@ const file_buf_kafka_v1beta1_group_session_service_proto_rawDesc = "" +
 	"\n" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x120\n" +
 	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\"\x19\n" +
-	"\x17EndGroupSessionResponse2\xeb\x02\n" +
+	"\x17EndGroupSessionResponse\"\x86\x05\n" +
+	"\x19StreamGroupSessionRequest\x12\x1d\n" +
+	"\n" +
+	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
+	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12\x1b\n" +
+	"\tclient_id\x18\x03 \x01(\tR\bclientId\x12\x1f\n" +
+	"\vinstance_id\x18\x04 \x01(\tR\n" +
+	"instanceId\x129\n" +
+	"\x19previous_group_session_id\x18\x05 \x01(\tR\x16previousGroupSessionId\x12:\n" +
+	"\n" +
+	"topic_refs\x18\x06 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefR\ttopicRefs\x12,\n" +
+	"\x12topic_name_pattern\x18\a \x01(\tR\x10topicNamePattern\x123\n" +
+	"\atimeout\x18\b \x01(\v2\x19.google.protobuf.DurationR\atimeout\x12F\n" +
+	"\x11rebalance_timeout\x18\t \x01(\v2\x19.google.protobuf.DurationR\x10rebalanceTimeout:\xc6\x01\xbaH\xc2\x01\x1a\xbf\x01\n" +
+	"Ibuf.kafka.v1beta1.StreamGroupSessionRequest.topic_refs_topic_name_pattern\x12<at least one of topic_refs or topic_name_pattern must be set\x1a4has(this.topic_refs) || has(this.topic_name_pattern)\"\x83\x01\n" +
+	"\x1aStreamGroupSessionResponse\x120\n" +
+	"\x10group_session_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x123\n" +
+	"\atimeout\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\atimeout2\xe0\x03\n" +
 	"\x13GroupSessionService\x12n\n" +
 	"\x11BeginGroupSession\x12+.buf.kafka.v1beta1.BeginGroupSessionRequest\x1a,.buf.kafka.v1beta1.BeginGroupSessionResponse\x12z\n" +
 	"\x15HeartbeatGroupSession\x12/.buf.kafka.v1beta1.HeartbeatGroupSessionRequest\x1a0.buf.kafka.v1beta1.HeartbeatGroupSessionResponse\x12h\n" +
-	"\x0fEndGroupSession\x12).buf.kafka.v1beta1.EndGroupSessionRequest\x1a*.buf.kafka.v1beta1.EndGroupSessionResponseB\xdd\x01\n" +
+	"\x0fEndGroupSession\x12).buf.kafka.v1beta1.EndGroupSessionRequest\x1a*.buf.kafka.v1beta1.EndGroupSessionResponse\x12s\n" +
+	"\x12StreamGroupSession\x12,.buf.kafka.v1beta1.StreamGroupSessionRequest\x1a-.buf.kafka.v1beta1.StreamGroupSessionResponse0\x01B\xdd\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\x18GroupSessionServiceProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 
 var (
@@ -461,7 +673,7 @@ func file_buf_kafka_v1beta1_group_session_service_proto_rawDescGZIP() []byte {
 	return file_buf_kafka_v1beta1_group_session_service_proto_rawDescData
 }
 
-var file_buf_kafka_v1beta1_group_session_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_buf_kafka_v1beta1_group_session_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_buf_kafka_v1beta1_group_session_service_proto_goTypes = []any{
 	(*BeginGroupSessionRequest)(nil),      // 0: buf.kafka.v1beta1.BeginGroupSessionRequest
 	(*BeginGroupSessionResponse)(nil),     // 1: buf.kafka.v1beta1.BeginGroupSessionResponse
@@ -469,25 +681,33 @@ var file_buf_kafka_v1beta1_group_session_service_proto_goTypes = []any{
 	(*HeartbeatGroupSessionResponse)(nil), // 3: buf.kafka.v1beta1.HeartbeatGroupSessionResponse
 	(*EndGroupSessionRequest)(nil),        // 4: buf.kafka.v1beta1.EndGroupSessionRequest
 	(*EndGroupSessionResponse)(nil),       // 5: buf.kafka.v1beta1.EndGroupSessionResponse
-	(*TopicRef)(nil),                      // 6: buf.kafka.v1beta1.TopicRef
-	(*durationpb.Duration)(nil),           // 7: google.protobuf.Duration
+	(*StreamGroupSessionRequest)(nil),     // 6: buf.kafka.v1beta1.StreamGroupSessionRequest
+	(*StreamGroupSessionResponse)(nil),    // 7: buf.kafka.v1beta1.StreamGroupSessionResponse
+	(*TopicRef)(nil),                      // 8: buf.kafka.v1beta1.TopicRef
+	(*durationpb.Duration)(nil),           // 9: google.protobuf.Duration
 }
 var file_buf_kafka_v1beta1_group_session_service_proto_depIdxs = []int32{
-	6, // 0: buf.kafka.v1beta1.BeginGroupSessionRequest.topic_refs:type_name -> buf.kafka.v1beta1.TopicRef
-	7, // 1: buf.kafka.v1beta1.BeginGroupSessionRequest.timeout:type_name -> google.protobuf.Duration
-	7, // 2: buf.kafka.v1beta1.BeginGroupSessionRequest.rebalance_timeout:type_name -> google.protobuf.Duration
-	7, // 3: buf.kafka.v1beta1.BeginGroupSessionResponse.timeout:type_name -> google.protobuf.Duration
-	0, // 4: buf.kafka.v1beta1.GroupSessionService.BeginGroupSession:input_type -> buf.kafka.v1beta1.BeginGroupSessionRequest
-	2, // 5: buf.kafka.v1beta1.GroupSessionService.HeartbeatGroupSession:input_type -> buf.kafka.v1beta1.HeartbeatGroupSessionRequest
-	4, // 6: buf.kafka.v1beta1.GroupSessionService.EndGroupSession:input_type -> buf.kafka.v1beta1.EndGroupSessionRequest
-	1, // 7: buf.kafka.v1beta1.GroupSessionService.BeginGroupSession:output_type -> buf.kafka.v1beta1.BeginGroupSessionResponse
-	3, // 8: buf.kafka.v1beta1.GroupSessionService.HeartbeatGroupSession:output_type -> buf.kafka.v1beta1.HeartbeatGroupSessionResponse
-	5, // 9: buf.kafka.v1beta1.GroupSessionService.EndGroupSession:output_type -> buf.kafka.v1beta1.EndGroupSessionResponse
-	7, // [7:10] is the sub-list for method output_type
-	4, // [4:7] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	8,  // 0: buf.kafka.v1beta1.BeginGroupSessionRequest.topic_refs:type_name -> buf.kafka.v1beta1.TopicRef
+	9,  // 1: buf.kafka.v1beta1.BeginGroupSessionRequest.timeout:type_name -> google.protobuf.Duration
+	9,  // 2: buf.kafka.v1beta1.BeginGroupSessionRequest.rebalance_timeout:type_name -> google.protobuf.Duration
+	9,  // 3: buf.kafka.v1beta1.BeginGroupSessionResponse.timeout:type_name -> google.protobuf.Duration
+	8,  // 4: buf.kafka.v1beta1.StreamGroupSessionRequest.topic_refs:type_name -> buf.kafka.v1beta1.TopicRef
+	9,  // 5: buf.kafka.v1beta1.StreamGroupSessionRequest.timeout:type_name -> google.protobuf.Duration
+	9,  // 6: buf.kafka.v1beta1.StreamGroupSessionRequest.rebalance_timeout:type_name -> google.protobuf.Duration
+	9,  // 7: buf.kafka.v1beta1.StreamGroupSessionResponse.timeout:type_name -> google.protobuf.Duration
+	0,  // 8: buf.kafka.v1beta1.GroupSessionService.BeginGroupSession:input_type -> buf.kafka.v1beta1.BeginGroupSessionRequest
+	2,  // 9: buf.kafka.v1beta1.GroupSessionService.HeartbeatGroupSession:input_type -> buf.kafka.v1beta1.HeartbeatGroupSessionRequest
+	4,  // 10: buf.kafka.v1beta1.GroupSessionService.EndGroupSession:input_type -> buf.kafka.v1beta1.EndGroupSessionRequest
+	6,  // 11: buf.kafka.v1beta1.GroupSessionService.StreamGroupSession:input_type -> buf.kafka.v1beta1.StreamGroupSessionRequest
+	1,  // 12: buf.kafka.v1beta1.GroupSessionService.BeginGroupSession:output_type -> buf.kafka.v1beta1.BeginGroupSessionResponse
+	3,  // 13: buf.kafka.v1beta1.GroupSessionService.HeartbeatGroupSession:output_type -> buf.kafka.v1beta1.HeartbeatGroupSessionResponse
+	5,  // 14: buf.kafka.v1beta1.GroupSessionService.EndGroupSession:output_type -> buf.kafka.v1beta1.EndGroupSessionResponse
+	7,  // 15: buf.kafka.v1beta1.GroupSessionService.StreamGroupSession:output_type -> buf.kafka.v1beta1.StreamGroupSessionResponse
+	12, // [12:16] is the sub-list for method output_type
+	8,  // [8:12] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_buf_kafka_v1beta1_group_session_service_proto_init() }
@@ -502,7 +722,7 @@ func file_buf_kafka_v1beta1_group_session_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_buf_kafka_v1beta1_group_session_service_proto_rawDesc), len(file_buf_kafka_v1beta1_group_session_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
