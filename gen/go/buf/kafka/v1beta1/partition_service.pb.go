@@ -366,7 +366,7 @@ func (x *ListPartitionsResponse) GetPartitions() []*Partition {
 	return nil
 }
 
-// A Partition to retreive.
+// A Partition to retrieve.
 type GetPartitionsRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The ID of the Cluster the Partition belongs to.

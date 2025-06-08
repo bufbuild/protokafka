@@ -404,7 +404,7 @@ func (x *ListPartitionReplicasResponse) GetPartitionReplicas() []*PartitionRepli
 	return nil
 }
 
-// A PartitionReplica to retreive.
+// A PartitionReplica to retrieve.
 type GetPartitionReplicasRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.

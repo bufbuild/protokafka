@@ -306,7 +306,7 @@ type UpdateMemberAssignmentsRequest struct {
 	// A required Member session ID. The MemberAssignments
 	// will only be updated if the session is still valid.
 	GroupSessionId string `protobuf:"bytes,3,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
-	// The Members and the assigments to set.
+	// The Members and the assignments to set.
 	Values        []*UpdateMemberAssignmentsRequest_Value `protobuf:"bytes,4,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -413,7 +413,7 @@ type FailMemberAssignmentsRequest struct {
 	// The ID of the Group that contains the Members.
 	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// A required Member session ID. The MemberAssignments
-	// will only be faild if the session is still valid.
+	// will only be failed if the session is still valid.
 	GroupSessionId string `protobuf:"bytes,3,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// The error code to set.
 	ErrorCode     int32 `protobuf:"varint,4,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
@@ -515,7 +515,7 @@ func (*FailMemberAssignmentsResponse) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_member_assignment_service_proto_rawDescGZIP(), []int{7}
 }
 
-// A single Member and its assigments to set.
+// A single Member and its assignments to set.
 type UpdateMemberAssignmentsRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The ID of the Member.

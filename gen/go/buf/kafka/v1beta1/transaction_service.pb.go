@@ -110,7 +110,7 @@ type BeginTransactionResponse struct {
 	// The resulting transaction.
 	//
 	// The transaction is purposefully opaque, and users should not rely on its shape. In typical
-	// implementations, this string will likely represent a Kakfa producer ID and producer epoch.
+	// implementations, this string will likely represent a Kafka producer ID and producer epoch.
 	TransactionId string `protobuf:"bytes,2,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

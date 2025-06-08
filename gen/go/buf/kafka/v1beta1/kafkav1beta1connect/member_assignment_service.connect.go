@@ -66,7 +66,7 @@ const (
 type MemberAssignmentServiceClient interface {
 	// Get a MemberAssignment for a given Member and Topic.
 	//
-	// Returns a not foudn error if the Member is not assigned to the given Topic.
+	// Returns a not found error if the Member is not assigned to the given Topic.
 	GetMemberAssignment(context.Context, *connect.Request[v1beta1.GetMemberAssignmentRequest]) (*connect.Response[v1beta1.GetMemberAssignmentResponse], error)
 	// List MemberAssignments for a given Group.
 	ListMemberAssignments(context.Context, *connect.Request[v1beta1.ListMemberAssignmentsRequest]) (*connect.Response[v1beta1.ListMemberAssignmentsResponse], error)
@@ -153,7 +153,7 @@ func (c *memberAssignmentServiceClient) FailMemberAssignments(ctx context.Contex
 type MemberAssignmentServiceHandler interface {
 	// Get a MemberAssignment for a given Member and Topic.
 	//
-	// Returns a not foudn error if the Member is not assigned to the given Topic.
+	// Returns a not found error if the Member is not assigned to the given Topic.
 	GetMemberAssignment(context.Context, *connect.Request[v1beta1.GetMemberAssignmentRequest]) (*connect.Response[v1beta1.GetMemberAssignmentResponse], error)
 	// List MemberAssignments for a given Group.
 	ListMemberAssignments(context.Context, *connect.Request[v1beta1.ListMemberAssignmentsRequest]) (*connect.Response[v1beta1.ListMemberAssignmentsResponse], error)
