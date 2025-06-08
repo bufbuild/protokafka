@@ -200,6 +200,8 @@ This inevitably leads to quality and performance issues across the ecosystem - p
 - Complaint: HTTP does not allow parallelization across partitions since you can't do multiplexing.
 - Response: Kafka opens TCP connections to several brokers. Those brokers are leaders for their given partitions. You have to talk to those brokers. If a broker supports many partitions, you re-use the same TCP connection to produce and fetch for all of those partitions. This means that I do 1 fetch request for 10 partitions -> Bufstream gets a result for 1 of the partitions, sends that back, then re-sends the request for all 10 partitions comes in again. You're constantly re-sending all of the requests (all of the things you're interested in). There's starvation problems, fairness problems. Kafka has all kinds of things to solve this. In reality, they should just have a different stream open for each partition.
 
+## Fairness and starvation issues
+
 - Q: What are Kafka's fairness and performance problems?
 
 Scenario:
@@ -220,11 +222,78 @@ Scenario:
 - At t=510ms, new request.
 - At t=760ms, new response.
 - At t=765ms, new request.
-- At t=1015ms, we finally have some data for B! However, reading 250KB from disk for A is 4x quicker than reading the 1MB batch for B. The response has the data for A available before the data from B can even reach the server. The 250 batches from A are sent back.
+- At t=1015ms, we finally have some data for B!
+    - However, reading 250KB from disk for A is 4x quicker than reading the 1MB batch for B.
+    - Kafka is naive, and on the backend, two threads were kicked off: one to read from A, and one to read from B.
+    - The A thread responds with the A data before the B thread responds with anything. The B thread is killed.
+    - 250 batches from A are sent back.
+- At t=1020ms, new request.
+- At t=1270ms, new response. And we're in rinse, repeat.
 
-A common reason that Kafka protocol defenders give to its necessity is HTTP's lack of multiplexing and consequent inability to perform operations in parallel across a single connection. Not only is this no longer an issue - HTTP/2 introduced multiplexing over a decade ago, and is now widely available - but Kafka's implementation of "multiplexing" is so compromised that HTTP/2 actually *wins* on performance over Kafka's custom protocol. In our own testing, when performing massively parallel tasks, Protokafka performs *better* than the Kafka protocol for massively parallel operations, while also having lower latency. All of this without Kafka's notorious fairness and starvation problems. The Kafka protocol performance win has been completely debunked, you're welcome.
+No data from B is ever sent. This is a problem of fairness and starvation.
+
+How does the Kafka ecosystem solve this today?
+How can this be solved?
+
+The fetch request happens to use a list for the partitions, instead of an unordered set. Therefore, we can abuse this property to say that this list is an *ordered* list. Apache Kafka (at one point in time, verify if this is still true) would therefore prioritize partitions based on this order.
+
+Partition ordering in requests: instead of saying "give me A and B", the requests orders the partitions. The following request:
+
+- Ordered partitions: B, A
+- Max-wait: 500ms
+- Min-size: 250KB
+
+Means that we will always wait at least max-wait to get *any* data from B, and if we do not, we will then go to A for data, looking at our other properties.
+
+Results in these semantics:
+
+- At t=500ms, there is no data from B. We kick off a disk read for A that takes 5ms to get 500KB data from A.
+- At t=505ms, we send back 500 batches from A. This meets the min-size, and is all the data we have available given our request.
+- At t=510ms, new request.
+- At t=1000ms, we have read 1MB of data from B. We send back 1 batch from B.
+- At t=1005ms, new request.
+- At t=1505ms, we send back 1005 batches from A. This is all the batches that did not get sent at t=1000ms + all new batches.
+- Rinse, repeat.
+
+This made sure we got data from B, but then destroyed our latency for A. Now, we have to wait 1000ms (after our first go-around) for data from A, as opposed to 250ms in our first example. So now we have a new set of problems.
+
+What do we do? Welcome to the world of thick clients. Thick clients like kgo use the fact that Kafka abuses the partition list to try to smartly deal with all of these problems. Thick clients may randomly or heuristically order of partitions across requests. However, this means that sometimes you get scenario 1, sometimes you get scenario 2, depending on the ordering. It also relies on complicated client-side logic. The rest of the world learned long-ago to keep the complicated logic server-side - spreading this logic out across hard-to-maintain per-language clients leads to the same consistency, quality, and performance issues that putting network framework logic (retries, backoff, etc) into the application layer does. The industry learned long-ago to write this logic once, and write it well.
+
+Even in the simple case where you only fetch a record from A, in Apache Kafka, the next batch you're sending doesn't start reading from disk until it gets the next fetch request (TODO verify).
+
+Of note, Bufstream is smarter, and doesn't require these Kafkaesque solutions (pun intended): Bufstream simulates the performance you'd get if you were to have an individual stream per partition. It does this via an eager fetch cache.
+
+- Bufstream gets a request for partitions A, B (in any order).
+- Bufstream starts individual threads to read from disk for both A and B.
+- A responds every 1ms with new data, which is returned *immediately* (we don't respect min-size, which is just a hint).
+- Upon response of A, Bufstream kicks off another thread to read the next batch from A. We assume if you sent one request, you're extremely, extremely likely to send another. We store any data we receive in the fetch cache.
+- Meanwhile, B's thread was never canceled. After 1s, B's thread returns with data from disk, which is stored in the fetch cache.
+- Bufstream also internally randomizes the order of the partitions w.r.t. the fetch request.
+
+Let's do this in a new scenario:
+
+- At t=0ms, new request for A, B, 500ms max-wait, 250KB min-size (but we ignore min-size), 1MB max size.
+- At t=1ms, response for A with 1 batch.
+- At t=6ms, new request.
+- At t=6ms, response for A with 5 batches. We didn't have to wait at all - it's already cached on the server.
+- At t=11ms, new request.
+- At t=11ms, response for A with 5 batches.
+- ...
+- At t=1001ms, we have data for A in our cache, but B is still being read to the server (takes 10ms to read from disk). Response for A with 5 batches.
+- ...
+- At t=1011ms, we finally have 1 batch for B in our cache, as well as 5 batches for A.
+    - Sending back A and B will go over our max-size, so we only want to send one or the other.
+    - Bufstream randomizes internally, and will randomly choose to send back A or B. Let's say it sends back A.
+- At t=1016ms, Bufstream again randomly chooses A or B, and this time chooses B.
+
+In effect, Bufstream's batch size scales with the round-trip time (in this case, 5ms). You'll always get data as soon as you can, with a batch size matching your round-trip time.
+
+Bufstream is actively working to improve on even this, and use round-robin instead of randomization.
+
 
 ## Notes
+
+A common reason that Kafka protocol defenders give to its necessity is HTTP's lack of multiplexing and consequent inability to perform operations in parallel across a single connection. Not only is this no longer an issue - HTTP/2 introduced multiplexing over a decade ago, and is now widely available - but Kafka's implementation of "multiplexing" is so compromised that HTTP/2 actually *wins* on performance over Kafka's custom protocol. In our own testing, when performing massively parallel tasks, Protokafka performs *better* than the Kafka protocol for massively parallel operations, while also having lower latency. All of this without Kafka's notorious fairness and starvation problems. The Kafka protocol performance win has been completely debunked, you're welcome.
 
 - TCP wins when you need *ultra* low latency – when microseconds matter. However, in this world, you're not even talking about TCP, and as of 10-15 years ago you're likely moving to a reliable UDP abstraction.
 - HTTP itself is moving in a reliable UDP direction via HTTP/3. The network effects (pun intended) of the world moving in this direction will overtake any performance advances of the Kafka protocol itself.
