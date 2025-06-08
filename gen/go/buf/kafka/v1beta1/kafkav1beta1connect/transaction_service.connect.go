@@ -59,9 +59,9 @@ const (
 type TransactionServiceClient interface {
 	// Begin a new idempotent and atomic transaction.
 	//
-	// The resulting trancaction ID must be specified on relevant RPCs to achieve idempotency and atomicity.
+	// The resulting transaction ID must be specified on relevant RPCs to achieve idempotency and atomicity.
 	//
-	// Each tranaction must be completed via a call to EndTransaction.
+	// Each transaction must be completed via a call to EndTransaction.
 	BeginTransaction(context.Context, *connect.Request[v1beta1.BeginTransactionRequest]) (*connect.Response[v1beta1.BeginTransactionResponse], error)
 	// Successfully complete a single transaction.
 	//
@@ -119,9 +119,9 @@ func (c *transactionServiceClient) EndTransaction(ctx context.Context, req *conn
 type TransactionServiceHandler interface {
 	// Begin a new idempotent and atomic transaction.
 	//
-	// The resulting trancaction ID must be specified on relevant RPCs to achieve idempotency and atomicity.
+	// The resulting transaction ID must be specified on relevant RPCs to achieve idempotency and atomicity.
 	//
-	// Each tranaction must be completed via a call to EndTransaction.
+	// Each transaction must be completed via a call to EndTransaction.
 	BeginTransaction(context.Context, *connect.Request[v1beta1.BeginTransactionRequest]) (*connect.Response[v1beta1.BeginTransactionResponse], error)
 	// Successfully complete a single transaction.
 	//

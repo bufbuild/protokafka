@@ -375,7 +375,7 @@ func (x *ListMembersResponse) GetMembers() []*Member {
 	return nil
 }
 
-// A Member to retreive.
+// A Member to retrieve.
 type GetMembersRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The ID of the Group the Member belongs to.

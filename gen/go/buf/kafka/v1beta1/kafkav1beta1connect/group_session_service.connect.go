@@ -68,7 +68,7 @@ type GroupSessionServiceClient interface {
 	// Issue a heartbeat for a session.
 	//
 	// This must be done within the timeout limit specified on BeginGroupSession or configured
-	// as a default timeout. If the session is not hearbeated, the session will expire.
+	// as a default timeout. If the session is not heartbeated, the session will expire.
 	HeartbeatGroupSession(context.Context, *connect.Request[v1beta1.HeartbeatGroupSessionRequest]) (*connect.Response[v1beta1.HeartbeatGroupSessionResponse], error)
 	// End the session.
 	//
@@ -142,7 +142,7 @@ type GroupSessionServiceHandler interface {
 	// Issue a heartbeat for a session.
 	//
 	// This must be done within the timeout limit specified on BeginGroupSession or configured
-	// as a default timeout. If the session is not hearbeated, the session will expire.
+	// as a default timeout. If the session is not heartbeated, the session will expire.
 	HeartbeatGroupSession(context.Context, *connect.Request[v1beta1.HeartbeatGroupSessionRequest]) (*connect.Response[v1beta1.HeartbeatGroupSessionResponse], error)
 	// End the session.
 	//

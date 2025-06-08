@@ -26,9 +26,9 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 service TransactionService {
   // Begin a new idempotent and atomic transaction.
   //
-  // The resulting trancaction ID must be specified on relevant RPCs to achieve idempotency and atomicity.
+  // The resulting transaction ID must be specified on relevant RPCs to achieve idempotency and atomicity.
   //
-  // Each tranaction must be completed via a call to EndTransaction.
+  // Each transaction must be completed via a call to EndTransaction.
   rpc BeginTransaction(BeginTransactionRequest) returns (BeginTransactionResponse);
   // Successfully complete a single transaction.
   //
@@ -58,7 +58,7 @@ message BeginTransactionResponse {
   // The resulting transaction.
   //
   // The transaction is purposefully opaque, and users should not rely on its shape. In typical
-  // implementations, this string will likely represent a Kakfa producer ID and producer epoch.
+  // implementations, this string will likely represent a Kafka producer ID and producer epoch.
   string transaction_id = 2 [(buf.validate.field).required = true];
 }
 

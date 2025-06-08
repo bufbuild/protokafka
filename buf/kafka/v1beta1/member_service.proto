@@ -52,7 +52,7 @@ message GetMemberResponse {
 }
 
 message GetMembersRequest {
-  // A Member to retreive.
+  // A Member to retrieve.
   message Value {
     // The ID of the Group the Member belongs to.
     string group_id = 1 [(buf.validate.field).required = true];

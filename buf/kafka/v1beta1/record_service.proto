@@ -26,7 +26,7 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 
 // Produce and fetch Records.
 //
-// Ideempotency, atomicity, and fencing are provided using idempotent and transaction IDs from
+// Idempotency, atomicity, and fencing are provided using idempotent and transaction IDs from
 // the IdempotentService and TransactionService.  There are three levels of safety that
 // can be provided.
 //

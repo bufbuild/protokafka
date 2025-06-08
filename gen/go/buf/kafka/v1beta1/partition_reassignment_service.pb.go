@@ -375,7 +375,7 @@ func (x *ListPartitionReassignmentsResponse) GetPartitionReassignments() []*Part
 	return nil
 }
 
-// A PartitionReassignment to retreive.
+// A PartitionReassignment to retrieve.
 type GetPartitionReassignmentsRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.

@@ -55,7 +55,7 @@ type Member struct {
 	ClientId string `protobuf:"bytes,4,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
 	// The instance ID.
 	//
-	// This is a caller-provided identifer to maintain assigments across multiple
+	// This is a caller-provided identifier to maintain assignments across multiple
 	// group sessions. Most users will never need to worry about this.
 	InstanceId    string `protobuf:"bytes,5,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
 	unknownFields protoimpl.UnknownFields

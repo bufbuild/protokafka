@@ -56,7 +56,7 @@ message GetPartitionResponse {
 }
 
 message GetPartitionsRequest {
-  // A Partition to retreive.
+  // A Partition to retrieve.
   message Value {
     // The ID of the Cluster the Partition belongs to.
     string cluster_id = 1;
