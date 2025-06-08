@@ -60,6 +60,8 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 //
 // We've also chosen to make every transaction completely isolated, and not return new
 // session IDs on commit/abort, for simplicity.
+//
+// TODO: StreamProduceRecords, StreamFetchGroupSessionRecords, StreamFetchRecords
 service RecordService {
   // Produce a single Record.
   rpc ProduceRecord(ProduceRecordRequest) returns (ProduceRecordResponse);
