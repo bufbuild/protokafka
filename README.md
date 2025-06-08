@@ -304,7 +304,7 @@ No one has done this: all the HTTP energy for Kafka has gone into proxies. Proxi
 
 ## Let's talk about overhead
 
-Kafka's protocol results in fetch requests being sent over and over.
+Kafka's protocol results in fetch requests being sent over and over. Even if you are sending tiny unary messages over HTTP (which no one does), your overhead is at worse 2-3x in terms of size. Instead, if you were using parallel streams per partition, you'd only send this information once: when you establish your connection. Kafka's protocol effectively just puts the headers into the protocol directly: hostname is sent repeatedly. Any savings is minimal, and is massively overtaken by the chattiness of Kafka's protocol.
 
 ## Notes
 
