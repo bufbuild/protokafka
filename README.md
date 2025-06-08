@@ -189,6 +189,47 @@ This leaves the ecosystem in a lurch. The only well-supported client library for
 
 This inevitably leads to quality and performance issues across the ecosystem - performance issues that the Kafka protocol was intended to solve.
 
+## Common complaints about HTTP
+
+- Complaint: HTTP has a high level of overhead. Every request/response has headers etc, so if you are sending a bunch of tiny messages, your network bandwidth can be 2-3x.
+- Response: Do you care about latency, or throughput? All existing Kafka clients today already linger and store incoming tiny messages for a linger period, which defaults to 25ms - we're already outside of "use TCP" land. This already negates any latency win at the protocol level. On bandwidth, everyone ends up batching. No one is sending single tiny messages at high throughput. And even if you are, you are going to use streams with gRPC nowadays, which gets rid of the HTTP overhead.
+
+- Complaint: HTTP/1.1 does not allow multiplexing.
+- Response: Yes it does, HTTP/2. Kafka doesn't have real multiplexing: requests have to be sent sequentially, and then responded to in-order. With HTTP/2, I can send separate requests per partition, actually in parallel. In Kafka, you have head-of-line blocking, isolation between partitions. Starvation and fairness issues. Ideally, you'd open up a stream per partition, and just stream you back the data whenever it is ready for that partition.
+
+- Complaint: HTTP does not allow parallelization across partitions since you can't do multiplexing.
+- Response: Kafka opens TCP connections to several brokers. Those brokers are leaders for their given partitions. You have to talk to those brokers. If a broker supports many partitions, you re-use the same TCP connection to produce and fetch for all of those partitions. This means that I do 1 fetch request for 10 partitions -> Bufstream gets a result for 1 of the partitions, sends that back, then re-sends the request for all 10 partitions comes in again. You're constantly re-sending all of the requests (all of the things you're interested in). There's starvation problems, fairness problems. Kafka has all kinds of things to solve this. In reality, they should just have a different stream open for each partition.
+
+- Q: What are Kafka's fairness and performance problems?
+
+Scenario:
+
+- Partitions A and B.
+- Publishers to A publish in 1KB batches at a rate of 1MB/s (1000 batches/second).
+- Publishers to B publish in 1MB batches at a rate of 1MB/s (1 batch/second).
+- Consumer sends a fetch request at t=0 for A and B with max-wait=500ms, min-size=250KB.
+    - This means it will wait up to 500ms for any new data that appears before responding to the request.
+    - A response will be send sooner than 500ms if other conditions are met
+        - Min size: if we go over the minimum size in less than 500ms, we respond.
+        - Max size: if we go over the maximum size in less than 500ms, we respond.
+    - In this case, we will respond if we go over 250KB.
+- Every 1ms there is new data available for A, and this data is small (1KB).
+- At t=250ms, we have met our min-size, a fetch response will be sent with 250 batches from A.
+- At t=255ms, we get a new fetch request from the consumer with same parameters (max-wait=500ms, min-size=250KB).
+- At t=505ms, a fetch response will be sent with 250 batches from A.
+- At t=510ms, new request.
+- At t=760ms, new response.
+- At t=765ms, new request.
+- At t=1015ms, we finally have some data for B! However, reading 250KB from disk for A is 4x quicker than reading the 1MB batch for B. The response has the data for A available before the data from B can even reach the server. The 250 batches from A are sent back.
+
+A common reason that Kafka protocol defenders give to its necessity is HTTP's lack of multiplexing and consequent inability to perform operations in parallel across a single connection. Not only is this no longer an issue - HTTP/2 introduced multiplexing over a decade ago, and is now widely available - but Kafka's implementation of "multiplexing" is so compromised that HTTP/2 actually *wins* on performance over Kafka's custom protocol. In our own testing, when performing massively parallel tasks, Protokafka performs *better* than the Kafka protocol for massively parallel operations, while also having lower latency. All of this without Kafka's notorious fairness and starvation problems. The Kafka protocol performance win has been completely debunked, you're welcome.
+
+## Notes
+
+- TCP wins when you need *ultra* low latency – when microseconds matter. However, in this world, you're not even talking about TCP, and as of 10-15 years ago you're likely moving to a reliable UDP abstraction.
+- HTTP itself is moving in a reliable UDP direction via HTTP/3. The network effects (pun intended) of the world moving in this direction will overtake any performance advances of the Kafka protocol itself.
+- TCP vs HTTP/3: TCP benefits from decades of kernel optimization and hardware acceleration. NIC often have TIC-offboarding capabilities. Unfortunately, HTTP/3 is new, meaning more userspace handling.
+
 ## Status: Beta
 
 This API is in beta, and is subject to change.
