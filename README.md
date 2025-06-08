@@ -167,6 +167,18 @@ For more information, see the `RecordService` documentation.
 Protokafka supports the concept of `cluster_id` throughout its APIs. A cluster is a logically distinct Kafka instance. Many Kafka implementations allow for multi-tenancy, or virtual clusters on top of the same instance, and `cluster_id` provides a mechanism to support this. This field should be used to specify the specific cluster that the caller wants to operate on, and entity IDs are generally only unique within a given cluster. It is up to each Kafka implementation as to whether
 clusters are supported, and a given Kafka implementation may choose to make `cluster_id` a required field, or require `cluster_id` to be empty.
 
+## HTTP vs Kafka Protocol
+
+The Kafka protocol is a disaster for both maintainers and consumers. And it's not the Kafka teams' fault. Like other design decisions in 2010 – such as `Brokers` exposing their physical `rack` – writing a custom binary protocol on top of TCP made some sense the time of Kafka's creation.
+
+However, a lot has changed in the last 15 years. Of course, we no longer talk about what rack our brokers are on, as cloud computing has largely deprecated the concept of physical servers. Cloud computing has also had another effect: the complete and utter dominance of HTTP as the protocol of choice. While HTTP was always ubiquitous, cloud computing's rise has led to an ecosystem of libraries, frameworks, and services completely reliant on HTTP as the singular choice for network communications. When attempting to use anything else, you almost immediately run into roadblocks:
+
+- Infrastructure: proxies, load balancers, serverless, you name it – all standard infrastructure relies on HTTP
+- Tooling: debugging, testing, monitoring and observability, interception – all reliant on HTTP
+- Library support: HTTP libraries are some of the best-tested in any language
+- Developer knowledge: Engineers understand HTTP.
+- TODO all of the above. Flesh it out and make the argument better.
+
 ## Status: Beta
 
 This API is in beta, and is subject to change.
