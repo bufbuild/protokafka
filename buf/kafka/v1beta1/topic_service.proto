@@ -126,8 +126,10 @@ message CreateTopicRequest {
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
+  // The replication factor.
+  int32 replication_factor = 8 [(buf.validate.field).int32.gte = 1];
   // The number of partitions.
-  int32 partition_count = 8 [(buf.validate.field).int32.gte = 1];
+  int32 partition_count = 9 [(buf.validate.field).int32.gte = 1];
 }
 
 message CreateTopicResponse {
@@ -144,8 +146,10 @@ message CreateTopicsRequest {
       (buf.validate.field).string.max_len = 249,
       (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
     ];
+    // The replication factor.
+    int32 replication_factor = 2 [(buf.validate.field).int32.gte = 1];
     // The number of partitions.
-    int32 partition_count = 2 [(buf.validate.field).int32.gte = 1];
+    int32 partition_count = 3 [(buf.validate.field).int32.gte = 1];
   }
 
   // The ID of the Cluster to create the topics on.
@@ -170,8 +174,10 @@ message UpdateTopicRequest {
   string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
   TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  // The replication factor.
+  optional int32 replication_factor = 3 [(buf.validate.field).int32.gte = 1];
   // The number of partitions.
-  optional int32 partition_count = 3 [(buf.validate.field).int32.gte = 1];
+  optional int32 partition_count = 4 [(buf.validate.field).int32.gte = 1];
 }
 
 message UpdateTopicResponse {
@@ -184,8 +190,10 @@ message UpdateTopicsRequest {
   message Value {
     // The reference to the Topic, either an ID or a name.
     TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+    // The replication factor.
+    optional int32 replication_factor = 2 [(buf.validate.field).int32.gte = 1];
     // The number of partitions.
-    optional int32 partition_count = 2 [(buf.validate.field).int32.gte = 1];
+    optional int32 partition_count = 3 [(buf.validate.field).int32.gte = 1];
   }
 
   // The ID of the Cluster the Topics belong to.
