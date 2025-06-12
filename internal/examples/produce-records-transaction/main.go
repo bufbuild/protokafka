@@ -46,18 +46,14 @@ func run(ctx context.Context) error {
 		connect.NewRequest(
 			&kafkav1beta1.ProduceRecordRequest{
 				TopicRef: &kafkav1beta1.TopicRef{
-					Value: &kafkav1beta1.TopicRef_Name{
-						Name: "topic-1",
-					},
+					Name: "topic-1",
 				},
 				Record: &kafkav1beta1.Record{
 					Key:   []byte("key-1"),
 					Value: []byte("value-1"),
 				},
 				PartitionNumber: proto.Int32(0),
-				Safety: &kafkav1beta1.ProduceRecordRequest_TransactionId{
-					TransactionId: transactionID,
-				},
+				TransactionId:   transactionID,
 			},
 		),
 	); err != nil {
@@ -68,18 +64,14 @@ func run(ctx context.Context) error {
 		connect.NewRequest(
 			&kafkav1beta1.ProduceRecordRequest{
 				TopicRef: &kafkav1beta1.TopicRef{
-					Value: &kafkav1beta1.TopicRef_Name{
-						Name: "topic-1",
-					},
+					Name: "topic-1",
 				},
 				Record: &kafkav1beta1.Record{
 					Key:   []byte("key-2"),
 					Value: []byte("value-2"),
 				},
 				PartitionNumber: proto.Int32(1),
-				Safety: &kafkav1beta1.ProduceRecordRequest_TransactionId{
-					TransactionId: transactionID,
-				},
+				TransactionId:   transactionID,
 			},
 		),
 	); err != nil {

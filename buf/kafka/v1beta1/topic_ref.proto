@@ -16,16 +16,19 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 // KIP-516 to provide a consistent reference to a Topic, so that if a Topic with
 // the same name was deleted and re-created, the Topic would have different IDs.
 message TopicRef {
-  // The reference to the Topic, either an ID or a name.
-  oneof value {
-    option (buf.validate.oneof).required = true;
-    // The ID of the Topic.
-    string id = 1 [(buf.validate.field).string.uuid = true];
-    // The name of the Topic.
-    string name = 2 [
-      (buf.validate.field).string.min_len = 1,
-      (buf.validate.field).string.max_len = 249,
-      (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
-    ];
-  }
+  option (buf.validate.message).oneof = {
+    fields: [
+      "id",
+      "name"
+    ]
+    required: true
+  };
+  // The ID of the Topic.
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  // The name of the Topic.
+  string name = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 249,
+    (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
+  ];
 }

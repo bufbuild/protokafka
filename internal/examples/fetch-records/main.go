@@ -121,9 +121,7 @@ func run(ctx context.Context) error {
 				updateValues = append(updateValues, &kafkav1beta1.UpdateGroupOffsetsRequest_Value{
 					GroupId: "group-1",
 					TopicRef: &kafkav1beta1.TopicRef{
-						Value: &kafkav1beta1.TopicRef_Id{
-							Id: topicID,
-						},
+						Id: topicID,
 					},
 					PartitionNumber: partitionNumber,
 					Offset:          nextOffset,

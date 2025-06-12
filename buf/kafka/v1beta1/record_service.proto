@@ -89,7 +89,6 @@ message ProduceRecordRequest {
     message: "partition_number must be present if idempotent_id or transaction_id is present"
     expression: "!(has(this.idempotent_id) || has(this.transaction_id)) || has(this.partition_number)"
   };
-
   // The ID of the Cluster.
   string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
@@ -103,17 +102,19 @@ message ProduceRecordRequest {
   optional int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
   // The Record to produce.
   Record record = 4 [(buf.validate.field).required = true];
-  // An idempotent or transaction ID to use to guarantee idempotency and/or atomicity.
-  //
   // Optional. This is only required if idempotency and/or atomicity are required.
-  oneof safety {
-    // The idempotent ID created via CreateIdempotent.
-    string idempotent_id = 6;
-    // The transaction ID create via BeginTransaction.
-    //
-    // If the transaction ID has been ended, an error will be returned.
-    string transaction_id = 7;
-  }
+  option (buf.validate.message).oneof = {
+    fields: [
+      "idempotent_id",
+      "transaction_id"
+    ]
+  };
+  // The idempotent ID created via CreateIdempotent.
+  string idempotent_id = 6;
+  // The transaction ID create via BeginTransaction.
+  //
+  // If the transaction ID has been ended, an error will be returned.
+  string transaction_id = 7;
   // The sequence number for the Record in the current idempotent session or transaction.
   //
   // This must be present if idempotent_id or transaction_id is present, however note
@@ -159,17 +160,19 @@ message ProduceRecordsRequest {
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
-  // An idempotent or transaction ID to use to guarantee idempotency and/or atomicity.
-  //
   // Optional. This is only required if idempotency and/or atomicity are required.
-  oneof safety {
-    // The idempotent ID created via CreateIdempotent.
-    string idempotent_id = 6;
-    // The transaction ID create via BeginTransaction.
-    //
-    // If the transaction ID has been ended, an error will be returned.
-    string transaction_id = 7;
-  }
+  option (buf.validate.message).oneof = {
+    fields: [
+      "idempotent_id",
+      "transaction_id"
+    ]
+  };
+  // The idempotent ID created via CreateIdempotent.
+  string idempotent_id = 6;
+  // The transaction ID create via BeginTransaction.
+  //
+  // If the transaction ID has been ended, an error will be returned.
+  string transaction_id = 7;
 }
 
 message ProduceRecordsResponse {

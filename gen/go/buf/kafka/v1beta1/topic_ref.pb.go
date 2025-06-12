@@ -33,13 +33,10 @@ const (
 // the same name was deleted and re-created, the Topic would have different IDs.
 type TopicRef struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The reference to the Topic, either an ID or a name.
-	//
-	// Types that are valid to be assigned to Value:
-	//
-	//	*TopicRef_Id
-	//	*TopicRef_Name
-	Value         isTopicRef_Value `protobuf_oneof:"value"`
+	// The ID of the Topic.
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// The name of the Topic.
+	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -74,58 +71,30 @@ func (*TopicRef) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_ref_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *TopicRef) GetValue() isTopicRef_Value {
-	if x != nil {
-		return x.Value
-	}
-	return nil
-}
-
 func (x *TopicRef) GetId() string {
 	if x != nil {
-		if x, ok := x.Value.(*TopicRef_Id); ok {
-			return x.Id
-		}
+		return x.Id
 	}
 	return ""
 }
 
 func (x *TopicRef) GetName() string {
 	if x != nil {
-		if x, ok := x.Value.(*TopicRef_Name); ok {
-			return x.Name
-		}
+		return x.Name
 	}
 	return ""
 }
-
-type isTopicRef_Value interface {
-	isTopicRef_Value()
-}
-
-type TopicRef_Id struct {
-	// The ID of the Topic.
-	Id string `protobuf:"bytes,1,opt,name=id,proto3,oneof"`
-}
-
-type TopicRef_Name struct {
-	// The name of the Topic.
-	Name string `protobuf:"bytes,2,opt,name=name,proto3,oneof"`
-}
-
-func (*TopicRef_Id) isTopicRef_Value() {}
-
-func (*TopicRef_Name) isTopicRef_Value() {}
 
 var File_buf_kafka_v1beta1_topic_ref_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_topic_ref_proto_rawDesc = "" +
 	"\n" +
-	"!buf/kafka/v1beta1/topic_ref.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"k\n" +
-	"\bTopicRef\x12\x1a\n" +
-	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x02id\x123\n" +
-	"\x04name\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$H\x00R\x04nameB\x0e\n" +
-	"\x05value\x12\x05\xbaH\x02\b\x01B\xd2\x01\n" +
+	"!buf/kafka/v1beta1/topic_ref.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"j\n" +
+	"\bTopicRef\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x121\n" +
+	"\x04name\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\x04name:\x11\xbaH\x0e\"\f\n" +
+	"\x02id\n" +
+	"\x04name\x10\x01B\xd2\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\rTopicRefProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 
 var (
@@ -156,10 +125,6 @@ func init() { file_buf_kafka_v1beta1_topic_ref_proto_init() }
 func file_buf_kafka_v1beta1_topic_ref_proto_init() {
 	if File_buf_kafka_v1beta1_topic_ref_proto != nil {
 		return
-	}
-	file_buf_kafka_v1beta1_topic_ref_proto_msgTypes[0].OneofWrappers = []any{
-		(*TopicRef_Id)(nil),
-		(*TopicRef_Name)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
