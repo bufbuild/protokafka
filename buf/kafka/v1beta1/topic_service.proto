@@ -122,7 +122,7 @@ message CreateTopicRequest {
 
 message CreateTopicResponse {
   // The created Topic.
-  Topic topics = 1 [(buf.validate.field).required = true];
+  Topic topic = 1 [(buf.validate.field).required = true];
 }
 
 message CreateTopicsRequest {
