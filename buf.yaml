@@ -1,7 +1,7 @@
 version: v2
 name: buf.build/bufbuild/protokafka
 deps:
-  - buf.build/bufbuild/protovalidate:v1.0.0-rc.2
+  - buf.build/bufbuild/protovalidate
 lint:
   use:
     - STANDARD
