@@ -422,7 +422,7 @@ func (x *CreateTopicRequest) GetPartitionCount() int32 {
 type CreateTopicResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The created Topic.
-	Topics        *Topic `protobuf:"bytes,1,opt,name=topics,proto3" json:"topics,omitempty"`
+	Topic         *Topic `protobuf:"bytes,1,opt,name=topic,proto3" json:"topic,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -457,9 +457,9 @@ func (*CreateTopicResponse) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *CreateTopicResponse) GetTopics() *Topic {
+func (x *CreateTopicResponse) GetTopic() *Topic {
 	if x != nil {
-		return x.Topics
+		return x.Topic
 	}
 	return nil
 }
@@ -1094,9 +1094,9 @@ const file_buf_kafka_v1beta1_topic_service_proto_rawDesc = "" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12<\n" +
 	"\n" +
 	"topic_name\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x120\n" +
-	"\x0fpartition_count\x18\b \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"O\n" +
-	"\x13CreateTopicResponse\x128\n" +
-	"\x06topics\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x06topics\"\x80\x02\n" +
+	"\x0fpartition_count\x18\b \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"M\n" +
+	"\x13CreateTopicResponse\x126\n" +
+	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\x80\x02\n" +
 	"\x13CreateTopicsRequest\x12\x1d\n" +
 	"\n" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12Q\n" +
@@ -1193,7 +1193,7 @@ var file_buf_kafka_v1beta1_topic_service_proto_depIdxs = []int32{
 	20, // 2: buf.kafka.v1beta1.GetTopicsRequest.topic_refs:type_name -> buf.kafka.v1beta1.TopicRef
 	21, // 3: buf.kafka.v1beta1.GetTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
 	21, // 4: buf.kafka.v1beta1.ListTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
-	21, // 5: buf.kafka.v1beta1.CreateTopicResponse.topics:type_name -> buf.kafka.v1beta1.Topic
+	21, // 5: buf.kafka.v1beta1.CreateTopicResponse.topic:type_name -> buf.kafka.v1beta1.Topic
 	18, // 6: buf.kafka.v1beta1.CreateTopicsRequest.values:type_name -> buf.kafka.v1beta1.CreateTopicsRequest.Value
 	21, // 7: buf.kafka.v1beta1.CreateTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
 	20, // 8: buf.kafka.v1beta1.UpdateTopicRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
