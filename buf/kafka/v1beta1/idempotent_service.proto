@@ -27,6 +27,6 @@ message CreateIdempotentResponse {
   // The resulting idempotent ID.
   //
   // The ID is purposefully opaque, and users should not rely on its shape. In typical
-  // implementations, this string will likely represent a Kakfa producer ID and producer epoch.
+  // implementations, this string will likely represent a Kafka producer ID and producer epoch.
   string idempotent_id = 1 [(buf.validate.field).required = true];
 }

@@ -40,7 +40,7 @@ type BeginGroupSessionRequest struct {
 	ClientId string `protobuf:"bytes,3,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
 	// The instance ID.
 	//
-	// This is a caller-provided identifer to maintain assignments across multiple
+	// This is a caller-provided identifier to maintain assignments across multiple
 	// group sessions. Most users will never need to worry about this.
 	InstanceId string `protobuf:"bytes,4,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
 	// The previous session ID, if any.
@@ -164,7 +164,7 @@ type BeginGroupSessionResponse struct {
 	// The new session ID.
 	//
 	// The transaction is purposefully opaque, and users should not rely on its shape. In typical
-	// implementations, this string will likely represent a Kakfa group ID, member ID,
+	// implementations, this string will likely represent a Kafka group ID, member ID,
 	// and generation.
 	GroupSessionId string `protobuf:"bytes,1,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// How long until timing the session out if there is no heartbeat.
@@ -414,7 +414,7 @@ type StreamGroupSessionRequest struct {
 	ClientId string `protobuf:"bytes,3,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
 	// The instance ID.
 	//
-	// This is a caller-provided identifer to maintain assignments across multiple
+	// This is a caller-provided identifier to maintain assignments across multiple
 	// group sessions. Most users will never need to worry about this.
 	InstanceId string `protobuf:"bytes,4,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
 	// The previous session ID, if any.
@@ -538,7 +538,7 @@ type StreamGroupSessionResponse struct {
 	// The new session ID.
 	//
 	// The transaction is purposefully opaque, and users should not rely on its shape. In typical
-	// implementations, this string will likely represent a Kakfa group ID, member ID,
+	// implementations, this string will likely represent a Kafka group ID, member ID,
 	// and generation.
 	GroupSessionId string `protobuf:"bytes,1,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// How long until timing the session out if there is no heartbeat.

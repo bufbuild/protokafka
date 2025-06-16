@@ -48,7 +48,7 @@ message ListACLsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster tha ACL belongs to.
+  // The ID of the Cluster the ACL belongs to.
   //
   // This is the only required parameter.
   string cluster_id = 3;

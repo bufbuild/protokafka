@@ -72,8 +72,8 @@ type GroupSessionServiceClient interface {
 	// the stream stays open, and end the session either when the client closes the
 	// stream, or the client is fenced.
 	//
-	// The server stram will only send a single response at startup. This response will
-	// contain the sessiobb ID.
+	// The server stream will only send a single response at startup. This response will
+	// contain the session ID.
 	//
 	// This simplifies session logic for most clients. A client does not need to worry about
 	// heartbeating or ending a session.
@@ -168,8 +168,8 @@ type GroupSessionServiceHandler interface {
 	// the stream stays open, and end the session either when the client closes the
 	// stream, or the client is fenced.
 	//
-	// The server stram will only send a single response at startup. This response will
-	// contain the sessiobb ID.
+	// The server stream will only send a single response at startup. This response will
+	// contain the session ID.
 	//
 	// This simplifies session logic for most clients. A client does not need to worry about
 	// heartbeating or ending a session.
