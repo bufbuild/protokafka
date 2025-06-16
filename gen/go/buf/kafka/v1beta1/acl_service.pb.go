@@ -36,7 +36,7 @@ type ListACLsRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster tha ACL belongs to.
+	// The ID of the Cluster the ACL belongs to.
 	//
 	// This is the only required parameter.
 	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`

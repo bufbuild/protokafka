@@ -76,7 +76,7 @@ type CreateIdempotentResponse struct {
 	// The resulting idempotent ID.
 	//
 	// The ID is purposefully opaque, and users should not rely on its shape. In typical
-	// implementations, this string will likely represent a Kakfa producer ID and producer epoch.
+	// implementations, this string will likely represent a Kafka producer ID and producer epoch.
 	IdempotentId  string `protobuf:"bytes,1,opt,name=idempotent_id,json=idempotentId,proto3" json:"idempotent_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
