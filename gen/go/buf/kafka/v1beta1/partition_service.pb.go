@@ -92,7 +92,7 @@ func (x *GetPartitionRequest) GetPartitionNumber() int32 {
 type GetPartitionResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The retrieved Partition.
-	Partitions    *Partition `protobuf:"bytes,1,opt,name=partitions,proto3" json:"partitions,omitempty"`
+	Partition     *Partition `protobuf:"bytes,1,opt,name=partition,proto3" json:"partition,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -127,9 +127,9 @@ func (*GetPartitionResponse) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GetPartitionResponse) GetPartitions() *Partition {
+func (x *GetPartitionResponse) GetPartition() *Partition {
 	if x != nil {
-		return x.Partitions
+		return x.Partition
 	}
 	return nil
 }
@@ -429,11 +429,9 @@ const file_buf_kafka_v1beta1_partition_service_proto_rawDesc = "" +
 	"\n" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
 	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x126\n" +
-	"\x10partition_number\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\"\\\n" +
-	"\x14GetPartitionResponse\x12D\n" +
-	"\n" +
-	"partitions\x18\x01 \x01(\v2\x1c.buf.kafka.v1beta1.PartitionB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"partitions\"\x8d\x02\n" +
+	"\x10partition_number\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\"Z\n" +
+	"\x14GetPartitionResponse\x12B\n" +
+	"\tpartition\x18\x01 \x01(\v2\x1c.buf.kafka.v1beta1.PartitionB\x06\xbaH\x03\xc8\x01\x01R\tpartition\"\x8d\x02\n" +
 	"\x14GetPartitionsRequest\x12R\n" +
 	"\x06values\x18\x01 \x03(\v2-.buf.kafka.v1beta1.GetPartitionsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xa0\x01\n" +
 	"\x05Value\x12\x1d\n" +
@@ -489,7 +487,7 @@ var file_buf_kafka_v1beta1_partition_service_proto_goTypes = []any{
 }
 var file_buf_kafka_v1beta1_partition_service_proto_depIdxs = []int32{
 	7,  // 0: buf.kafka.v1beta1.GetPartitionRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	8,  // 1: buf.kafka.v1beta1.GetPartitionResponse.partitions:type_name -> buf.kafka.v1beta1.Partition
+	8,  // 1: buf.kafka.v1beta1.GetPartitionResponse.partition:type_name -> buf.kafka.v1beta1.Partition
 	6,  // 2: buf.kafka.v1beta1.GetPartitionsRequest.values:type_name -> buf.kafka.v1beta1.GetPartitionsRequest.Value
 	8,  // 3: buf.kafka.v1beta1.GetPartitionsResponse.partitions:type_name -> buf.kafka.v1beta1.Partition
 	7,  // 4: buf.kafka.v1beta1.ListPartitionsRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
