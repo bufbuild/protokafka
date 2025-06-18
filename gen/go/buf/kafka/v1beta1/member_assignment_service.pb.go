@@ -101,9 +101,9 @@ func (x *GetMemberAssignmentRequest) GetTopicRef() *TopicRef {
 type GetMemberAssignmentResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The MemberAssignment.
-	MemberAssignments *MemberAssignment `protobuf:"bytes,1,opt,name=member_assignments,json=memberAssignments,proto3" json:"member_assignments,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	MemberAssignment *MemberAssignment `protobuf:"bytes,1,opt,name=member_assignment,json=memberAssignment,proto3" json:"member_assignment,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *GetMemberAssignmentResponse) Reset() {
@@ -136,9 +136,9 @@ func (*GetMemberAssignmentResponse) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_member_assignment_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GetMemberAssignmentResponse) GetMemberAssignments() *MemberAssignment {
+func (x *GetMemberAssignmentResponse) GetMemberAssignment() *MemberAssignment {
 	if x != nil {
-		return x.MemberAssignments
+		return x.MemberAssignment
 	}
 	return nil
 }
@@ -579,9 +579,9 @@ const file_buf_kafka_v1beta1_member_assignment_service_proto_rawDesc = "" +
 	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
 	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
 	"\tmember_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12@\n" +
-	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"y\n" +
-	"\x1bGetMemberAssignmentResponse\x12Z\n" +
-	"\x12member_assignments\x18\x01 \x01(\v2#.buf.kafka.v1beta1.MemberAssignmentB\x06\xbaH\x03\xc8\x01\x01R\x11memberAssignments\"\xcd\x01\n" +
+	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"w\n" +
+	"\x1bGetMemberAssignmentResponse\x12X\n" +
+	"\x11member_assignment\x18\x01 \x01(\v2#.buf.kafka.v1beta1.MemberAssignmentB\x06\xbaH\x03\xc8\x01\x01R\x10memberAssignment\"\xcd\x01\n" +
 	"\x1cListMemberAssignmentsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
@@ -647,7 +647,7 @@ var file_buf_kafka_v1beta1_member_assignment_service_proto_goTypes = []any{
 }
 var file_buf_kafka_v1beta1_member_assignment_service_proto_depIdxs = []int32{
 	9,  // 0: buf.kafka.v1beta1.GetMemberAssignmentRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	10, // 1: buf.kafka.v1beta1.GetMemberAssignmentResponse.member_assignments:type_name -> buf.kafka.v1beta1.MemberAssignment
+	10, // 1: buf.kafka.v1beta1.GetMemberAssignmentResponse.member_assignment:type_name -> buf.kafka.v1beta1.MemberAssignment
 	10, // 2: buf.kafka.v1beta1.ListMemberAssignmentsResponse.member_assignments:type_name -> buf.kafka.v1beta1.MemberAssignment
 	8,  // 3: buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.values:type_name -> buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.Value
 	9,  // 4: buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.Value.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
