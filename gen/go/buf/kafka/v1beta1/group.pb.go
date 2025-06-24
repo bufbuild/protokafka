@@ -34,18 +34,16 @@ type Group struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The ID of the Group.
 	//
-	// Unique within a given Cluster.
+	// Unique within a given cluster.
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The classpath of the partition assignor.
-	PartitionAssignor string `protobuf:"bytes,3,opt,name=partition_assignor,json=partitionAssignor,proto3" json:"partition_assignor,omitempty"`
+	PartitionAssignor string `protobuf:"bytes,2,opt,name=partition_assignor,json=partitionAssignor,proto3" json:"partition_assignor,omitempty"`
 	// The group state.
-	GroupState GroupState `protobuf:"varint,4,opt,name=group_state,json=groupState,proto3,enum=buf.kafka.v1beta1.GroupState" json:"group_state,omitempty"`
+	GroupState GroupState `protobuf:"varint,3,opt,name=group_state,json=groupState,proto3,enum=buf.kafka.v1beta1.GroupState" json:"group_state,omitempty"`
 	// The group type.
-	GroupType GroupType `protobuf:"varint,5,opt,name=group_type,json=groupType,proto3,enum=buf.kafka.v1beta1.GroupType" json:"group_type,omitempty"`
+	GroupType GroupType `protobuf:"varint,4,opt,name=group_type,json=groupType,proto3,enum=buf.kafka.v1beta1.GroupType" json:"group_type,omitempty"`
 	// The ID of the coordinator Broker.
-	CoordinatorBrokerId int32 `protobuf:"varint,6,opt,name=coordinator_broker_id,json=coordinatorBrokerId,proto3" json:"coordinator_broker_id,omitempty"`
+	CoordinatorBrokerId int32 `protobuf:"varint,5,opt,name=coordinator_broker_id,json=coordinatorBrokerId,proto3" json:"coordinator_broker_id,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -87,13 +85,6 @@ func (x *Group) GetId() string {
 	return ""
 }
 
-func (x *Group) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
-}
-
 func (x *Group) GetPartitionAssignor() string {
 	if x != nil {
 		return x.PartitionAssignor
@@ -126,17 +117,15 @@ var File_buf_kafka_v1beta1_group_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_group_proto_rawDesc = "" +
 	"\n" +
-	"\x1dbuf/kafka/v1beta1/group.proto\x12\x11buf.kafka.v1beta1\x1a#buf/kafka/v1beta1/group_state.proto\x1a\"buf/kafka/v1beta1/group_type.proto\x1a\x1bbuf/validate/validate.proto\"\xb2\x03\n" +
+	"\x1dbuf/kafka/v1beta1/group.proto\x12\x11buf.kafka.v1beta1\x1a#buf/kafka/v1beta1/group_state.proto\x1a\"buf/kafka/v1beta1/group_type.proto\x1a\x1bbuf/validate/validate.proto\"\x93\x03\n" +
 	"\x05Group\x12\x16\n" +
-	"\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x02 \x01(\tR\tclusterId\x12\x9d\x01\n" +
-	"\x12partition_assignor\x18\x03 \x01(\tBn\xbaHk\xc8\x01\x01rf2-^[a-zA-Z_$]([a-zA-Z0-9_$]*\\.)*[a-zA-Z0-9_$]*$\x92\x024org.apache.kafka.clients.consumer.RoundRobinAssignorR\x11partitionAssignor\x12K\n" +
-	"\vgroup_state\x18\x04 \x01(\x0e2\x1d.buf.kafka.v1beta1.GroupStateB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
+	"\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id\x12\x9d\x01\n" +
+	"\x12partition_assignor\x18\x02 \x01(\tBn\xbaHk\xc8\x01\x01rf2-^[a-zA-Z_$]([a-zA-Z0-9_$]*\\.)*[a-zA-Z0-9_$]*$\x92\x024org.apache.kafka.clients.consumer.RoundRobinAssignorR\x11partitionAssignor\x12K\n" +
+	"\vgroup_state\x18\x03 \x01(\x0e2\x1d.buf.kafka.v1beta1.GroupStateB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
 	"groupState\x12H\n" +
 	"\n" +
-	"group_type\x18\x05 \x01(\x0e2\x1c.buf.kafka.v1beta1.GroupTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\tgroupType\x12;\n" +
-	"\x15coordinator_broker_id\x18\x06 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x13coordinatorBrokerIdB\xcf\x01\n" +
+	"group_type\x18\x04 \x01(\x0e2\x1c.buf.kafka.v1beta1.GroupTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\tgroupType\x12;\n" +
+	"\x15coordinator_broker_id\x18\x05 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x13coordinatorBrokerIdB\xcf\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\n" +
 	"GroupProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 

@@ -48,28 +48,24 @@ message ListACLsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster the ACL belongs to.
-  //
-  // This is the only required parameter.
-  string cluster_id = 3;
   // The ACL resource type to limit to.
-  ResourceType resource_type = 4 [(buf.validate.field).enum.defined_only = true];
+  ResourceType resource_type = 3 [(buf.validate.field).enum.defined_only = true];
   // The ACL resource name to limit to.
   //
   // Note that empty is different than "*". If this is the empty string, all resources
   // that match other search terms will be listed. If this is "*", the "*" ACL entry
   // for the resource name "*" will be listed.
-  string resource_name = 5;
+  string resource_name = 4;
   // The ACL pattern type to limit to.
-  PatternType pattern_type = 6 [(buf.validate.field).enum.defined_only = true];
+  PatternType pattern_type = 5 [(buf.validate.field).enum.defined_only = true];
   // The ACL principal to limit to.
-  string principal = 7;
+  string principal = 6;
   // The ACL host to limit to.
   //
   // Note that empty is different than "*". If this is the empty string, all resources
   // that match other search terms will be listed. If this is "*", the "*" ACL entry
   // for the host "*" will be listed.
-  string host = 8 [
+  string host = 7 [
     (buf.validate.field).cel = {
       id: "buf.kafka.admin.v1beta1.ListACLsRequest.host"
       expression: "this == '' || this == '*' || this.isHostname()"
@@ -80,9 +76,9 @@ message ListACLsRequest {
     (buf.validate.field).string.example = "acme.com"
   ];
   // The ACL operation to limit to.
-  ACLOperation operation = 9 [(buf.validate.field).enum.defined_only = true];
+  ACLOperation operation = 8 [(buf.validate.field).enum.defined_only = true];
   // The ACL permission to limit to.
-  ACLPermission permission = 10 [(buf.validate.field).enum.defined_only = true];
+  ACLPermission permission = 9 [(buf.validate.field).enum.defined_only = true];
 }
 
 message ListACLsResponse {
@@ -95,25 +91,23 @@ message ListACLsResponse {
 }
 
 message CreateACLRequest {
-  // The ID of the Cluster the ACL belongs to.
-  string cluster_id = 1;
   // The ACL resource type.
-  ResourceType resource_type = 2 [
+  ResourceType resource_type = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // The ACL resource name, or "*" for all resources of the given type.
-  string resource_name = 3 [(buf.validate.field).required = true];
+  string resource_name = 2 [(buf.validate.field).required = true];
   // The ACL pattern type.
-  PatternType pattern_type = 4 [
+  PatternType pattern_type = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true,
     (buf.validate.field).enum.not_in = 2 // PATTERN_TYPE_MATCH
   ];
   // The ACL principal.
-  string principal = 5 [(buf.validate.field).required = true];
+  string principal = 4 [(buf.validate.field).required = true];
   // The ACL host, or "*" for all hosts.
-  string host = 6 [
+  string host = 5 [
     (buf.validate.field).cel = {
       id: "buf.kafka.admin.v1beta1.CreateACLRequest.host"
       expression: "this == '*' || this.isHostname()"
@@ -123,12 +117,12 @@ message CreateACLRequest {
     (buf.validate.field).string.example = "acme.com"
   ];
   // The ACL operation.
-  ACLOperation operation = 7 [
+  ACLOperation operation = 6 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // The ACL permission.
-  ACLPermission permission = 8 [
+  ACLPermission permission = 7 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
@@ -179,10 +173,8 @@ message CreateACLsRequest {
     ];
   }
 
-  // The ID of the Cluster the ACLs belong to.
-  string cluster_id = 1;
   // The ACLs to create.
-  repeated Value values = 2 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
@@ -197,10 +189,8 @@ message CreateACLsResponse {
 }
 
 message DeleteACLRequest {
-  // The ID of the Cluster the ACL belongs to.
-  string cluster_id = 1;
   // The ACL resource type to limit to.
-  ResourceType resource_type = 2 [
+  ResourceType resource_type = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
@@ -209,20 +199,20 @@ message DeleteACLRequest {
   // Note that empty is different than "*". If this is the empty string, all resources
   // of the given ResourceType will be deleted. If this is "*", the "*" ACL entry
   // for the given ResourceType will be deleted.
-  string resource_name = 3;
+  string resource_name = 2;
   // The ACL pattern type to limit to.
-  PatternType pattern_type = 4 [
+  PatternType pattern_type = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // The ACL principal to limit to.
-  string principal = 5;
+  string principal = 4;
   // The ACL host to limit to.
   //
   // Note that empty is different than "*". If this is the empty string, all resources
   // that match other search terms will be deleted. If this is "*", the "*" ACL entry
   // for the host "*" will be deleted.
-  string host = 6 [
+  string host = 5 [
     (buf.validate.field).cel = {
       id: "buf.kafka.admin.v1beta1.DeleteACLRequest.host"
       expression: "this == '' || this == '*' || this.isHostname()"
@@ -233,12 +223,12 @@ message DeleteACLRequest {
     (buf.validate.field).string.example = "acme.com"
   ];
   // The ACL operation to limit to.
-  ACLOperation operation = 7 [
+  ACLOperation operation = 6 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // The ACL permission to limit to.
-  ACLPermission permission = 8 [
+  ACLPermission permission = 7 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
@@ -294,10 +284,8 @@ message DeleteACLsRequest {
     ];
   }
 
-  // The ID of the Cluster the ACLs belong to.
-  string cluster_id = 1;
   // The ACLs to delete.
-  repeated Value values = 2 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];

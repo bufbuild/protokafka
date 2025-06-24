@@ -28,14 +28,12 @@ const (
 
 type GetGroupOffsetRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The partition number.
-	PartitionNumber int32 `protobuf:"varint,4,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -68,13 +66,6 @@ func (x *GetGroupOffsetRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetGroupOffsetRequest.ProtoReflect.Descriptor instead.
 func (*GetGroupOffsetRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_offset_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *GetGroupOffsetRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetGroupOffsetRequest) GetGroupId() string {
@@ -243,14 +234,12 @@ type ListGroupOffsetsRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group.
-	GroupId string `protobuf:"bytes,4,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,3,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
 	//
 	// If empty, offsets for all topics are returned.
-	TopicRef      *TopicRef `protobuf:"bytes,5,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      *TopicRef `protobuf:"bytes,4,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -295,13 +284,6 @@ func (x *ListGroupOffsetsRequest) GetPageSize() uint32 {
 func (x *ListGroupOffsetsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListGroupOffsetsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -378,22 +360,20 @@ func (x *ListGroupOffsetsResponse) GetGroupOffsets() []*GroupOffset {
 
 type UpdateGroupOffsetRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the offset.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group that contains the offset.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The ID of the Partition that contains the offset.
-	PartitionNumber int32 `protobuf:"varint,4,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	// The offset.
-	Offset int64 `protobuf:"varint,5,opt,name=offset,proto3" json:"offset,omitempty"`
+	Offset int64 `protobuf:"varint,4,opt,name=offset,proto3" json:"offset,omitempty"`
 	// An optional Member session ID. If this is present, the GroupOffsets
 	// will only be updated if the session is still valid.
-	GroupSessionId string `protobuf:"bytes,6,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	GroupSessionId string `protobuf:"bytes,5,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// An optional transaction ID. If this is present, the GroupOffsets
 	// we be updated as part of this transaction.
-	TransactionId string `protobuf:"bytes,7,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	TransactionId string `protobuf:"bytes,6,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -426,13 +406,6 @@ func (x *UpdateGroupOffsetRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpdateGroupOffsetRequest.ProtoReflect.Descriptor instead.
 func (*UpdateGroupOffsetRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_offset_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *UpdateGroupOffsetRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *UpdateGroupOffsetRequest) GetGroupId() string {
@@ -524,10 +497,8 @@ func (x *UpdateGroupOffsetResponse) GetGroupOffset() *GroupOffset {
 
 type UpdateGroupOffsetsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Groups.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The GroupOffsets to update.
-	Values        []*UpdateGroupOffsetsRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*UpdateGroupOffsetsRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -560,13 +531,6 @@ func (x *UpdateGroupOffsetsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpdateGroupOffsetsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateGroupOffsetsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_offset_service_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *UpdateGroupOffsetsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *UpdateGroupOffsetsRequest) GetValues() []*UpdateGroupOffsetsRequest_Value {
@@ -623,16 +587,14 @@ func (x *UpdateGroupOffsetsResponse) GetGroupOffsets() []*GroupOffset {
 
 type DeleteGroupOffsetRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The partition IDs to limit to.
 	//
 	// If empty, offsets for all partitions are deleted.
-	PartitionNumbers []int32 `protobuf:"varint,4,rep,packed,name=partition_numbers,json=partitionNumbers,proto3" json:"partition_numbers,omitempty"`
+	PartitionNumbers []int32 `protobuf:"varint,3,rep,packed,name=partition_numbers,json=partitionNumbers,proto3" json:"partition_numbers,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -665,13 +627,6 @@ func (x *DeleteGroupOffsetRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteGroupOffsetRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGroupOffsetRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_offset_service_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *DeleteGroupOffsetRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *DeleteGroupOffsetRequest) GetGroupId() string {
@@ -733,10 +688,8 @@ func (*DeleteGroupOffsetResponse) Descriptor() ([]byte, []int) {
 
 type DeleteGroupOffsetsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Groups.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The GroupOffsets to delete.
-	Values        []*DeleteGroupOffsetsRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*DeleteGroupOffsetsRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -769,13 +722,6 @@ func (x *DeleteGroupOffsetsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteGroupOffsetsRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGroupOffsetsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_offset_service_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *DeleteGroupOffsetsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *DeleteGroupOffsetsRequest) GetValues() []*DeleteGroupOffsetsRequest_Value {
@@ -824,14 +770,12 @@ func (*DeleteGroupOffsetsResponse) Descriptor() ([]byte, []int) {
 // A GroupOffset to retrieve.
 type GetGroupOffsetsRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The partition id.
-	PartitionNumber int32 `protobuf:"varint,4,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -864,13 +808,6 @@ func (x *GetGroupOffsetsRequest_Value) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetGroupOffsetsRequest_Value.ProtoReflect.Descriptor instead.
 func (*GetGroupOffsetsRequest_Value) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_offset_service_proto_rawDescGZIP(), []int{2, 0}
-}
-
-func (x *GetGroupOffsetsRequest_Value) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetGroupOffsetsRequest_Value) GetGroupId() string {
@@ -993,11 +930,11 @@ type DeleteGroupOffsetsRequest_Value struct {
 	// The ID of the Group.
 	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,4,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The partition IDs to limit to.
 	//
 	// If empty, offsets for all partitions are deleted.
-	PartitionNumbers []int32 `protobuf:"varint,3,rep,packed,name=partition_numbers,json=partitionNumbers,proto3" json:"partition_numbers,omitempty"`
+	PartitionNumbers []int32 `protobuf:"varint,2,rep,packed,name=partition_numbers,json=partitionNumbers,proto3" json:"partition_numbers,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1057,51 +994,41 @@ var File_buf_kafka_v1beta1_group_offset_service_proto protoreflect.FileDescripto
 
 const file_buf_kafka_v1beta1_group_offset_service_proto_rawDesc = "" +
 	"\n" +
-	",buf/kafka/v1beta1/group_offset_service.proto\x12\x11buf.kafka.v1beta1\x1a$buf/kafka/v1beta1/group_offset.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xcf\x01\n" +
-	"\x15GetGroupOffsetRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
-	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
-	"\x10partition_number\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"c\n" +
+	",buf/kafka/v1beta1/group_offset_service.proto\x12\x11buf.kafka.v1beta1\x1a$buf/kafka/v1beta1/group_offset.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xb0\x01\n" +
+	"\x15GetGroupOffsetRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
+	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
+	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"c\n" +
 	"\x16GetGroupOffsetResponse\x12I\n" +
-	"\fgroup_offset\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\x06\xbaH\x03\xc8\x01\x01R\vgroupOffset\"\xb0\x02\n" +
+	"\fgroup_offset\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\x06\xbaH\x03\xc8\x01\x01R\vgroupOffset\"\x91\x02\n" +
 	"\x16GetGroupOffsetsRequest\x12T\n" +
-	"\x06values\x18\x01 \x03(\v2/.buf.kafka.v1beta1.GetGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xbf\x01\n" +
-	"\x05Value\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
-	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
-	"\x10partition_number\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"k\n" +
+	"\x06values\x18\x01 \x03(\v2/.buf.kafka.v1beta1.GetGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xa0\x01\n" +
+	"\x05Value\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
+	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
+	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"k\n" +
 	"\x17GetGroupOffsetsResponse\x12P\n" +
-	"\rgroup_offsets\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\fgroupOffsets\"\xe5\x01\n" +
+	"\rgroup_offsets\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\fgroupOffsets\"\xc6\x01\n" +
 	"\x17ListGroupOffsetsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x128\n" +
-	"\ttopic_ref\x18\x05 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefR\btopicRef\"\x9c\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12!\n" +
+	"\bgroup_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x128\n" +
+	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefR\btopicRef\"\x9c\x01\n" +
 	"\x18ListGroupOffsetsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12N\n" +
-	"\rgroup_offsets\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\fgroupOffsets\"\xc8\x02\n" +
-	"\x18UpdateGroupOffsetRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
-	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x126\n" +
-	"\x10partition_number\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
-	"\x06offset\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\x12(\n" +
-	"\x10group_session_id\x18\x06 \x01(\tR\x0egroupSessionId\x12%\n" +
-	"\x0etransaction_id\x18\a \x01(\tR\rtransactionId\"f\n" +
+	"\rgroup_offsets\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\fgroupOffsets\"\xa9\x02\n" +
+	"\x18UpdateGroupOffsetRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
+	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x126\n" +
+	"\x10partition_number\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
+	"\x06offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\x12(\n" +
+	"\x10group_session_id\x18\x05 \x01(\tR\x0egroupSessionId\x12%\n" +
+	"\x0etransaction_id\x18\x06 \x01(\tR\rtransactionId\"f\n" +
 	"\x19UpdateGroupOffsetResponse\x12I\n" +
-	"\fgroup_offset\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\x06\xbaH\x03\xc8\x01\x01R\vgroupOffset\"\xa8\x03\n" +
-	"\x19UpdateGroupOffsetsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12W\n" +
-	"\x06values\x18\x02 \x03(\v22.buf.kafka.v1beta1.UpdateGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x92\x02\n" +
+	"\fgroup_offset\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\x06\xbaH\x03\xc8\x01\x01R\vgroupOffset\"\x89\x03\n" +
+	"\x19UpdateGroupOffsetsRequest\x12W\n" +
+	"\x06values\x18\x01 \x03(\v22.buf.kafka.v1beta1.UpdateGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x92\x02\n" +
 	"\x05Value\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
 	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
@@ -1110,22 +1037,18 @@ const file_buf_kafka_v1beta1_group_offset_service_proto_rawDesc = "" +
 	"\x10group_session_id\x18\x05 \x01(\tR\x0egroupSessionId\x12%\n" +
 	"\x0etransaction_id\x18\x06 \x01(\tR\rtransactionId\"n\n" +
 	"\x1aUpdateGroupOffsetsResponse\x12P\n" +
-	"\rgroup_offsets\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\fgroupOffsets\"\xdc\x01\n" +
-	"\x18DeleteGroupOffsetRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
-	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x12<\n" +
-	"\x11partition_numbers\x18\x04 \x03(\x05B\x0f\xbaH\f\x92\x01\t\x10\xe8\a\"\x04\x1a\x02(\x00R\x10partitionNumbers\"\x1b\n" +
-	"\x19DeleteGroupOffsetResponse\"\xc0\x02\n" +
-	"\x19DeleteGroupOffsetsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12W\n" +
-	"\x06values\x18\x02 \x03(\v22.buf.kafka.v1beta1.DeleteGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xaa\x01\n" +
+	"\rgroup_offsets\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\fgroupOffsets\"\xbd\x01\n" +
+	"\x18DeleteGroupOffsetRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
+	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x12<\n" +
+	"\x11partition_numbers\x18\x03 \x03(\x05B\x0f\xbaH\f\x92\x01\t\x10\xe8\a\"\x04\x1a\x02(\x00R\x10partitionNumbers\"\x1b\n" +
+	"\x19DeleteGroupOffsetResponse\"\xa1\x02\n" +
+	"\x19DeleteGroupOffsetsRequest\x12W\n" +
+	"\x06values\x18\x01 \x03(\v22.buf.kafka.v1beta1.DeleteGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xaa\x01\n" +
 	"\x05Value\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12@\n" +
-	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x12<\n" +
-	"\x11partition_numbers\x18\x03 \x03(\x05B\x0f\xbaH\f\x92\x01\t\x10\xe8\a\"\x04\x1a\x02(\x00R\x10partitionNumbers\"\x1c\n" +
+	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x12<\n" +
+	"\x11partition_numbers\x18\x02 \x03(\x05B\x0f\xbaH\f\x92\x01\t\x10\xe8\a\"\x04\x1a\x02(\x00R\x10partitionNumbers\"\x1c\n" +
 	"\x1aDeleteGroupOffsetsResponse2\xbb\x06\n" +
 	"\x12GroupOffsetService\x12j\n" +
 	"\x0eGetGroupOffset\x12(.buf.kafka.v1beta1.GetGroupOffsetRequest\x1a).buf.kafka.v1beta1.GetGroupOffsetResponse\"\x03\x90\x02\x01\x12m\n" +

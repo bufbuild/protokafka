@@ -48,39 +48,37 @@ message BeginGroupSessionRequest {
     expression: "has(this.topic_refs) || has(this.topic_name_pattern)"
   };
 
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The ID of the Group to join as part of the session.
-  string group_id = 2 [(buf.validate.field).required = true];
+  string group_id = 1 [(buf.validate.field).required = true];
   // The client ID as specified by the caller.
   //
   // As part of the Kafka protocol, every Kafka client specifies a client ID.
   // If not specified, the default value "protokafka" will be used.
-  string client_id = 3;
+  string client_id = 2;
   // The instance ID.
   //
   // This is a caller-provided identifier to maintain assignments across multiple
   // group sessions. Most users will never need to worry about this.
-  string instance_id = 4;
+  string instance_id = 3;
   // The previous session ID, if any.
-  string previous_group_session_id = 5;
+  string previous_group_session_id = 4;
   // The Topics that the Member is subscribing to.
   //
   // Either this must contain a value or topic_pattern must be set (and match a Topic name).
   // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
-  repeated TopicRef topic_refs = 6;
+  repeated TopicRef topic_refs = 5;
   // The RE2 pattern of Topics that the Member is subscribing to.
   //
   // Either this must contain a value (and match a Topic name) or topic_refs must be non-empty.
   // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
-  string topic_name_pattern = 7;
+  string topic_name_pattern = 6;
   // How long until timing the session out if there is no heartbeat.
   //
   // If not specified, this uses the cluster-configured value. Most Kafka implementations default
   // this to 45 seconds.
-  google.protobuf.Duration timeout = 8;
+  google.protobuf.Duration timeout = 7;
   // How long until the coordinator will wait for each member to rejoin.
-  google.protobuf.Duration rebalance_timeout = 9;
+  google.protobuf.Duration rebalance_timeout = 8;
 }
 
 message BeginGroupSessionResponse {
@@ -99,19 +97,15 @@ message BeginGroupSessionResponse {
 }
 
 message HeartbeatGroupSessionRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The session ID.
-  string group_session_id = 2 [(buf.validate.field).required = true];
+  string group_session_id = 1 [(buf.validate.field).required = true];
 }
 
 message HeartbeatGroupSessionResponse {}
 
 message EndGroupSessionRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The session ID.
-  string group_session_id = 2 [(buf.validate.field).required = true];
+  string group_session_id = 1 [(buf.validate.field).required = true];
 }
 
 message EndGroupSessionResponse {}
@@ -123,39 +117,37 @@ message StreamGroupSessionRequest {
     expression: "has(this.topic_refs) || has(this.topic_name_pattern)"
   };
 
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The ID of the Group to join as part of the session.
-  string group_id = 2 [(buf.validate.field).required = true];
+  string group_id = 1 [(buf.validate.field).required = true];
   // The client ID as specified by the caller.
   //
   // As part of the Kafka protocol, every Kafka client specifies a client ID.
   // If not specified, the default value "protokafka" will be used.
-  string client_id = 3;
+  string client_id = 2;
   // The instance ID.
   //
   // This is a caller-provided identifier to maintain assignments across multiple
   // group sessions. Most users will never need to worry about this.
-  string instance_id = 4;
+  string instance_id = 3;
   // The previous session ID, if any.
-  string previous_group_session_id = 5;
+  string previous_group_session_id = 4;
   // The Topics that the Member is subscribing to.
   //
   // Either this must contain a value or topic_pattern must be set (and match a Topic name).
   // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
-  repeated TopicRef topic_refs = 6;
+  repeated TopicRef topic_refs = 5;
   // The RE2 pattern of Topics that the Member is subscribing to.
   //
   // Either this must contain a value (and match a Topic name) or topic_refs must be non-empty.
   // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
-  string topic_name_pattern = 7;
+  string topic_name_pattern = 6;
   // How long until timing the session out if there is no heartbeat.
   //
   // If not specified, this uses the cluster-configured value. Most Kafka implementations default
   // this to 45 seconds.
-  google.protobuf.Duration timeout = 8;
+  google.protobuf.Duration timeout = 7;
   // How long until the coordinator will wait for each member to rejoin.
-  google.protobuf.Duration rebalance_timeout = 9;
+  google.protobuf.Duration rebalance_timeout = 8;
 }
 
 message StreamGroupSessionResponse {

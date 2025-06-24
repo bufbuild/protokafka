@@ -36,10 +36,8 @@ type ListMemberSubscriptionsRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster the Member belongs to.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group the Member belongs to.
-	GroupId       string `protobuf:"bytes,4,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId       string `protobuf:"bytes,3,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -84,13 +82,6 @@ func (x *ListMemberSubscriptionsRequest) GetPageSize() uint32 {
 func (x *ListMemberSubscriptionsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListMemberSubscriptionsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -162,14 +153,12 @@ var File_buf_kafka_v1beta1_member_subscription_service_proto protoreflect.FileDe
 
 const file_buf_kafka_v1beta1_member_subscription_service_proto_rawDesc = "" +
 	"\n" +
-	"3buf/kafka/v1beta1/member_subscription_service.proto\x12\x11buf.kafka.v1beta1\x1a+buf/kafka/v1beta1/member_subscription.proto\x1a\x1bbuf/validate/validate.proto\"\xb2\x01\n" +
+	"3buf/kafka/v1beta1/member_subscription_service.proto\x12\x11buf.kafka.v1beta1\x1a+buf/kafka/v1beta1/member_subscription.proto\x1a\x1bbuf/validate/validate.proto\"\x93\x01\n" +
 	"\x1eListMemberSubscriptionsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\"\xb8\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12!\n" +
+	"\bgroup_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\"\xb8\x01\n" +
 	"\x1fListMemberSubscriptionsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12c\n" +
 	"\x14member_subscriptions\x18\x02 \x03(\v2%.buf.kafka.v1beta1.MemberSubscriptionB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x13memberSubscriptions2\xa3\x01\n" +

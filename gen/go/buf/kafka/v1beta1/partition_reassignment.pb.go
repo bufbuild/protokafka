@@ -29,18 +29,16 @@ const (
 // An reassignment of members Partitions.
 type PartitionReassignment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Partition.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Topic for the reassignment.
-	TopicId string `protobuf:"bytes,2,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
+	TopicId string `protobuf:"bytes,1,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
 	// The name of the Topic for the reassignment.
-	TopicName string `protobuf:"bytes,3,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
+	TopicName string `protobuf:"bytes,2,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
 	// The Partition number.
-	PartitionNumber int32 `protobuf:"varint,4,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	// The Brokers being added for the Partition.
-	AddingBrokerIds []int32 `protobuf:"varint,6,rep,packed,name=adding_broker_ids,json=addingBrokerIds,proto3" json:"adding_broker_ids,omitempty"`
+	AddingBrokerIds []int32 `protobuf:"varint,5,rep,packed,name=adding_broker_ids,json=addingBrokerIds,proto3" json:"adding_broker_ids,omitempty"`
 	// The Brokers being removed for the Partition.
-	RemovingBrokerIds []int32 `protobuf:"varint,7,rep,packed,name=removing_broker_ids,json=removingBrokerIds,proto3" json:"removing_broker_ids,omitempty"`
+	RemovingBrokerIds []int32 `protobuf:"varint,6,rep,packed,name=removing_broker_ids,json=removingBrokerIds,proto3" json:"removing_broker_ids,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -73,13 +71,6 @@ func (x *PartitionReassignment) ProtoReflect() protoreflect.Message {
 // Deprecated: Use PartitionReassignment.ProtoReflect.Descriptor instead.
 func (*PartitionReassignment) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_reassignment_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *PartitionReassignment) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *PartitionReassignment) GetTopicId() string {
@@ -121,16 +112,14 @@ var File_buf_kafka_v1beta1_partition_reassignment_proto protoreflect.FileDescrip
 
 const file_buf_kafka_v1beta1_partition_reassignment_proto_rawDesc = "" +
 	"\n" +
-	".buf/kafka/v1beta1/partition_reassignment.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xc8\x02\n" +
-	"\x15PartitionReassignment\x12\x1d\n" +
+	".buf/kafka/v1beta1/partition_reassignment.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xa9\x02\n" +
+	"\x15PartitionReassignment\x12&\n" +
+	"\btopic_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12&\n" +
-	"\btopic_id\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
-	"\n" +
-	"topic_name\x18\x03 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x122\n" +
-	"\x10partition_number\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x128\n" +
-	"\x11adding_broker_ids\x18\x06 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02(\x00R\x0faddingBrokerIds\x12<\n" +
-	"\x13removing_broker_ids\x18\a \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02(\x00R\x11removingBrokerIdsB\xdf\x01\n" +
+	"topic_name\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x122\n" +
+	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x128\n" +
+	"\x11adding_broker_ids\x18\x05 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02(\x00R\x0faddingBrokerIds\x12<\n" +
+	"\x13removing_broker_ids\x18\x06 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02(\x00R\x11removingBrokerIdsB\xdf\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\x1aPartitionReassignmentProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 
 var (

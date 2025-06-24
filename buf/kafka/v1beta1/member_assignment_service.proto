@@ -37,14 +37,12 @@ service MemberAssignmentService {
 }
 
 message GetMemberAssignmentRequest {
-  // The ID of the Cluster the Member belongs to.
-  string cluster_id = 1;
   // The ID of the Group the Member belongs to.
-  string group_id = 2 [(buf.validate.field).required = true];
+  string group_id = 1 [(buf.validate.field).required = true];
   // The ID of the Member.
-  string member_id = 3 [(buf.validate.field).required = true];
+  string member_id = 2 [(buf.validate.field).required = true];
   // The reference to the Topic of the assignment, either an ID or a name.
-  TopicRef topic_ref = 4 [(buf.validate.field).required = true];
+  TopicRef topic_ref = 3 [(buf.validate.field).required = true];
 }
 
 message GetMemberAssignmentResponse {
@@ -61,15 +59,13 @@ message ListMemberAssignmentsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster the Member belongs to.
-  string cluster_id = 3;
   // The ID of the Group the Member belongs to.
-  string group_id = 4 [(buf.validate.field).required = true];
+  string group_id = 3 [(buf.validate.field).required = true];
   // The ID of the Member.
   //
   // Optional. If not specified, all MemberAssignments for all Members in the Group
   // are listed.
-  string member_id = 5;
+  string member_id = 4;
 }
 
 message ListMemberAssignmentsResponse {
@@ -95,29 +91,25 @@ message UpdateMemberAssignmentsRequest {
     ];
   }
 
-  // The ID of the Cluster that contains the Group.
-  string cluster_id = 1;
   // The ID of the Group that contains the Members.
-  string group_id = 2 [(buf.validate.field).required = true];
+  string group_id = 1 [(buf.validate.field).required = true];
   // A required Member session ID. The MemberAssignments
   // will only be updated if the session is still valid.
-  string group_session_id = 3 [(buf.validate.field).required = true];
+  string group_session_id = 2 [(buf.validate.field).required = true];
   // The Members and the assignments to set.
-  repeated Value values = 4 [(buf.validate.field).repeated.min_items = 1];
+  repeated Value values = 3 [(buf.validate.field).repeated.min_items = 1];
 }
 
 message UpdateMemberAssignmentsResponse {}
 
 message FailMemberAssignmentsRequest {
-  // The ID of the Cluster that contains the Group.
-  string cluster_id = 1;
   // The ID of the Group that contains the Members.
-  string group_id = 2 [(buf.validate.field).required = true];
+  string group_id = 1 [(buf.validate.field).required = true];
   // A required Member session ID. The MemberAssignments
   // will only be failed if the session is still valid.
-  string group_session_id = 3 [(buf.validate.field).required = true];
+  string group_session_id = 2 [(buf.validate.field).required = true];
   // The error code to set.
-  int32 error_code = 4 [
+  int32 error_code = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).int32.lte = 255
   ];

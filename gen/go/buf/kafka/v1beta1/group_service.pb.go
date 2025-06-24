@@ -28,10 +28,8 @@ const (
 
 type GetGroupRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group.
-	GroupId       string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId       string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -64,13 +62,6 @@ func (x *GetGroupRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetGroupRequest.ProtoReflect.Descriptor instead.
 func (*GetGroupRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *GetGroupRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetGroupRequest) GetGroupId() string {
@@ -127,10 +118,8 @@ func (x *GetGroupResponse) GetGroup() *Group {
 
 type GetGroupsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Groups.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The IDs of the Groups to request.
-	GroupIds      []string `protobuf:"bytes,2,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
+	GroupIds      []string `protobuf:"bytes,1,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -163,13 +152,6 @@ func (x *GetGroupsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetGroupsRequest.ProtoReflect.Descriptor instead.
 func (*GetGroupsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *GetGroupsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetGroupsRequest) GetGroupIds() []string {
@@ -233,9 +215,7 @@ type ListGroupsRequest struct {
 	// The page to start from.
 	//
 	// If empty, the first page is returned.
-	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster to list Groups for.
-	ClusterId     string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	PageToken     string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -280,13 +260,6 @@ func (x *ListGroupsRequest) GetPageSize() uint32 {
 func (x *ListGroupsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListGroupsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -349,10 +322,8 @@ func (x *ListGroupsResponse) GetGroups() []*Group {
 
 type DeleteGroupRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group to delete.
-	GroupId       string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId       string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -385,13 +356,6 @@ func (x *DeleteGroupRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteGroupRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGroupRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *DeleteGroupRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *DeleteGroupRequest) GetGroupId() string {
@@ -439,10 +403,8 @@ func (*DeleteGroupResponse) Descriptor() ([]byte, []int) {
 
 type DeleteGroupsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Groups.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The IDs of the Groups to delete.
-	GroupIds      []string `protobuf:"bytes,2,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
+	GroupIds      []string `protobuf:"bytes,1,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -475,13 +437,6 @@ func (x *DeleteGroupsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteGroupsRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGroupsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_service_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *DeleteGroupsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *DeleteGroupsRequest) GetGroupIds() []string {
@@ -531,37 +486,27 @@ var File_buf_kafka_v1beta1_group_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_group_service_proto_rawDesc = "" +
 	"\n" +
-	"%buf/kafka/v1beta1/group_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1dbuf/kafka/v1beta1/group.proto\x1a\x1bbuf/validate/validate.proto\"S\n" +
-	"\x0fGetGroupRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\"J\n" +
+	"%buf/kafka/v1beta1/group_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1dbuf/kafka/v1beta1/group.proto\x1a\x1bbuf/validate/validate.proto\"4\n" +
+	"\x0fGetGroupRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\"J\n" +
 	"\x10GetGroupResponse\x126\n" +
-	"\x05group\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.GroupB\x06\xbaH\x03\xc8\x01\x01R\x05group\"a\n" +
-	"\x10GetGroupsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12.\n" +
-	"\tgroup_ids\x18\x02 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x01\x10\xe8\a\"\x04r\x02\x10\x01R\bgroupIds\"R\n" +
+	"\x05group\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.GroupB\x06\xbaH\x03\xc8\x01\x01R\x05group\"B\n" +
+	"\x10GetGroupsRequest\x12.\n" +
+	"\tgroup_ids\x18\x01 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x01\x10\xe8\a\"\x04r\x02\x10\x01R\bgroupIds\"R\n" +
 	"\x11GetGroupsResponse\x12=\n" +
-	"\x06groups\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.GroupB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06groups\"\x82\x01\n" +
+	"\x06groups\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.GroupB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06groups\"c\n" +
 	"\x11ListGroupsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\"\x83\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\"\x83\x01\n" +
 	"\x12ListGroupsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12;\n" +
-	"\x06groups\x18\x02 \x03(\v2\x18.buf.kafka.v1beta1.GroupB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x06groups\"V\n" +
-	"\x12DeleteGroupRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\"\x15\n" +
-	"\x13DeleteGroupResponse\"d\n" +
-	"\x13DeleteGroupsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12.\n" +
-	"\tgroup_ids\x18\x02 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x01\x10\xe8\a\"\x04r\x02\x10\x01R\bgroupIds\"\x16\n" +
+	"\x06groups\x18\x02 \x03(\v2\x18.buf.kafka.v1beta1.GroupB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x06groups\"7\n" +
+	"\x12DeleteGroupRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\"\x15\n" +
+	"\x13DeleteGroupResponse\"E\n" +
+	"\x13DeleteGroupsRequest\x12.\n" +
+	"\tgroup_ids\x18\x01 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x01\x10\xe8\a\"\x04r\x02\x10\x01R\bgroupIds\"\x16\n" +
 	"\x14DeleteGroupsResponse2\xee\x03\n" +
 	"\fGroupService\x12X\n" +
 	"\bGetGroup\x12\".buf.kafka.v1beta1.GetGroupRequest\x1a#.buf.kafka.v1beta1.GetGroupResponse\"\x03\x90\x02\x01\x12[\n" +

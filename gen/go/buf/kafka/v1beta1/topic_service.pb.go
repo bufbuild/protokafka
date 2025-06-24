@@ -28,10 +28,8 @@ const (
 
 type GetTopicRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Topic belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -64,13 +62,6 @@ func (x *GetTopicRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetTopicRequest.ProtoReflect.Descriptor instead.
 func (*GetTopicRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *GetTopicRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetTopicRequest) GetTopicRef() *TopicRef {
@@ -127,10 +118,8 @@ func (x *GetTopicResponse) GetTopic() *Topic {
 
 type GetTopicsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Topics belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The Topics to request.
-	TopicRefs     []*TopicRef `protobuf:"bytes,2,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
+	TopicRefs     []*TopicRef `protobuf:"bytes,1,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -163,13 +152,6 @@ func (x *GetTopicsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetTopicsRequest.ProtoReflect.Descriptor instead.
 func (*GetTopicsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *GetTopicsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetTopicsRequest) GetTopicRefs() []*TopicRef {
@@ -234,10 +216,8 @@ type ListTopicsRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the specific Cluster to list topics for.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// An optional RE2 pattern of Topics to list.
-	TopicNamePattern string `protobuf:"bytes,4,opt,name=topic_name_pattern,json=topicNamePattern,proto3" json:"topic_name_pattern,omitempty"`
+	TopicNamePattern string `protobuf:"bytes,3,opt,name=topic_name_pattern,json=topicNamePattern,proto3" json:"topic_name_pattern,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -282,13 +262,6 @@ func (x *ListTopicsRequest) GetPageSize() uint32 {
 func (x *ListTopicsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListTopicsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -358,12 +331,10 @@ func (x *ListTopicsResponse) GetTopics() []*Topic {
 
 type CreateTopicRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster to create the topic on.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The Topic name.
-	TopicName string `protobuf:"bytes,2,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
+	TopicName string `protobuf:"bytes,1,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
 	// The number of partitions.
-	PartitionCount int32 `protobuf:"varint,8,opt,name=partition_count,json=partitionCount,proto3" json:"partition_count,omitempty"`
+	PartitionCount int32 `protobuf:"varint,7,opt,name=partition_count,json=partitionCount,proto3" json:"partition_count,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -396,13 +367,6 @@ func (x *CreateTopicRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CreateTopicRequest.ProtoReflect.Descriptor instead.
 func (*CreateTopicRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *CreateTopicRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *CreateTopicRequest) GetTopicName() string {
@@ -466,10 +430,8 @@ func (x *CreateTopicResponse) GetTopic() *Topic {
 
 type CreateTopicsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster to create the topics on.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The Topics to create.
-	Values        []*CreateTopicsRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*CreateTopicsRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -502,13 +464,6 @@ func (x *CreateTopicsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CreateTopicsRequest.ProtoReflect.Descriptor instead.
 func (*CreateTopicsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *CreateTopicsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *CreateTopicsRequest) GetValues() []*CreateTopicsRequest_Value {
@@ -565,12 +520,10 @@ func (x *CreateTopicsResponse) GetTopics() []*Topic {
 
 type UpdateTopicRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Topic belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The number of partitions.
-	PartitionCount *int32 `protobuf:"varint,3,opt,name=partition_count,json=partitionCount,proto3,oneof" json:"partition_count,omitempty"`
+	PartitionCount *int32 `protobuf:"varint,2,opt,name=partition_count,json=partitionCount,proto3,oneof" json:"partition_count,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -603,13 +556,6 @@ func (x *UpdateTopicRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpdateTopicRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTopicRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *UpdateTopicRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *UpdateTopicRequest) GetTopicRef() *TopicRef {
@@ -673,10 +619,8 @@ func (x *UpdateTopicResponse) GetTopic() *Topic {
 
 type UpdateTopicsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Topics belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The Topics to update.
-	Values        []*UpdateTopicsRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*UpdateTopicsRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -709,13 +653,6 @@ func (x *UpdateTopicsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpdateTopicsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTopicsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *UpdateTopicsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *UpdateTopicsRequest) GetValues() []*UpdateTopicsRequest_Value {
@@ -772,10 +709,8 @@ func (x *UpdateTopicsResponse) GetTopics() []*Topic {
 
 type DeleteTopicRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Topic belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -808,13 +743,6 @@ func (x *DeleteTopicRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteTopicRequest.ProtoReflect.Descriptor instead.
 func (*DeleteTopicRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *DeleteTopicRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *DeleteTopicRequest) GetTopicRef() *TopicRef {
@@ -862,10 +790,8 @@ func (*DeleteTopicResponse) Descriptor() ([]byte, []int) {
 
 type DeleteTopicsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Topics belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The Topics to delete.
-	TopicRefs     []*TopicRef `protobuf:"bytes,2,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
+	TopicRefs     []*TopicRef `protobuf:"bytes,1,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -898,13 +824,6 @@ func (x *DeleteTopicsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteTopicsRequest.ProtoReflect.Descriptor instead.
 func (*DeleteTopicsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *DeleteTopicsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *DeleteTopicsRequest) GetTopicRefs() []*TopicRef {
@@ -1064,77 +983,59 @@ var File_buf_kafka_v1beta1_topic_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_topic_service_proto_rawDesc = "" +
 	"\n" +
-	"%buf/kafka/v1beta1/topic_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1dbuf/kafka/v1beta1/topic.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"r\n" +
-	"\x0fGetTopicRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"J\n" +
+	"%buf/kafka/v1beta1/topic_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1dbuf/kafka/v1beta1/topic.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"S\n" +
+	"\x0fGetTopicRequest\x12@\n" +
+	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"J\n" +
 	"\x10GetTopicResponse\x126\n" +
-	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\x7f\n" +
-	"\x10GetTopicsRequest\x12\x1d\n" +
+	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"`\n" +
+	"\x10GetTopicsRequest\x12L\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12L\n" +
-	"\n" +
-	"topic_refs\x18\x02 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x10\xbaH\r\x92\x01\n" +
+	"topic_refs\x18\x01 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x10\xbaH\r\x92\x01\n" +
 	"\b\x01\x10\xe8\a\"\x03\xc8\x01\x01R\ttopicRefs\"R\n" +
 	"\x11GetTopicsResponse\x12=\n" +
-	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\xb0\x01\n" +
+	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\x91\x01\n" +
 	"\x11ListTopicsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12,\n" +
-	"\x12topic_name_pattern\x18\x04 \x01(\tR\x10topicNamePattern\"\x83\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12,\n" +
+	"\x12topic_name_pattern\x18\x03 \x01(\tR\x10topicNamePattern\"\x83\x01\n" +
 	"\x12ListTopicsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12;\n" +
-	"\x06topics\x18\x02 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x06topics\"\xa3\x01\n" +
-	"\x12CreateTopicRequest\x12\x1d\n" +
+	"\x06topics\x18\x02 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x06topics\"\x84\x01\n" +
+	"\x12CreateTopicRequest\x12<\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12<\n" +
-	"\n" +
-	"topic_name\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x120\n" +
-	"\x0fpartition_count\x18\b \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"M\n" +
+	"topic_name\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x120\n" +
+	"\x0fpartition_count\x18\a \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"M\n" +
 	"\x13CreateTopicResponse\x126\n" +
-	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\x80\x02\n" +
-	"\x13CreateTopicsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12Q\n" +
-	"\x06values\x18\x02 \x03(\v2,.buf.kafka.v1beta1.CreateTopicsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1aw\n" +
+	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\xe1\x01\n" +
+	"\x13CreateTopicsRequest\x12Q\n" +
+	"\x06values\x18\x01 \x03(\v2,.buf.kafka.v1beta1.CreateTopicsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1aw\n" +
 	"\x05Value\x12<\n" +
 	"\n" +
 	"topic_name\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x120\n" +
 	"\x0fpartition_count\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"U\n" +
 	"\x14CreateTopicsResponse\x12=\n" +
-	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\xc0\x01\n" +
-	"\x12UpdateTopicRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x125\n" +
-	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x00R\x0epartitionCount\x88\x01\x01B\x12\n" +
+	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\xa1\x01\n" +
+	"\x12UpdateTopicRequest\x12@\n" +
+	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x125\n" +
+	"\x0fpartition_count\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x00R\x0epartitionCount\x88\x01\x01B\x12\n" +
 	"\x10_partition_count\"M\n" +
 	"\x13UpdateTopicResponse\x126\n" +
-	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\x9e\x02\n" +
-	"\x13UpdateTopicsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12Q\n" +
-	"\x06values\x18\x02 \x03(\v2,.buf.kafka.v1beta1.UpdateTopicsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x94\x01\n" +
+	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\xff\x01\n" +
+	"\x13UpdateTopicsRequest\x12Q\n" +
+	"\x06values\x18\x01 \x03(\v2,.buf.kafka.v1beta1.UpdateTopicsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x94\x01\n" +
 	"\x05Value\x12@\n" +
 	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x125\n" +
 	"\x0fpartition_count\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x00R\x0epartitionCount\x88\x01\x01B\x12\n" +
 	"\x10_partition_count\"U\n" +
 	"\x14UpdateTopicsResponse\x12=\n" +
-	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"u\n" +
-	"\x12DeleteTopicRequest\x12\x1d\n" +
+	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"V\n" +
+	"\x12DeleteTopicRequest\x12@\n" +
+	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"\x15\n" +
+	"\x13DeleteTopicResponse\"c\n" +
+	"\x13DeleteTopicsRequest\x12L\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"\x15\n" +
-	"\x13DeleteTopicResponse\"\x82\x01\n" +
-	"\x13DeleteTopicsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12L\n" +
-	"\n" +
-	"topic_refs\x18\x02 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x10\xbaH\r\x92\x01\n" +
+	"topic_refs\x18\x01 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x10\xbaH\r\x92\x01\n" +
 	"\b\x01\x10\xe8\a\"\x03\xc8\x01\x01R\ttopicRefs\"\x16\n" +
 	"\x14DeleteTopicsResponse2\x80\a\n" +
 	"\fTopicService\x12X\n" +

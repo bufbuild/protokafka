@@ -19,27 +19,25 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 message Group {
   // The ID of the Group.
   //
-  // Unique within a given Cluster.
+  // Unique within a given cluster.
   string id = 1 [(buf.validate.field).required = true];
-  // The ID of the Cluster that contains the Group.
-  string cluster_id = 2;
   // The classpath of the partition assignor.
-  string partition_assignor = 3 [
+  string partition_assignor = 2 [
     (buf.validate.field).required = true,
     // This regex matches valid Java classpaths.
     (buf.validate.field).string.pattern = "^[a-zA-Z_$]([a-zA-Z0-9_$]*\\.)*[a-zA-Z0-9_$]*$",
     (buf.validate.field).string.example = "org.apache.kafka.clients.consumer.RoundRobinAssignor"
   ];
   // The group state.
-  GroupState group_state = 4 [
+  GroupState group_state = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // The group type.
-  GroupType group_type = 5 [
+  GroupType group_type = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).enum.defined_only = true
   ];
   // The ID of the coordinator Broker.
-  int32 coordinator_broker_id = 6 [(buf.validate.field).int32.gte = 0];
+  int32 coordinator_broker_id = 5 [(buf.validate.field).int32.gte = 0];
 }

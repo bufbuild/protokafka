@@ -29,22 +29,20 @@ const (
 // A Kafka ACL.
 type ACL struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the ACL belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The resource type.
-	ResourceType ResourceType `protobuf:"varint,2,opt,name=resource_type,json=resourceType,proto3,enum=buf.kafka.v1beta1.ResourceType" json:"resource_type,omitempty"`
+	ResourceType ResourceType `protobuf:"varint,1,opt,name=resource_type,json=resourceType,proto3,enum=buf.kafka.v1beta1.ResourceType" json:"resource_type,omitempty"`
 	// The resource name, or "*" for all resources of the given type.
-	ResourceName string `protobuf:"bytes,3,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
+	ResourceName string `protobuf:"bytes,2,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
 	// The pattern type.
-	PatternType PatternType `protobuf:"varint,4,opt,name=pattern_type,json=patternType,proto3,enum=buf.kafka.v1beta1.PatternType" json:"pattern_type,omitempty"`
+	PatternType PatternType `protobuf:"varint,3,opt,name=pattern_type,json=patternType,proto3,enum=buf.kafka.v1beta1.PatternType" json:"pattern_type,omitempty"`
 	// The ACL principal.
-	Principal string `protobuf:"bytes,5,opt,name=principal,proto3" json:"principal,omitempty"`
+	Principal string `protobuf:"bytes,4,opt,name=principal,proto3" json:"principal,omitempty"`
 	// The ACL host, or "*" for all hosts.
-	Host string `protobuf:"bytes,6,opt,name=host,proto3" json:"host,omitempty"`
+	Host string `protobuf:"bytes,5,opt,name=host,proto3" json:"host,omitempty"`
 	// The ACL operation.
-	Operation ACLOperation `protobuf:"varint,7,opt,name=operation,proto3,enum=buf.kafka.v1beta1.ACLOperation" json:"operation,omitempty"`
+	Operation ACLOperation `protobuf:"varint,6,opt,name=operation,proto3,enum=buf.kafka.v1beta1.ACLOperation" json:"operation,omitempty"`
 	// The ACL permission.
-	Permission    ACLPermission `protobuf:"varint,8,opt,name=permission,proto3,enum=buf.kafka.v1beta1.ACLPermission" json:"permission,omitempty"`
+	Permission    ACLPermission `protobuf:"varint,7,opt,name=permission,proto3,enum=buf.kafka.v1beta1.ACLPermission" json:"permission,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -77,13 +75,6 @@ func (x *ACL) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ACL.ProtoReflect.Descriptor instead.
 func (*ACL) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_acl_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *ACL) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *ACL) GetResourceType() ResourceType {
@@ -139,20 +130,18 @@ var File_buf_kafka_v1beta1_acl_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_acl_proto_rawDesc = "" +
 	"\n" +
-	"\x1bbuf/kafka/v1beta1/acl.proto\x12\x11buf.kafka.v1beta1\x1a%buf/kafka/v1beta1/acl_operation.proto\x1a&buf/kafka/v1beta1/acl_permission.proto\x1a$buf/kafka/v1beta1/pattern_type.proto\x1a%buf/kafka/v1beta1/resource_type.proto\x1a\x1bbuf/validate/validate.proto\"\xe0\x04\n" +
-	"\x03ACL\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12Q\n" +
-	"\rresource_type\x18\x02 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fresourceType\x12+\n" +
-	"\rresource_name\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fresourceName\x12P\n" +
-	"\fpattern_type\x18\x04 \x01(\x0e2\x1e.buf.kafka.v1beta1.PatternTypeB\r\xbaH\n" +
+	"\x1bbuf/kafka/v1beta1/acl.proto\x12\x11buf.kafka.v1beta1\x1a%buf/kafka/v1beta1/acl_operation.proto\x1a&buf/kafka/v1beta1/acl_permission.proto\x1a$buf/kafka/v1beta1/pattern_type.proto\x1a%buf/kafka/v1beta1/resource_type.proto\x1a\x1bbuf/validate/validate.proto\"\xc1\x04\n" +
+	"\x03ACL\x12Q\n" +
+	"\rresource_type\x18\x01 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fresourceType\x12+\n" +
+	"\rresource_name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fresourceName\x12P\n" +
+	"\fpattern_type\x18\x03 \x01(\x0e2\x1e.buf.kafka.v1beta1.PatternTypeB\r\xbaH\n" +
 	"\xc8\x01\x01\x82\x01\x04\x10\x01 \x02R\vpatternType\x12$\n" +
-	"\tprincipal\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\tprincipal\x12\xa6\x01\n" +
-	"\x04host\x18\x06 \x01(\tB\x91\x01\xbaH\x8d\x01\xba\x01y\n" +
+	"\tprincipal\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\tprincipal\x12\xa6\x01\n" +
+	"\x04host\x18\x05 \x01(\tB\x91\x01\xbaH\x8d\x01\xba\x01y\n" +
 	" buf.kafka.admin.v1beta1.ACL.host\x123Host must be a valid hostname or '*' for all hosts.\x1a this == '*' || this.isHostname()r\x0f\x92\x02\x01*\x92\x02\bacme.comR\x04host\x12J\n" +
-	"\toperation\x18\a \x01(\x0e2\x1f.buf.kafka.v1beta1.ACLOperationB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\toperation\x12M\n" +
+	"\toperation\x18\x06 \x01(\x0e2\x1f.buf.kafka.v1beta1.ACLOperationB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\toperation\x12M\n" +
 	"\n" +
-	"permission\x18\b \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
+	"permission\x18\a \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
 	"permissionB\xcd\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\bAclProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 

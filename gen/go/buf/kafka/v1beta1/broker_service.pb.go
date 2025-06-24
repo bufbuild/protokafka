@@ -28,10 +28,8 @@ const (
 
 type GetBrokerRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Broker belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Broker.
-	BrokerId      int32 `protobuf:"varint,2,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
+	BrokerId      int32 `protobuf:"varint,1,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -64,13 +62,6 @@ func (x *GetBrokerRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetBrokerRequest.ProtoReflect.Descriptor instead.
 func (*GetBrokerRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_broker_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *GetBrokerRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetBrokerRequest) GetBrokerId() int32 {
@@ -127,10 +118,8 @@ func (x *GetBrokerResponse) GetBroker() *Broker {
 
 type GetBrokersRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Brokers belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The IDs of the Brokers to request.
-	BrokerIds     []int32 `protobuf:"varint,2,rep,packed,name=broker_ids,json=brokerIds,proto3" json:"broker_ids,omitempty"`
+	BrokerIds     []int32 `protobuf:"varint,1,rep,packed,name=broker_ids,json=brokerIds,proto3" json:"broker_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -163,13 +152,6 @@ func (x *GetBrokersRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetBrokersRequest.ProtoReflect.Descriptor instead.
 func (*GetBrokersRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_broker_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *GetBrokersRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetBrokersRequest) GetBrokerIds() []int32 {
@@ -233,9 +215,7 @@ type ListBrokersRequest struct {
 	// The page to start from.
 	//
 	// If empty, the first page is returned.
-	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster the Brokers belong to.
-	ClusterId     string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	PageToken     string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -280,13 +260,6 @@ func (x *ListBrokersRequest) GetPageSize() uint32 {
 func (x *ListBrokersRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListBrokersRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -351,26 +324,20 @@ var File_buf_kafka_v1beta1_broker_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_broker_service_proto_rawDesc = "" +
 	"\n" +
-	"&buf/kafka/v1beta1/broker_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1ebuf/kafka/v1beta1/broker.proto\x1a\x1bbuf/validate/validate.proto\"W\n" +
-	"\x10GetBrokerRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12$\n" +
-	"\tbroker_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"N\n" +
+	"&buf/kafka/v1beta1/broker_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1ebuf/kafka/v1beta1/broker.proto\x1a\x1bbuf/validate/validate.proto\"8\n" +
+	"\x10GetBrokerRequest\x12$\n" +
+	"\tbroker_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"N\n" +
 	"\x11GetBrokerResponse\x129\n" +
-	"\x06broker\x18\x01 \x01(\v2\x19.buf.kafka.v1beta1.BrokerB\x06\xbaH\x03\xc8\x01\x01R\x06broker\"d\n" +
-	"\x11GetBrokersRequest\x12\x1d\n" +
+	"\x06broker\x18\x01 \x01(\v2\x19.buf.kafka.v1beta1.BrokerB\x06\xbaH\x03\xc8\x01\x01R\x06broker\"E\n" +
+	"\x11GetBrokersRequest\x120\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x120\n" +
-	"\n" +
-	"broker_ids\x18\x02 \x03(\x05B\x11\xbaH\x0e\x92\x01\v\b\x01\x10\xe8\a\"\x04\x1a\x02(\x00R\tbrokerIds\"V\n" +
+	"broker_ids\x18\x01 \x03(\x05B\x11\xbaH\x0e\x92\x01\v\b\x01\x10\xe8\a\"\x04\x1a\x02(\x00R\tbrokerIds\"V\n" +
 	"\x12GetBrokersResponse\x12@\n" +
-	"\abrokers\x18\x01 \x03(\v2\x19.buf.kafka.v1beta1.BrokerB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\abrokers\"\x83\x01\n" +
+	"\abrokers\x18\x01 \x03(\v2\x19.buf.kafka.v1beta1.BrokerB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\abrokers\"d\n" +
 	"\x12ListBrokersRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\"\x87\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\"\x87\x01\n" +
 	"\x13ListBrokersResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12>\n" +
 	"\abrokers\x18\x02 \x03(\v2\x19.buf.kafka.v1beta1.BrokerB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\abrokers2\xaf\x02\n" +

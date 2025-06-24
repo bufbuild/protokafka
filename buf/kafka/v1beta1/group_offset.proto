@@ -12,26 +12,24 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 
 // A Kafka group offset.
 message GroupOffset {
-  // The ID of the Cluster that contains the offset.
-  string cluster_id = 1;
   // The ID of the Group that contains the offset.
-  string group_id = 2 [(buf.validate.field).required = true];
+  string group_id = 1 [(buf.validate.field).required = true];
   // The ID of the Topic that contains the offset.
-  string topic_id = 3 [
+  string topic_id = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.uuid = true
   ];
   // The name of the Topic that contains the offset.
-  string topic_name = 4 [
+  string topic_name = 3 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
+  // The offset.
+  int64 offset = 4 [(buf.validate.field).int64.gte = 0];
   // The ID of the Partition that contains the offset.
-  int32 partition_number = 6 [
+  int32 partition_number = 5 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
-  // The offset.
-  int64 offset = 5 [(buf.validate.field).int64.gte = 0];
 }

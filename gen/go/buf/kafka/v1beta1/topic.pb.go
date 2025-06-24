@@ -35,16 +35,14 @@ type Topic struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// The name of the Topic.
 	//
-	// Unique within a given Cluster.
+	// Unique within a given cluster.
 	Name string `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
-	// The ID of the Cluster that contains the Topic.
-	ClusterId string `protobuf:"bytes,5,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// True if this Topic is an internal Topic.
-	IsInternal bool `protobuf:"varint,6,opt,name=is_internal,json=isInternal,proto3" json:"is_internal,omitempty"`
+	IsInternal bool `protobuf:"varint,5,opt,name=is_internal,json=isInternal,proto3" json:"is_internal,omitempty"`
 	// The replication factor.
-	ReplicationFactor int32 `protobuf:"varint,7,opt,name=replication_factor,json=replicationFactor,proto3" json:"replication_factor,omitempty"`
+	ReplicationFactor int32 `protobuf:"varint,6,opt,name=replication_factor,json=replicationFactor,proto3" json:"replication_factor,omitempty"`
 	// The number of partitions.
-	PartitionCount int32 `protobuf:"varint,8,opt,name=partition_count,json=partitionCount,proto3" json:"partition_count,omitempty"`
+	PartitionCount int32 `protobuf:"varint,7,opt,name=partition_count,json=partitionCount,proto3" json:"partition_count,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -93,13 +91,6 @@ func (x *Topic) GetName() string {
 	return ""
 }
 
-func (x *Topic) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
-}
-
 func (x *Topic) GetIsInternal() bool {
 	if x != nil {
 		return x.IsInternal
@@ -125,16 +116,14 @@ var File_buf_kafka_v1beta1_topic_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_topic_proto_rawDesc = "" +
 	"\n" +
-	"\x1dbuf/kafka/v1beta1/topic.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x81\x02\n" +
+	"\x1dbuf/kafka/v1beta1/topic.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xe2\x01\n" +
 	"\x05Topic\x12\x1b\n" +
 	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\x121\n" +
-	"\x04name\x18\x04 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\x04name\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x05 \x01(\tR\tclusterId\x12\x1f\n" +
-	"\vis_internal\x18\x06 \x01(\bR\n" +
+	"\x04name\x18\x04 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\x04name\x12\x1f\n" +
+	"\vis_internal\x18\x05 \x01(\bR\n" +
 	"isInternal\x126\n" +
-	"\x12replication_factor\x18\a \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x11replicationFactor\x120\n" +
-	"\x0fpartition_count\x18\b \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCountB\xcf\x01\n" +
+	"\x12replication_factor\x18\x06 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x11replicationFactor\x120\n" +
+	"\x0fpartition_count\x18\a \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCountB\xcf\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\n" +
 	"TopicProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 

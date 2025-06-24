@@ -28,12 +28,10 @@ const (
 
 type GetPartitionReassignmentRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the PartitionReassignment belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The ID of the Partition.
-	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -66,13 +64,6 @@ func (x *GetPartitionReassignmentRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetPartitionReassignmentRequest.ProtoReflect.Descriptor instead.
 func (*GetPartitionReassignmentRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_reassignment_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *GetPartitionReassignmentRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetPartitionReassignmentRequest) GetTopicRef() *TopicRef {
@@ -136,10 +127,8 @@ func (x *GetPartitionReassignmentResponse) GetPartitionReassignment() *Partition
 
 type GetPartitionReassignmentsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the PartitionReassignments belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The PartitionReassignments to request.
-	Values        []*GetPartitionReassignmentsRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*GetPartitionReassignmentsRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -172,13 +161,6 @@ func (x *GetPartitionReassignmentsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetPartitionReassignmentsRequest.ProtoReflect.Descriptor instead.
 func (*GetPartitionReassignmentsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_reassignment_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *GetPartitionReassignmentsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetPartitionReassignmentsRequest) GetValues() []*GetPartitionReassignmentsRequest_Value {
@@ -243,10 +225,8 @@ type ListPartitionReassignmentsRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster the PartitionReassignment belongs to.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic to list for, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,4,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -291,13 +271,6 @@ func (x *ListPartitionReassignmentsRequest) GetPageSize() uint32 {
 func (x *ListPartitionReassignmentsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListPartitionReassignmentsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -424,30 +397,24 @@ var File_buf_kafka_v1beta1_partition_reassignment_service_proto protoreflect.Fil
 
 const file_buf_kafka_v1beta1_partition_reassignment_service_proto_rawDesc = "" +
 	"\n" +
-	"6buf/kafka/v1beta1/partition_reassignment_service.proto\x12\x11buf.kafka.v1beta1\x1a.buf/kafka/v1beta1/partition_reassignment.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xb6\x01\n" +
-	"\x1fGetPartitionReassignmentRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
-	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"\x8b\x01\n" +
+	"6buf/kafka/v1beta1/partition_reassignment_service.proto\x12\x11buf.kafka.v1beta1\x1a.buf/kafka/v1beta1/partition_reassignment.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\x97\x01\n" +
+	"\x1fGetPartitionReassignmentRequest\x12@\n" +
+	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
+	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"\x8b\x01\n" +
 	" GetPartitionReassignmentResponse\x12g\n" +
-	"\x16partition_reassignment\x18\x01 \x01(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\x06\xbaH\x03\xc8\x01\x01R\x15partitionReassignment\"\xa0\x02\n" +
-	" GetPartitionReassignmentsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12^\n" +
-	"\x06values\x18\x02 \x03(\v29.buf.kafka.v1beta1.GetPartitionReassignmentsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a}\n" +
+	"\x16partition_reassignment\x18\x01 \x01(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\x06\xbaH\x03\xc8\x01\x01R\x15partitionReassignment\"\x81\x02\n" +
+	" GetPartitionReassignmentsRequest\x12^\n" +
+	"\x06values\x18\x01 \x03(\v29.buf.kafka.v1beta1.GetPartitionReassignmentsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a}\n" +
 	"\x05Value\x12@\n" +
 	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"\x93\x01\n" +
 	"!GetPartitionReassignmentsResponse\x12n\n" +
-	"\x17partition_reassignments\x18\x01 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x16partitionReassignments\"\xcc\x01\n" +
+	"\x17partition_reassignments\x18\x01 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x16partitionReassignments\"\xad\x01\n" +
 	"!ListPartitionReassignmentsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x128\n" +
-	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefR\btopicRef\"\xc4\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x128\n" +
+	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefR\btopicRef\"\xc4\x01\n" +
 	"\"ListPartitionReassignmentsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12l\n" +
 	"\x17partition_reassignments\x18\x02 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x16partitionReassignments2\xc8\x03\n" +

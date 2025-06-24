@@ -28,12 +28,10 @@ const (
 
 type GetMemberRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Member belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group the Member belongs to.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The ID of the Member.
-	MemberId      string `protobuf:"bytes,3,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
+	MemberId      string `protobuf:"bytes,2,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -66,13 +64,6 @@ func (x *GetMemberRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetMemberRequest.ProtoReflect.Descriptor instead.
 func (*GetMemberRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_member_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *GetMemberRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetMemberRequest) GetGroupId() string {
@@ -136,10 +127,8 @@ func (x *GetMemberResponse) GetMember() *Member {
 
 type GetMembersRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Members belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The Members to request.
-	Values        []*GetMembersRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*GetMembersRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -172,13 +161,6 @@ func (x *GetMembersRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetMembersRequest.ProtoReflect.Descriptor instead.
 func (*GetMembersRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_member_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *GetMembersRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetMembersRequest) GetValues() []*GetMembersRequest_Value {
@@ -243,10 +225,8 @@ type ListMembersRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster the Member belongs to.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group the Member belongs to.
-	GroupId       string `protobuf:"bytes,4,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId       string `protobuf:"bytes,3,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -291,13 +271,6 @@ func (x *ListMembersRequest) GetPageSize() uint32 {
 func (x *ListMembersRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListMembersRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -424,30 +397,24 @@ var File_buf_kafka_v1beta1_member_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_member_service_proto_rawDesc = "" +
 	"\n" +
-	"&buf/kafka/v1beta1/member_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1ebuf/kafka/v1beta1/member.proto\x1a\x1bbuf/validate/validate.proto\"y\n" +
-	"\x10GetMemberRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
-	"\tmember_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\"N\n" +
+	"&buf/kafka/v1beta1/member_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1ebuf/kafka/v1beta1/member.proto\x1a\x1bbuf/validate/validate.proto\"Z\n" +
+	"\x10GetMemberRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
+	"\tmember_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\"N\n" +
 	"\x11GetMemberResponse\x129\n" +
-	"\x06member\x18\x01 \x01(\v2\x19.buf.kafka.v1beta1.MemberB\x06\xbaH\x03\xc8\x01\x01R\x06member\"\xd4\x01\n" +
-	"\x11GetMembersRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12O\n" +
-	"\x06values\x18\x02 \x03(\v2*.buf.kafka.v1beta1.GetMembersRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1aO\n" +
+	"\x06member\x18\x01 \x01(\v2\x19.buf.kafka.v1beta1.MemberB\x06\xbaH\x03\xc8\x01\x01R\x06member\"\xb5\x01\n" +
+	"\x11GetMembersRequest\x12O\n" +
+	"\x06values\x18\x01 \x03(\v2*.buf.kafka.v1beta1.GetMembersRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1aO\n" +
 	"\x05Value\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
 	"\tmember_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\"V\n" +
 	"\x12GetMembersResponse\x12@\n" +
-	"\amembers\x18\x01 \x03(\v2\x19.buf.kafka.v1beta1.MemberB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\amembers\"\xbd\x01\n" +
+	"\amembers\x18\x01 \x03(\v2\x19.buf.kafka.v1beta1.MemberB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\amembers\"\x9e\x01\n" +
 	"\x12ListMembersRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x128\n" +
-	"\bgroup_id\x18\x04 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\agroupId\"\x87\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x128\n" +
+	"\bgroup_id\x18\x03 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\agroupId\"\x87\x01\n" +
 	"\x13ListMembersResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12>\n" +
 	"\amembers\x18\x02 \x03(\v2\x19.buf.kafka.v1beta1.MemberB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\amembers2\xaf\x02\n" +

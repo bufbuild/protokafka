@@ -18,10 +18,7 @@ service IdempotentService {
   rpc CreateIdempotent(CreateIdempotentRequest) returns (CreateIdempotentResponse);
 }
 
-message CreateIdempotentRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
-}
+message CreateIdempotentRequest {}
 
 message CreateIdempotentResponse {
   // The resulting idempotent ID.

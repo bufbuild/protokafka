@@ -28,14 +28,12 @@ const (
 
 type GetMemberAssignmentRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the Member belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group the Member belongs to.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The ID of the Member.
-	MemberId string `protobuf:"bytes,3,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
+	MemberId string `protobuf:"bytes,2,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
 	// The reference to the Topic of the assignment, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,4,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -68,13 +66,6 @@ func (x *GetMemberAssignmentRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetMemberAssignmentRequest.ProtoReflect.Descriptor instead.
 func (*GetMemberAssignmentRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_member_assignment_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *GetMemberAssignmentRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetMemberAssignmentRequest) GetGroupId() string {
@@ -153,15 +144,13 @@ type ListMemberAssignmentsRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster the Member belongs to.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group the Member belongs to.
-	GroupId string `protobuf:"bytes,4,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,3,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The ID of the Member.
 	//
 	// Optional. If not specified, all MemberAssignments for all Members in the Group
 	// are listed.
-	MemberId      string `protobuf:"bytes,5,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
+	MemberId      string `protobuf:"bytes,4,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -206,13 +195,6 @@ func (x *ListMemberAssignmentsRequest) GetPageSize() uint32 {
 func (x *ListMemberAssignmentsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListMemberAssignmentsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -289,15 +271,13 @@ func (x *ListMemberAssignmentsResponse) GetMemberAssignments() []*MemberAssignme
 
 type UpdateMemberAssignmentsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group that contains the Members.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// A required Member session ID. The MemberAssignments
 	// will only be updated if the session is still valid.
-	GroupSessionId string `protobuf:"bytes,3,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	GroupSessionId string `protobuf:"bytes,2,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// The Members and the assignments to set.
-	Values        []*UpdateMemberAssignmentsRequest_Value `protobuf:"bytes,4,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*UpdateMemberAssignmentsRequest_Value `protobuf:"bytes,3,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -330,13 +310,6 @@ func (x *UpdateMemberAssignmentsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpdateMemberAssignmentsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMemberAssignmentsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_member_assignment_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *UpdateMemberAssignmentsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *UpdateMemberAssignmentsRequest) GetGroupId() string {
@@ -398,15 +371,13 @@ func (*UpdateMemberAssignmentsResponse) Descriptor() ([]byte, []int) {
 
 type FailMemberAssignmentsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Group.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group that contains the Members.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// A required Member session ID. The MemberAssignments
 	// will only be failed if the session is still valid.
-	GroupSessionId string `protobuf:"bytes,3,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	GroupSessionId string `protobuf:"bytes,2,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// The error code to set.
-	ErrorCode     int32 `protobuf:"varint,4,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	ErrorCode     int32 `protobuf:"varint,3,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -439,13 +410,6 @@ func (x *FailMemberAssignmentsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use FailMemberAssignmentsRequest.ProtoReflect.Descriptor instead.
 func (*FailMemberAssignmentsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_member_assignment_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *FailMemberAssignmentsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *FailMemberAssignmentsRequest) GetGroupId() string {
@@ -573,44 +537,36 @@ var File_buf_kafka_v1beta1_member_assignment_service_proto protoreflect.FileDesc
 
 const file_buf_kafka_v1beta1_member_assignment_service_proto_rawDesc = "" +
 	"\n" +
-	"1buf/kafka/v1beta1/member_assignment_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/member_assignment.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xc5\x01\n" +
-	"\x1aGetMemberAssignmentRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
-	"\tmember_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12@\n" +
-	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"w\n" +
+	"1buf/kafka/v1beta1/member_assignment_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/member_assignment.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xa6\x01\n" +
+	"\x1aGetMemberAssignmentRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
+	"\tmember_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12@\n" +
+	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"w\n" +
 	"\x1bGetMemberAssignmentResponse\x12X\n" +
-	"\x11member_assignment\x18\x01 \x01(\v2#.buf.kafka.v1beta1.MemberAssignmentB\x06\xbaH\x03\xc8\x01\x01R\x10memberAssignment\"\xcd\x01\n" +
+	"\x11member_assignment\x18\x01 \x01(\v2#.buf.kafka.v1beta1.MemberAssignmentB\x06\xbaH\x03\xc8\x01\x01R\x10memberAssignment\"\xae\x01\n" +
 	"\x1cListMemberAssignmentsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12\x1b\n" +
-	"\tmember_id\x18\x05 \x01(\tR\bmemberId\"\xb0\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12!\n" +
+	"\bgroup_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12\x1b\n" +
+	"\tmember_id\x18\x04 \x01(\tR\bmemberId\"\xb0\x01\n" +
 	"\x1dListMemberAssignmentsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12]\n" +
-	"\x12member_assignments\x18\x02 \x03(\v2#.buf.kafka.v1beta1.MemberAssignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x11memberAssignments\"\x9d\x03\n" +
-	"\x1eUpdateMemberAssignmentsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x120\n" +
-	"\x10group_session_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12Y\n" +
-	"\x06values\x18\x04 \x03(\v27.buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.ValueB\b\xbaH\x05\x92\x01\x02\b\x01R\x06values\x1a\xab\x01\n" +
+	"\x12member_assignments\x18\x02 \x03(\v2#.buf.kafka.v1beta1.MemberAssignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x11memberAssignments\"\xfe\x02\n" +
+	"\x1eUpdateMemberAssignmentsRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x120\n" +
+	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12Y\n" +
+	"\x06values\x18\x03 \x03(\v27.buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.ValueB\b\xbaH\x05\x92\x01\x02\b\x01R\x06values\x1a\xab\x01\n" +
 	"\x05Value\x12#\n" +
 	"\tmember_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12@\n" +
 	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x12;\n" +
 	"\x11partition_numbers\x18\x03 \x03(\x05B\x0e\xbaH\v\x92\x01\b\b\x01\"\x04\x1a\x02(\x00R\x10partitionNumbers\"!\n" +
-	"\x1fUpdateMemberAssignmentsResponse\"\xbe\x01\n" +
-	"\x1cFailMemberAssignmentsRequest\x12\x1d\n" +
+	"\x1fUpdateMemberAssignmentsResponse\"\x9f\x01\n" +
+	"\x1cFailMemberAssignmentsRequest\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x120\n" +
+	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12*\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x120\n" +
-	"\x10group_session_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12*\n" +
-	"\n" +
-	"error_code\x18\x04 \x01(\x05B\v\xbaH\b\xc8\x01\x01\x1a\x03\x18\xff\x01R\terrorCode\"\x1f\n" +
+	"error_code\x18\x03 \x01(\x05B\v\xbaH\b\xc8\x01\x01\x1a\x03\x18\xff\x01R\terrorCode\"\x1f\n" +
 	"\x1dFailMemberAssignmentsResponse2\x9e\x04\n" +
 	"\x17MemberAssignmentService\x12y\n" +
 	"\x13GetMemberAssignment\x12-.buf.kafka.v1beta1.GetMemberAssignmentRequest\x1a..buf.kafka.v1beta1.GetMemberAssignmentResponse\"\x03\x90\x02\x01\x12\x7f\n" +

@@ -31,26 +31,24 @@ type Broker struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The ID of the Broker.
 	//
-	// Unique within a given Cluster.
+	// Unique within a given cluster.
 	Id int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	// The ID of the Cluster the Broker belongs to.
-	ClusterId string `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The hostname of the Broker.
-	Host string `protobuf:"bytes,3,opt,name=host,proto3" json:"host,omitempty"`
+	Host string `protobuf:"bytes,2,opt,name=host,proto3" json:"host,omitempty"`
 	// The port of the Broker.
-	Port uint32 `protobuf:"varint,4,opt,name=port,proto3" json:"port,omitempty"`
+	Port uint32 `protobuf:"varint,3,opt,name=port,proto3" json:"port,omitempty"`
 	// The rack of the Broker.
 	//
 	// In object-store-backed Kafka implementations, this is commonly used
 	// for the availability zone.
-	Rack string `protobuf:"bytes,5,opt,name=rack,proto3" json:"rack,omitempty"`
+	Rack string `protobuf:"bytes,4,opt,name=rack,proto3" json:"rack,omitempty"`
 	// True if the Broker is fenced.
 	//
 	// A fenced Broker is a Broker that is registered with the cluster but temporarily unavailable
 	// for client operations. Fenced Brokers don't appear in metadata responses to clients and can't
 	// serve requests, but remain part of the cluster for configuration purposes like Topic
 	// creation with higher replication factors.
-	IsFenced      bool `protobuf:"varint,6,opt,name=is_fenced,json=isFenced,proto3" json:"is_fenced,omitempty"`
+	IsFenced      bool `protobuf:"varint,5,opt,name=is_fenced,json=isFenced,proto3" json:"is_fenced,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -92,13 +90,6 @@ func (x *Broker) GetId() int32 {
 	return 0
 }
 
-func (x *Broker) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
-}
-
 func (x *Broker) GetHost() string {
 	if x != nil {
 		return x.Host
@@ -131,16 +122,14 @@ var File_buf_kafka_v1beta1_broker_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_broker_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebuf/kafka/v1beta1/broker.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xb2\x01\n" +
+	"\x1ebuf/kafka/v1beta1/broker.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x93\x01\n" +
 	"\x06Broker\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x02id\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x02 \x01(\tR\tclusterId\x12\x1e\n" +
-	"\x04host\x18\x03 \x01(\tB\n" +
+	"\x02id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x02id\x12\x1e\n" +
+	"\x04host\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02h\x01R\x04host\x12\x1f\n" +
-	"\x04port\x18\x04 \x01(\rB\v\xbaH\b*\x06\x18\xff\xff\x03(\x01R\x04port\x12\x12\n" +
-	"\x04rack\x18\x05 \x01(\tR\x04rack\x12\x1b\n" +
-	"\tis_fenced\x18\x06 \x01(\bR\bisFencedB\xd0\x01\n" +
+	"\x04port\x18\x03 \x01(\rB\v\xbaH\b*\x06\x18\xff\xff\x03(\x01R\x04port\x12\x12\n" +
+	"\x04rack\x18\x04 \x01(\tR\x04rack\x12\x1b\n" +
+	"\tis_fenced\x18\x05 \x01(\bR\bisFencedB\xd0\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\vBrokerProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 
 var (

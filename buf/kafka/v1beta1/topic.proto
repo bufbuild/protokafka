@@ -21,18 +21,16 @@ message Topic {
   ];
   // The name of the Topic.
   //
-  // Unique within a given Cluster.
+  // Unique within a given cluster.
   string name = 4 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
-  // The ID of the Cluster that contains the Topic.
-  string cluster_id = 5;
   // True if this Topic is an internal Topic.
-  bool is_internal = 6;
+  bool is_internal = 5;
   // The replication factor.
-  int32 replication_factor = 7 [(buf.validate.field).int32.gte = 1];
+  int32 replication_factor = 6 [(buf.validate.field).int32.gte = 1];
   // The number of partitions.
-  int32 partition_count = 8 [(buf.validate.field).int32.gte = 1];
+  int32 partition_count = 7 [(buf.validate.field).int32.gte = 1];
 }

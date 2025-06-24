@@ -36,32 +36,28 @@ type ListACLsRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster the ACL belongs to.
-	//
-	// This is the only required parameter.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ACL resource type to limit to.
-	ResourceType ResourceType `protobuf:"varint,4,opt,name=resource_type,json=resourceType,proto3,enum=buf.kafka.v1beta1.ResourceType" json:"resource_type,omitempty"`
+	ResourceType ResourceType `protobuf:"varint,3,opt,name=resource_type,json=resourceType,proto3,enum=buf.kafka.v1beta1.ResourceType" json:"resource_type,omitempty"`
 	// The ACL resource name to limit to.
 	//
 	// Note that empty is different than "*". If this is the empty string, all resources
 	// that match other search terms will be listed. If this is "*", the "*" ACL entry
 	// for the resource name "*" will be listed.
-	ResourceName string `protobuf:"bytes,5,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
+	ResourceName string `protobuf:"bytes,4,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
 	// The ACL pattern type to limit to.
-	PatternType PatternType `protobuf:"varint,6,opt,name=pattern_type,json=patternType,proto3,enum=buf.kafka.v1beta1.PatternType" json:"pattern_type,omitempty"`
+	PatternType PatternType `protobuf:"varint,5,opt,name=pattern_type,json=patternType,proto3,enum=buf.kafka.v1beta1.PatternType" json:"pattern_type,omitempty"`
 	// The ACL principal to limit to.
-	Principal string `protobuf:"bytes,7,opt,name=principal,proto3" json:"principal,omitempty"`
+	Principal string `protobuf:"bytes,6,opt,name=principal,proto3" json:"principal,omitempty"`
 	// The ACL host to limit to.
 	//
 	// Note that empty is different than "*". If this is the empty string, all resources
 	// that match other search terms will be listed. If this is "*", the "*" ACL entry
 	// for the host "*" will be listed.
-	Host string `protobuf:"bytes,8,opt,name=host,proto3" json:"host,omitempty"`
+	Host string `protobuf:"bytes,7,opt,name=host,proto3" json:"host,omitempty"`
 	// The ACL operation to limit to.
-	Operation ACLOperation `protobuf:"varint,9,opt,name=operation,proto3,enum=buf.kafka.v1beta1.ACLOperation" json:"operation,omitempty"`
+	Operation ACLOperation `protobuf:"varint,8,opt,name=operation,proto3,enum=buf.kafka.v1beta1.ACLOperation" json:"operation,omitempty"`
 	// The ACL permission to limit to.
-	Permission    ACLPermission `protobuf:"varint,10,opt,name=permission,proto3,enum=buf.kafka.v1beta1.ACLPermission" json:"permission,omitempty"`
+	Permission    ACLPermission `protobuf:"varint,9,opt,name=permission,proto3,enum=buf.kafka.v1beta1.ACLPermission" json:"permission,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -106,13 +102,6 @@ func (x *ListACLsRequest) GetPageSize() uint32 {
 func (x *ListACLsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListACLsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -224,22 +213,20 @@ func (x *ListACLsResponse) GetAcls() []*ACL {
 
 type CreateACLRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the ACL belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ACL resource type.
-	ResourceType ResourceType `protobuf:"varint,2,opt,name=resource_type,json=resourceType,proto3,enum=buf.kafka.v1beta1.ResourceType" json:"resource_type,omitempty"`
+	ResourceType ResourceType `protobuf:"varint,1,opt,name=resource_type,json=resourceType,proto3,enum=buf.kafka.v1beta1.ResourceType" json:"resource_type,omitempty"`
 	// The ACL resource name, or "*" for all resources of the given type.
-	ResourceName string `protobuf:"bytes,3,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
+	ResourceName string `protobuf:"bytes,2,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
 	// The ACL pattern type.
-	PatternType PatternType `protobuf:"varint,4,opt,name=pattern_type,json=patternType,proto3,enum=buf.kafka.v1beta1.PatternType" json:"pattern_type,omitempty"`
+	PatternType PatternType `protobuf:"varint,3,opt,name=pattern_type,json=patternType,proto3,enum=buf.kafka.v1beta1.PatternType" json:"pattern_type,omitempty"`
 	// The ACL principal.
-	Principal string `protobuf:"bytes,5,opt,name=principal,proto3" json:"principal,omitempty"`
+	Principal string `protobuf:"bytes,4,opt,name=principal,proto3" json:"principal,omitempty"`
 	// The ACL host, or "*" for all hosts.
-	Host string `protobuf:"bytes,6,opt,name=host,proto3" json:"host,omitempty"`
+	Host string `protobuf:"bytes,5,opt,name=host,proto3" json:"host,omitempty"`
 	// The ACL operation.
-	Operation ACLOperation `protobuf:"varint,7,opt,name=operation,proto3,enum=buf.kafka.v1beta1.ACLOperation" json:"operation,omitempty"`
+	Operation ACLOperation `protobuf:"varint,6,opt,name=operation,proto3,enum=buf.kafka.v1beta1.ACLOperation" json:"operation,omitempty"`
 	// The ACL permission.
-	Permission    ACLPermission `protobuf:"varint,8,opt,name=permission,proto3,enum=buf.kafka.v1beta1.ACLPermission" json:"permission,omitempty"`
+	Permission    ACLPermission `protobuf:"varint,7,opt,name=permission,proto3,enum=buf.kafka.v1beta1.ACLPermission" json:"permission,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -272,13 +259,6 @@ func (x *CreateACLRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CreateACLRequest.ProtoReflect.Descriptor instead.
 func (*CreateACLRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_acl_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *CreateACLRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *CreateACLRequest) GetResourceType() ResourceType {
@@ -377,10 +357,8 @@ func (x *CreateACLResponse) GetAcl() *ACL {
 
 type CreateACLsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the ACLs belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ACLs to create.
-	Values        []*CreateACLsRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*CreateACLsRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -413,13 +391,6 @@ func (x *CreateACLsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CreateACLsRequest.ProtoReflect.Descriptor instead.
 func (*CreateACLsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_acl_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *CreateACLsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *CreateACLsRequest) GetValues() []*CreateACLsRequest_Value {
@@ -476,30 +447,28 @@ func (x *CreateACLsResponse) GetAcls() []*ACL {
 
 type DeleteACLRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the ACL belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ACL resource type to limit to.
-	ResourceType ResourceType `protobuf:"varint,2,opt,name=resource_type,json=resourceType,proto3,enum=buf.kafka.v1beta1.ResourceType" json:"resource_type,omitempty"`
+	ResourceType ResourceType `protobuf:"varint,1,opt,name=resource_type,json=resourceType,proto3,enum=buf.kafka.v1beta1.ResourceType" json:"resource_type,omitempty"`
 	// The ACL resource name to limit to.
 	//
 	// Note that empty is different than "*". If this is the empty string, all resources
 	// of the given ResourceType will be deleted. If this is "*", the "*" ACL entry
 	// for the given ResourceType will be deleted.
-	ResourceName string `protobuf:"bytes,3,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
+	ResourceName string `protobuf:"bytes,2,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
 	// The ACL pattern type to limit to.
-	PatternType PatternType `protobuf:"varint,4,opt,name=pattern_type,json=patternType,proto3,enum=buf.kafka.v1beta1.PatternType" json:"pattern_type,omitempty"`
+	PatternType PatternType `protobuf:"varint,3,opt,name=pattern_type,json=patternType,proto3,enum=buf.kafka.v1beta1.PatternType" json:"pattern_type,omitempty"`
 	// The ACL principal to limit to.
-	Principal string `protobuf:"bytes,5,opt,name=principal,proto3" json:"principal,omitempty"`
+	Principal string `protobuf:"bytes,4,opt,name=principal,proto3" json:"principal,omitempty"`
 	// The ACL host to limit to.
 	//
 	// Note that empty is different than "*". If this is the empty string, all resources
 	// that match other search terms will be deleted. If this is "*", the "*" ACL entry
 	// for the host "*" will be deleted.
-	Host string `protobuf:"bytes,6,opt,name=host,proto3" json:"host,omitempty"`
+	Host string `protobuf:"bytes,5,opt,name=host,proto3" json:"host,omitempty"`
 	// The ACL operation to limit to.
-	Operation ACLOperation `protobuf:"varint,7,opt,name=operation,proto3,enum=buf.kafka.v1beta1.ACLOperation" json:"operation,omitempty"`
+	Operation ACLOperation `protobuf:"varint,6,opt,name=operation,proto3,enum=buf.kafka.v1beta1.ACLOperation" json:"operation,omitempty"`
 	// The ACL permission to limit to.
-	Permission    ACLPermission `protobuf:"varint,8,opt,name=permission,proto3,enum=buf.kafka.v1beta1.ACLPermission" json:"permission,omitempty"`
+	Permission    ACLPermission `protobuf:"varint,7,opt,name=permission,proto3,enum=buf.kafka.v1beta1.ACLPermission" json:"permission,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -532,13 +501,6 @@ func (x *DeleteACLRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteACLRequest.ProtoReflect.Descriptor instead.
 func (*DeleteACLRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_acl_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *DeleteACLRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *DeleteACLRequest) GetResourceType() ResourceType {
@@ -628,10 +590,8 @@ func (*DeleteACLResponse) Descriptor() ([]byte, []int) {
 
 type DeleteACLsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the ACLs belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ACLs to delete.
-	Values        []*DeleteACLsRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*DeleteACLsRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -664,13 +624,6 @@ func (x *DeleteACLsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use DeleteACLsRequest.ProtoReflect.Descriptor instead.
 func (*DeleteACLsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_acl_service_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *DeleteACLsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *DeleteACLsRequest) GetValues() []*DeleteACLsRequest_Value {
@@ -928,47 +881,40 @@ var File_buf_kafka_v1beta1_acl_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_acl_service_proto_rawDesc = "" +
 	"\n" +
-	"#buf/kafka/v1beta1/acl_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/kafka/v1beta1/acl.proto\x1a%buf/kafka/v1beta1/acl_operation.proto\x1a&buf/kafka/v1beta1/acl_permission.proto\x1a$buf/kafka/v1beta1/pattern_type.proto\x1a%buf/kafka/v1beta1/resource_type.proto\x1a\x1bbuf/validate/validate.proto\"\xbc\x05\n" +
+	"#buf/kafka/v1beta1/acl_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/kafka/v1beta1/acl.proto\x1a%buf/kafka/v1beta1/acl_operation.proto\x1a&buf/kafka/v1beta1/acl_permission.proto\x1a$buf/kafka/v1beta1/pattern_type.proto\x1a%buf/kafka/v1beta1/resource_type.proto\x1a\x1bbuf/validate/validate.proto\"\x9d\x05\n" +
 	"\x0fListACLsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12N\n" +
-	"\rresource_type\x18\x04 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\b\xbaH\x05\x82\x01\x02\x10\x01R\fresourceType\x12#\n" +
-	"\rresource_name\x18\x05 \x01(\tR\fresourceName\x12K\n" +
-	"\fpattern_type\x18\x06 \x01(\x0e2\x1e.buf.kafka.v1beta1.PatternTypeB\b\xbaH\x05\x82\x01\x02\x10\x01R\vpatternType\x12\x1c\n" +
-	"\tprincipal\x18\a \x01(\tR\tprincipal\x12\xc4\x01\n" +
-	"\x04host\x18\b \x01(\tB\xaf\x01\xbaH\xab\x01\xba\x01\x93\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12N\n" +
+	"\rresource_type\x18\x03 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\b\xbaH\x05\x82\x01\x02\x10\x01R\fresourceType\x12#\n" +
+	"\rresource_name\x18\x04 \x01(\tR\fresourceName\x12K\n" +
+	"\fpattern_type\x18\x05 \x01(\x0e2\x1e.buf.kafka.v1beta1.PatternTypeB\b\xbaH\x05\x82\x01\x02\x10\x01R\vpatternType\x12\x1c\n" +
+	"\tprincipal\x18\x06 \x01(\tR\tprincipal\x12\xc4\x01\n" +
+	"\x04host\x18\a \x01(\tB\xaf\x01\xbaH\xab\x01\xba\x01\x93\x01\n" +
 	",buf.kafka.admin.v1beta1.ListACLsRequest.host\x123Host must be a valid hostname or '*' for all hosts.\x1a.this == '' || this == '*' || this.isHostname()r\x12\x92\x02\x00\x92\x02\x01*\x92\x02\bacme.comR\x04host\x12G\n" +
-	"\toperation\x18\t \x01(\x0e2\x1f.buf.kafka.v1beta1.ACLOperationB\b\xbaH\x05\x82\x01\x02\x10\x01R\toperation\x12J\n" +
+	"\toperation\x18\b \x01(\x0e2\x1f.buf.kafka.v1beta1.ACLOperationB\b\xbaH\x05\x82\x01\x02\x10\x01R\toperation\x12J\n" +
 	"\n" +
-	"permission\x18\n" +
-	" \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\b\xbaH\x05\x82\x01\x02\x10\x01R\n" +
+	"permission\x18\t \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\b\xbaH\x05\x82\x01\x02\x10\x01R\n" +
 	"permission\"{\n" +
 	"\x10ListACLsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x125\n" +
-	"\x04acls\x18\x02 \x03(\v2\x16.buf.kafka.v1beta1.ACLB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04acls\"\xfb\x04\n" +
-	"\x10CreateACLRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12Q\n" +
-	"\rresource_type\x18\x02 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fresourceType\x12+\n" +
-	"\rresource_name\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fresourceName\x12P\n" +
-	"\fpattern_type\x18\x04 \x01(\x0e2\x1e.buf.kafka.v1beta1.PatternTypeB\r\xbaH\n" +
+	"\x04acls\x18\x02 \x03(\v2\x16.buf.kafka.v1beta1.ACLB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x04acls\"\xdc\x04\n" +
+	"\x10CreateACLRequest\x12Q\n" +
+	"\rresource_type\x18\x01 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fresourceType\x12+\n" +
+	"\rresource_name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fresourceName\x12P\n" +
+	"\fpattern_type\x18\x03 \x01(\x0e2\x1e.buf.kafka.v1beta1.PatternTypeB\r\xbaH\n" +
 	"\xc8\x01\x01\x82\x01\x04\x10\x01 \x02R\vpatternType\x12$\n" +
-	"\tprincipal\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\tprincipal\x12\xb4\x01\n" +
-	"\x04host\x18\x06 \x01(\tB\x9f\x01\xbaH\x9b\x01\xba\x01\x86\x01\n" +
+	"\tprincipal\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\tprincipal\x12\xb4\x01\n" +
+	"\x04host\x18\x05 \x01(\tB\x9f\x01\xbaH\x9b\x01\xba\x01\x86\x01\n" +
 	"-buf.kafka.admin.v1beta1.CreateACLRequest.host\x123Host must be a valid hostname or '*' for all hosts.\x1a this == '*' || this.isHostname()r\x0f\x92\x02\x01*\x92\x02\bacme.comR\x04host\x12J\n" +
-	"\toperation\x18\a \x01(\x0e2\x1f.buf.kafka.v1beta1.ACLOperationB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\toperation\x12M\n" +
+	"\toperation\x18\x06 \x01(\x0e2\x1f.buf.kafka.v1beta1.ACLOperationB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\toperation\x12M\n" +
 	"\n" +
-	"permission\x18\b \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
+	"permission\x18\a \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
 	"permission\"E\n" +
 	"\x11CreateACLResponse\x120\n" +
-	"\x03acl\x18\x01 \x01(\v2\x16.buf.kafka.v1beta1.ACLB\x06\xbaH\x03\xc8\x01\x01R\x03acl\"\xde\x05\n" +
-	"\x11CreateACLsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12O\n" +
-	"\x06values\x18\x02 \x03(\v2*.buf.kafka.v1beta1.CreateACLsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xd8\x04\n" +
+	"\x03acl\x18\x01 \x01(\v2\x16.buf.kafka.v1beta1.ACLB\x06\xbaH\x03\xc8\x01\x01R\x03acl\"\xbf\x05\n" +
+	"\x11CreateACLsRequest\x12O\n" +
+	"\x06values\x18\x01 \x03(\v2*.buf.kafka.v1beta1.CreateACLsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xd8\x04\n" +
 	"\x05Value\x12Q\n" +
 	"\rresource_type\x18\x01 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fresourceType\x12+\n" +
 	"\rresource_name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fresourceName\x12P\n" +
@@ -982,25 +928,21 @@ const file_buf_kafka_v1beta1_acl_service_proto_rawDesc = "" +
 	"permission\x18\a \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
 	"permission\"M\n" +
 	"\x12CreateACLsResponse\x127\n" +
-	"\x04acls\x18\x01 \x03(\v2\x16.buf.kafka.v1beta1.ACLB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x04acls\"\xfa\x04\n" +
-	"\x10DeleteACLRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12Q\n" +
-	"\rresource_type\x18\x02 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fresourceType\x12#\n" +
-	"\rresource_name\x18\x03 \x01(\tR\fresourceName\x12N\n" +
-	"\fpattern_type\x18\x04 \x01(\x0e2\x1e.buf.kafka.v1beta1.PatternTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\vpatternType\x12\x1c\n" +
-	"\tprincipal\x18\x05 \x01(\tR\tprincipal\x12\xc5\x01\n" +
-	"\x04host\x18\x06 \x01(\tB\xb0\x01\xbaH\xac\x01\xba\x01\x94\x01\n" +
+	"\x04acls\x18\x01 \x03(\v2\x16.buf.kafka.v1beta1.ACLB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x04acls\"\xdb\x04\n" +
+	"\x10DeleteACLRequest\x12Q\n" +
+	"\rresource_type\x18\x01 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fresourceType\x12#\n" +
+	"\rresource_name\x18\x02 \x01(\tR\fresourceName\x12N\n" +
+	"\fpattern_type\x18\x03 \x01(\x0e2\x1e.buf.kafka.v1beta1.PatternTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\vpatternType\x12\x1c\n" +
+	"\tprincipal\x18\x04 \x01(\tR\tprincipal\x12\xc5\x01\n" +
+	"\x04host\x18\x05 \x01(\tB\xb0\x01\xbaH\xac\x01\xba\x01\x94\x01\n" +
 	"-buf.kafka.admin.v1beta1.DeleteACLRequest.host\x123Host must be a valid hostname or '*' for all hosts.\x1a.this == '' || this == '*' || this.isHostname()r\x12\x92\x02\x00\x92\x02\x01*\x92\x02\bacme.comR\x04host\x12J\n" +
-	"\toperation\x18\a \x01(\x0e2\x1f.buf.kafka.v1beta1.ACLOperationB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\toperation\x12M\n" +
+	"\toperation\x18\x06 \x01(\x0e2\x1f.buf.kafka.v1beta1.ACLOperationB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\toperation\x12M\n" +
 	"\n" +
-	"permission\x18\b \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
+	"permission\x18\a \x01(\x0e2 .buf.kafka.v1beta1.ACLPermissionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\n" +
 	"permission\"\x13\n" +
-	"\x11DeleteACLResponse\"\xdd\x05\n" +
-	"\x11DeleteACLsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12O\n" +
-	"\x06values\x18\x02 \x03(\v2*.buf.kafka.v1beta1.DeleteACLsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xd7\x04\n" +
+	"\x11DeleteACLResponse\"\xbe\x05\n" +
+	"\x11DeleteACLsRequest\x12O\n" +
+	"\x06values\x18\x01 \x03(\v2*.buf.kafka.v1beta1.DeleteACLsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xd7\x04\n" +
 	"\x05Value\x12Q\n" +
 	"\rresource_type\x18\x01 \x01(\x0e2\x1f.buf.kafka.v1beta1.ResourceTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fresourceType\x12#\n" +
 	"\rresource_name\x18\x02 \x01(\tR\fresourceName\x12N\n" +

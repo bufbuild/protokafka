@@ -14,7 +14,7 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 
 // Operate on configuration.
 service ConfigService {
-  // List Config entries for a specified Cluster.
+  // List Config entries for a cluster.
   rpc ListClusterConfigEntries(ListClusterConfigEntriesRequest) returns (ListClusterConfigEntriesResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
@@ -45,8 +45,6 @@ message ListClusterConfigEntriesRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster.
-  string cluster_id = 3;
 }
 
 message ListClusterConfigEntriesResponse {
@@ -67,10 +65,8 @@ message ListBrokerConfigEntriesRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster.
-  string cluster_id = 3;
   // The ID of the Broker.
-  int32 broker_id = 4 [(buf.validate.field).int32.gte = 0];
+  int32 broker_id = 3 [(buf.validate.field).int32.gte = 0];
 }
 
 message ListBrokerConfigEntriesResponse {
@@ -91,10 +87,8 @@ message ListTopicConfigEntriesRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster.
-  string cluster_id = 3;
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 4 [(buf.validate.field).required = true];
+  TopicRef topic_ref = 3 [(buf.validate.field).required = true];
 }
 
 message ListTopicConfigEntriesResponse {
@@ -107,10 +101,8 @@ message ListTopicConfigEntriesResponse {
 }
 
 message UpdateConfigEntryRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The configuration name.
-  string name = 2 [
+  string name = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
   ];
@@ -118,7 +110,7 @@ message UpdateConfigEntryRequest {
   //
   // If not present, this indicates to delete any dynamically-set config and
   // to revert to the default.
-  optional string value = 3;
+  optional string value = 2;
 }
 
 message UpdateConfigEntryResponse {
@@ -140,10 +132,8 @@ message UpdateConfigEntriesRequest {
     // to revert to the default.
     optional string value = 2;
   }
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The Config entries to update.
-  repeated Value values = 2 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];

@@ -57,7 +57,7 @@ type GroupServiceClient interface {
 	GetGroup(context.Context, *connect.Request[v1beta1.GetGroupRequest]) (*connect.Response[v1beta1.GetGroupResponse], error)
 	// Get Groups.
 	GetGroups(context.Context, *connect.Request[v1beta1.GetGroupsRequest]) (*connect.Response[v1beta1.GetGroupsResponse], error)
-	// List Groups for a specific Cluster.
+	// List Groups.
 	ListGroups(context.Context, *connect.Request[v1beta1.ListGroupsRequest]) (*connect.Response[v1beta1.ListGroupsResponse], error)
 	// Delete a Group.
 	//
@@ -158,7 +158,7 @@ type GroupServiceHandler interface {
 	GetGroup(context.Context, *connect.Request[v1beta1.GetGroupRequest]) (*connect.Response[v1beta1.GetGroupResponse], error)
 	// Get Groups.
 	GetGroups(context.Context, *connect.Request[v1beta1.GetGroupsRequest]) (*connect.Response[v1beta1.GetGroupsResponse], error)
-	// List Groups for a specific Cluster.
+	// List Groups.
 	ListGroups(context.Context, *connect.Request[v1beta1.ListGroupsRequest]) (*connect.Response[v1beta1.ListGroupsResponse], error)
 	// Delete a Group.
 	//

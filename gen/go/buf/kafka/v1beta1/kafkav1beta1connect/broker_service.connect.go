@@ -53,7 +53,7 @@ type BrokerServiceClient interface {
 	GetBroker(context.Context, *connect.Request[v1beta1.GetBrokerRequest]) (*connect.Response[v1beta1.GetBrokerResponse], error)
 	// Get Brokers by ID.
 	GetBrokers(context.Context, *connect.Request[v1beta1.GetBrokersRequest]) (*connect.Response[v1beta1.GetBrokersResponse], error)
-	// List Brokers for a specific Cluster.
+	// List Brokers.
 	ListBrokers(context.Context, *connect.Request[v1beta1.ListBrokersRequest]) (*connect.Response[v1beta1.ListBrokersResponse], error)
 }
 
@@ -120,7 +120,7 @@ type BrokerServiceHandler interface {
 	GetBroker(context.Context, *connect.Request[v1beta1.GetBrokerRequest]) (*connect.Response[v1beta1.GetBrokerResponse], error)
 	// Get Brokers by ID.
 	GetBrokers(context.Context, *connect.Request[v1beta1.GetBrokersRequest]) (*connect.Response[v1beta1.GetBrokersResponse], error)
-	// List Brokers for a specific Cluster.
+	// List Brokers.
 	ListBrokers(context.Context, *connect.Request[v1beta1.ListBrokersRequest]) (*connect.Response[v1beta1.ListBrokersResponse], error)
 }
 

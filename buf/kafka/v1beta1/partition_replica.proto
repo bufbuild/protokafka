@@ -12,15 +12,13 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 
 // A replica of a Partition.
 message PartitionReplica {
-  // The ID of the Cluster that contains the Partition.
-  string cluster_id = 1;
   // The ID of the Topic that contains the Partition.
-  string topic_id = 2 [
+  string topic_id = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.uuid = true
   ];
   // The name of the Topic that contains the Partition.
-  string topic_name = 3 [
+  string topic_name = 2 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
@@ -30,11 +28,11 @@ message PartitionReplica {
   // This will be between 0 and (num_partitions - 1).
   //
   // Unique within a given Topic.
-  int32 partition_number = 4 [(buf.validate.field).int32.gte = 0];
+  int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
   // The ID of the Broker.
-  int32 broker_id = 5 [(buf.validate.field).int32.gte = 0];
+  int32 broker_id = 4 [(buf.validate.field).int32.gte = 0];
   // True if this Replica is the leader of the Partition.
-  bool is_leader = 6;
+  bool is_leader = 5;
   // True if this Replica is in sync.
-  bool is_in_sync = 7;
+  bool is_in_sync = 6;
 }
