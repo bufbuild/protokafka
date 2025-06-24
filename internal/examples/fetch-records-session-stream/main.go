@@ -1,16 +1,6 @@
 // Copyright 2025 Buf Technologies, Inc.
 //
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// All rights reserved.
 
 // Package main implements fetching of records using StreamGroupSession.
 package main
@@ -107,9 +97,7 @@ func run(ctx context.Context) (retErr error) {
 				updateValues = append(updateValues, &kafkav1beta1.UpdateGroupOffsetsRequest_Value{
 					GroupId: "group-1",
 					TopicRef: &kafkav1beta1.TopicRef{
-						Value: &kafkav1beta1.TopicRef_Id{
-							Id: topicID,
-						},
+						Id: topicID,
 					},
 					PartitionNumber: partitionNumber,
 					Offset:          nextOffset,

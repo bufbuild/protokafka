@@ -5,6 +5,8 @@
 ![License](https://img.shields.io/github/license/bufbuild/protokafka)
 [![Slack](https://img.shields.io/badge/Slack-Buf-%23e01563)](https://buf.build/links/slack)
 
+**CONFIDENTIAL**
+**DO NOT SHARE**
 
 ## Motivation
 
