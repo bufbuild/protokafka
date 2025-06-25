@@ -29,7 +29,7 @@ const (
 type GetPartitionReplicaRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The ID of the Partition.
 	PartitionNumber int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	// The ID of the Broker.
@@ -68,11 +68,11 @@ func (*GetPartitionReplicaRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_replica_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *GetPartitionReplicaRequest) GetTopicRef() *TopicRef {
+func (x *GetPartitionReplicaRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 func (x *GetPartitionReplicaRequest) GetPartitionNumber() int32 {
@@ -237,7 +237,7 @@ type ListPartitionReplicasRequest struct {
 	// The ID of the Broker.
 	BrokerId *int32 `protobuf:"varint,3,opt,name=broker_id,json=brokerId,proto3,oneof" json:"broker_id,omitempty"`
 	// The reference to the Topic to list for, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,4,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef string `protobuf:"bytes,4,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The Partition number to list for.
 	//
 	// May only be set if topic_ref is set.
@@ -297,11 +297,11 @@ func (x *ListPartitionReplicasRequest) GetBrokerId() int32 {
 	return 0
 }
 
-func (x *ListPartitionReplicasRequest) GetTopicRef() *TopicRef {
+func (x *ListPartitionReplicasRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 func (x *ListPartitionReplicasRequest) GetPartitionNumber() int32 {
@@ -371,7 +371,7 @@ func (x *ListPartitionReplicasResponse) GetPartitionReplicas() []*PartitionRepli
 type GetPartitionReplicasRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The ID of the Partition.
 	PartitionNumber int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	// The ID of the Broker.
@@ -410,11 +410,11 @@ func (*GetPartitionReplicasRequest_Value) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_replica_service_proto_rawDescGZIP(), []int{2, 0}
 }
 
-func (x *GetPartitionReplicasRequest_Value) GetTopicRef() *TopicRef {
+func (x *GetPartitionReplicasRequest_Value) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 func (x *GetPartitionReplicasRequest_Value) GetPartitionNumber() int32 {
@@ -435,27 +435,27 @@ var File_buf_kafka_v1beta1_partition_replica_service_proto protoreflect.FileDesc
 
 const file_buf_kafka_v1beta1_partition_replica_service_proto_rawDesc = "" +
 	"\n" +
-	"1buf/kafka/v1beta1/partition_replica_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/partition_replica.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xb8\x01\n" +
-	"\x1aGetPartitionReplicaRequest\x12@\n" +
-	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
+	"1buf/kafka/v1beta1/partition_replica_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/partition_replica.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\xa0\x01\n" +
+	"\x1aGetPartitionReplicaRequest\x12(\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
 	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"w\n" +
 	"\x1bGetPartitionReplicaResponse\x12X\n" +
-	"\x11partition_replica\x18\x01 \x01(\v2#.buf.kafka.v1beta1.PartitionReplicaB\x06\xbaH\x03\xc8\x01\x01R\x10partitionReplica\"\x9e\x02\n" +
+	"\x11partition_replica\x18\x01 \x01(\v2#.buf.kafka.v1beta1.PartitionReplicaB\x06\xbaH\x03\xc8\x01\x01R\x10partitionReplica\"\x86\x02\n" +
 	"\x1bGetPartitionReplicasRequest\x12Y\n" +
-	"\x06values\x18\x01 \x03(\v24.buf.kafka.v1beta1.GetPartitionReplicasRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xa3\x01\n" +
-	"\x05Value\x12@\n" +
-	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
+	"\x06values\x18\x01 \x03(\v24.buf.kafka.v1beta1.GetPartitionReplicasRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x8b\x01\n" +
+	"\x05Value\x12(\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
 	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"\x7f\n" +
 	"\x1cGetPartitionReplicasResponse\x12_\n" +
-	"\x12partition_replicas\x18\x01 \x03(\v2#.buf.kafka.v1beta1.PartitionReplicaB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x11partitionReplicas\"\xf2\x03\n" +
+	"\x12partition_replicas\x18\x01 \x03(\v2#.buf.kafka.v1beta1.PartitionReplicaB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x11partitionReplicas\"\xe5\x03\n" +
 	"\x1cListPartitionReplicasRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12)\n" +
-	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\bbrokerId\x88\x01\x01\x128\n" +
-	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefR\btopicRef\x127\n" +
+	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\bbrokerId\x88\x01\x01\x12+\n" +
+	"\ttopic_ref\x18\x04 \x01(\tB\x0e\xbaH\v\xd8\x01\x01r\x06г\xae\xb1\x02\x01R\btopicRef\x127\n" +
 	"\x10partition_number\x18\x05 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x01R\x0fpartitionNumber\x88\x01\x01:\xc0\x01\xbaH\xbc\x01\x1a\xb9\x01\n" +
 	"Ibuf.kafka.v1beta1.ListPartitionReplicasRequest.topic_ref_partition_number\x128topic_ref must be present if partition_number is present\x1a2!has(this.partition_number) || has(this.topic_ref)B\f\n" +
 	"\n" +
@@ -491,28 +491,24 @@ var file_buf_kafka_v1beta1_partition_replica_service_proto_goTypes = []any{
 	(*ListPartitionReplicasRequest)(nil),      // 4: buf.kafka.v1beta1.ListPartitionReplicasRequest
 	(*ListPartitionReplicasResponse)(nil),     // 5: buf.kafka.v1beta1.ListPartitionReplicasResponse
 	(*GetPartitionReplicasRequest_Value)(nil), // 6: buf.kafka.v1beta1.GetPartitionReplicasRequest.Value
-	(*TopicRef)(nil),                          // 7: buf.kafka.v1beta1.TopicRef
-	(*PartitionReplica)(nil),                  // 8: buf.kafka.v1beta1.PartitionReplica
+	(*PartitionReplica)(nil),                  // 7: buf.kafka.v1beta1.PartitionReplica
 }
 var file_buf_kafka_v1beta1_partition_replica_service_proto_depIdxs = []int32{
-	7,  // 0: buf.kafka.v1beta1.GetPartitionReplicaRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	8,  // 1: buf.kafka.v1beta1.GetPartitionReplicaResponse.partition_replica:type_name -> buf.kafka.v1beta1.PartitionReplica
-	6,  // 2: buf.kafka.v1beta1.GetPartitionReplicasRequest.values:type_name -> buf.kafka.v1beta1.GetPartitionReplicasRequest.Value
-	8,  // 3: buf.kafka.v1beta1.GetPartitionReplicasResponse.partition_replicas:type_name -> buf.kafka.v1beta1.PartitionReplica
-	7,  // 4: buf.kafka.v1beta1.ListPartitionReplicasRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	8,  // 5: buf.kafka.v1beta1.ListPartitionReplicasResponse.partition_replicas:type_name -> buf.kafka.v1beta1.PartitionReplica
-	7,  // 6: buf.kafka.v1beta1.GetPartitionReplicasRequest.Value.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	0,  // 7: buf.kafka.v1beta1.PartitionReplicaService.GetPartitionReplica:input_type -> buf.kafka.v1beta1.GetPartitionReplicaRequest
-	2,  // 8: buf.kafka.v1beta1.PartitionReplicaService.GetPartitionReplicas:input_type -> buf.kafka.v1beta1.GetPartitionReplicasRequest
-	4,  // 9: buf.kafka.v1beta1.PartitionReplicaService.ListPartitionReplicas:input_type -> buf.kafka.v1beta1.ListPartitionReplicasRequest
-	1,  // 10: buf.kafka.v1beta1.PartitionReplicaService.GetPartitionReplica:output_type -> buf.kafka.v1beta1.GetPartitionReplicaResponse
-	3,  // 11: buf.kafka.v1beta1.PartitionReplicaService.GetPartitionReplicas:output_type -> buf.kafka.v1beta1.GetPartitionReplicasResponse
-	5,  // 12: buf.kafka.v1beta1.PartitionReplicaService.ListPartitionReplicas:output_type -> buf.kafka.v1beta1.ListPartitionReplicasResponse
-	10, // [10:13] is the sub-list for method output_type
-	7,  // [7:10] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	7, // 0: buf.kafka.v1beta1.GetPartitionReplicaResponse.partition_replica:type_name -> buf.kafka.v1beta1.PartitionReplica
+	6, // 1: buf.kafka.v1beta1.GetPartitionReplicasRequest.values:type_name -> buf.kafka.v1beta1.GetPartitionReplicasRequest.Value
+	7, // 2: buf.kafka.v1beta1.GetPartitionReplicasResponse.partition_replicas:type_name -> buf.kafka.v1beta1.PartitionReplica
+	7, // 3: buf.kafka.v1beta1.ListPartitionReplicasResponse.partition_replicas:type_name -> buf.kafka.v1beta1.PartitionReplica
+	0, // 4: buf.kafka.v1beta1.PartitionReplicaService.GetPartitionReplica:input_type -> buf.kafka.v1beta1.GetPartitionReplicaRequest
+	2, // 5: buf.kafka.v1beta1.PartitionReplicaService.GetPartitionReplicas:input_type -> buf.kafka.v1beta1.GetPartitionReplicasRequest
+	4, // 6: buf.kafka.v1beta1.PartitionReplicaService.ListPartitionReplicas:input_type -> buf.kafka.v1beta1.ListPartitionReplicasRequest
+	1, // 7: buf.kafka.v1beta1.PartitionReplicaService.GetPartitionReplica:output_type -> buf.kafka.v1beta1.GetPartitionReplicaResponse
+	3, // 8: buf.kafka.v1beta1.PartitionReplicaService.GetPartitionReplicas:output_type -> buf.kafka.v1beta1.GetPartitionReplicasResponse
+	5, // 9: buf.kafka.v1beta1.PartitionReplicaService.ListPartitionReplicas:output_type -> buf.kafka.v1beta1.ListPartitionReplicasResponse
+	7, // [7:10] is the sub-list for method output_type
+	4, // [4:7] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_buf_kafka_v1beta1_partition_replica_service_proto_init() }
@@ -521,7 +517,7 @@ func file_buf_kafka_v1beta1_partition_replica_service_proto_init() {
 		return
 	}
 	file_buf_kafka_v1beta1_partition_replica_proto_init()
-	file_buf_kafka_v1beta1_topic_ref_proto_init()
+	file_buf_kafka_v1beta1_topic_id_or_name_proto_init()
 	file_buf_kafka_v1beta1_partition_replica_service_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

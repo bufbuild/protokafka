@@ -95,10 +95,8 @@ func run(ctx context.Context) (retErr error) {
 		for topicID, partitionOffsets := range offsetMap {
 			for partitionNumber, nextOffset := range partitionOffsets {
 				updateValues = append(updateValues, &kafkav1beta1.UpdateGroupOffsetsRequest_Value{
-					GroupId: "group-1",
-					TopicRef: &kafkav1beta1.TopicRef{
-						Id: topicID,
-					},
+					GroupId:         "group-1",
+					TopicRef:        topicID,
 					PartitionNumber: partitionNumber,
 					Offset:          nextOffset,
 					GroupSessionId:  groupSessionID,

@@ -274,7 +274,7 @@ type ListTopicConfigEntriesRequest struct {
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      string `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -323,11 +323,11 @@ func (x *ListTopicConfigEntriesRequest) GetPageToken() string {
 	return ""
 }
 
-func (x *ListTopicConfigEntriesRequest) GetTopicRef() *TopicRef {
+func (x *ListTopicConfigEntriesRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 type ListTopicConfigEntriesResponse struct {
@@ -640,7 +640,7 @@ var File_buf_kafka_v1beta1_config_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_config_service_proto_rawDesc = "" +
 	"\n" +
-	"&buf/kafka/v1beta1/config_service.proto\x12\x11buf.kafka.v1beta1\x1a$buf/kafka/v1beta1/config_entry.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"q\n" +
+	"&buf/kafka/v1beta1/config_service.proto\x12\x11buf.kafka.v1beta1\x1a$buf/kafka/v1beta1/config_entry.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"q\n" +
 	"\x1fListClusterConfigEntriesRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
@@ -655,12 +655,12 @@ const file_buf_kafka_v1beta1_config_service_proto_rawDesc = "" +
 	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"\xa5\x01\n" +
 	"\x1fListBrokerConfigEntriesResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12P\n" +
-	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\xb1\x01\n" +
+	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\x99\x01\n" +
 	"\x1dListTopicConfigEntriesRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12@\n" +
-	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"\xa4\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12(\n" +
+	"\ttopic_ref\x18\x03 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\"\xa4\x01\n" +
 	"\x1eListTopicConfigEntriesResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12P\n" +
 	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"{\n" +
@@ -712,31 +712,29 @@ var file_buf_kafka_v1beta1_config_service_proto_goTypes = []any{
 	(*UpdateConfigEntriesResponse)(nil),      // 9: buf.kafka.v1beta1.UpdateConfigEntriesResponse
 	(*UpdateConfigEntriesRequest_Value)(nil), // 10: buf.kafka.v1beta1.UpdateConfigEntriesRequest.Value
 	(*ConfigEntry)(nil),                      // 11: buf.kafka.v1beta1.ConfigEntry
-	(*TopicRef)(nil),                         // 12: buf.kafka.v1beta1.TopicRef
 }
 var file_buf_kafka_v1beta1_config_service_proto_depIdxs = []int32{
 	11, // 0: buf.kafka.v1beta1.ListClusterConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
 	11, // 1: buf.kafka.v1beta1.ListBrokerConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	12, // 2: buf.kafka.v1beta1.ListTopicConfigEntriesRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	11, // 3: buf.kafka.v1beta1.ListTopicConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	11, // 4: buf.kafka.v1beta1.UpdateConfigEntryResponse.config_entry:type_name -> buf.kafka.v1beta1.ConfigEntry
-	10, // 5: buf.kafka.v1beta1.UpdateConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.UpdateConfigEntriesRequest.Value
-	11, // 6: buf.kafka.v1beta1.UpdateConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	0,  // 7: buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries:input_type -> buf.kafka.v1beta1.ListClusterConfigEntriesRequest
-	2,  // 8: buf.kafka.v1beta1.ConfigService.ListBrokerConfigEntries:input_type -> buf.kafka.v1beta1.ListBrokerConfigEntriesRequest
-	4,  // 9: buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries:input_type -> buf.kafka.v1beta1.ListTopicConfigEntriesRequest
-	6,  // 10: buf.kafka.v1beta1.ConfigService.UpdateConfigEntry:input_type -> buf.kafka.v1beta1.UpdateConfigEntryRequest
-	8,  // 11: buf.kafka.v1beta1.ConfigService.UpdateConfigEntries:input_type -> buf.kafka.v1beta1.UpdateConfigEntriesRequest
-	1,  // 12: buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries:output_type -> buf.kafka.v1beta1.ListClusterConfigEntriesResponse
-	3,  // 13: buf.kafka.v1beta1.ConfigService.ListBrokerConfigEntries:output_type -> buf.kafka.v1beta1.ListBrokerConfigEntriesResponse
-	5,  // 14: buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries:output_type -> buf.kafka.v1beta1.ListTopicConfigEntriesResponse
-	7,  // 15: buf.kafka.v1beta1.ConfigService.UpdateConfigEntry:output_type -> buf.kafka.v1beta1.UpdateConfigEntryResponse
-	9,  // 16: buf.kafka.v1beta1.ConfigService.UpdateConfigEntries:output_type -> buf.kafka.v1beta1.UpdateConfigEntriesResponse
-	12, // [12:17] is the sub-list for method output_type
-	7,  // [7:12] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	11, // 2: buf.kafka.v1beta1.ListTopicConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	11, // 3: buf.kafka.v1beta1.UpdateConfigEntryResponse.config_entry:type_name -> buf.kafka.v1beta1.ConfigEntry
+	10, // 4: buf.kafka.v1beta1.UpdateConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.UpdateConfigEntriesRequest.Value
+	11, // 5: buf.kafka.v1beta1.UpdateConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	0,  // 6: buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries:input_type -> buf.kafka.v1beta1.ListClusterConfigEntriesRequest
+	2,  // 7: buf.kafka.v1beta1.ConfigService.ListBrokerConfigEntries:input_type -> buf.kafka.v1beta1.ListBrokerConfigEntriesRequest
+	4,  // 8: buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries:input_type -> buf.kafka.v1beta1.ListTopicConfigEntriesRequest
+	6,  // 9: buf.kafka.v1beta1.ConfigService.UpdateConfigEntry:input_type -> buf.kafka.v1beta1.UpdateConfigEntryRequest
+	8,  // 10: buf.kafka.v1beta1.ConfigService.UpdateConfigEntries:input_type -> buf.kafka.v1beta1.UpdateConfigEntriesRequest
+	1,  // 11: buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries:output_type -> buf.kafka.v1beta1.ListClusterConfigEntriesResponse
+	3,  // 12: buf.kafka.v1beta1.ConfigService.ListBrokerConfigEntries:output_type -> buf.kafka.v1beta1.ListBrokerConfigEntriesResponse
+	5,  // 13: buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries:output_type -> buf.kafka.v1beta1.ListTopicConfigEntriesResponse
+	7,  // 14: buf.kafka.v1beta1.ConfigService.UpdateConfigEntry:output_type -> buf.kafka.v1beta1.UpdateConfigEntryResponse
+	9,  // 15: buf.kafka.v1beta1.ConfigService.UpdateConfigEntries:output_type -> buf.kafka.v1beta1.UpdateConfigEntriesResponse
+	11, // [11:16] is the sub-list for method output_type
+	6,  // [6:11] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_buf_kafka_v1beta1_config_service_proto_init() }
@@ -745,7 +743,7 @@ func file_buf_kafka_v1beta1_config_service_proto_init() {
 		return
 	}
 	file_buf_kafka_v1beta1_config_entry_proto_init()
-	file_buf_kafka_v1beta1_topic_ref_proto_init()
+	file_buf_kafka_v1beta1_topic_id_or_name_proto_init()
 	file_buf_kafka_v1beta1_config_service_proto_msgTypes[6].OneofWrappers = []any{}
 	file_buf_kafka_v1beta1_config_service_proto_msgTypes[10].OneofWrappers = []any{}
 	type x struct{}

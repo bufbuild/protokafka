@@ -7,7 +7,7 @@ syntax = "proto3";
 package buf.kafka.v1beta1;
 
 import "buf/kafka/v1beta1/group_offset.proto";
-import "buf/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/topic_id_or_name.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf/kafka/v1beta1";
@@ -51,7 +51,7 @@ message GetGroupOffsetRequest {
   // The ID of the Group.
   string group_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  string topic_ref = 2 [(buf.validate.field).string.(topic_id_or_name) = true];
   // The partition number.
   int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
 }
@@ -67,7 +67,7 @@ message GetGroupOffsetsRequest {
     // The ID of the Group.
     string group_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+    string topic_ref = 2 [(buf.validate.field).string.(topic_id_or_name) = true];
     // The partition id.
     int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
   }
@@ -101,7 +101,10 @@ message ListGroupOffsetsRequest {
   // The reference to the Topic, either an ID or a name.
   //
   // If empty, offsets for all topics are returned.
-  TopicRef topic_ref = 4;
+  string topic_ref = 4 [
+    (buf.validate.field).string.(topic_id_or_name) = true,
+    (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED
+  ];
 }
 
 message ListGroupOffsetsResponse {
@@ -117,7 +120,7 @@ message UpdateGroupOffsetRequest {
   // The ID of the Group that contains the offset.
   string group_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  string topic_ref = 2 [(buf.validate.field).string.(topic_id_or_name) = true];
   // The ID of the Partition that contains the offset.
   int32 partition_number = 3 [
     (buf.validate.field).int32.gte = 0,
@@ -144,7 +147,7 @@ message UpdateGroupOffsetsRequest {
     // The ID of the Group.
     string group_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+    string topic_ref = 2 [(buf.validate.field).string.(topic_id_or_name) = true];
     // The partition ID to update.
     int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
     // The offset to set.
@@ -176,7 +179,7 @@ message DeleteGroupOffsetRequest {
   // The ID of the Group.
   string group_id = 1 [(buf.validate.field).required = true];
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  string topic_ref = 2 [(buf.validate.field).string.(topic_id_or_name) = true];
   // The partition IDs to limit to.
   //
   // If empty, offsets for all partitions are deleted.
@@ -194,7 +197,7 @@ message DeleteGroupOffsetsRequest {
     // The ID of the Group.
     string group_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 3 [(buf.validate.field).required = true];
+    string topic_ref = 3 [(buf.validate.field).string.(topic_id_or_name) = true];
     // The partition IDs to limit to.
     //
     // If empty, offsets for all partitions are deleted.

@@ -31,9 +31,7 @@ func run(ctx context.Context) error {
 		ctx,
 		connect.NewRequest(
 			&kafkav1beta1.ProduceRecordRequest{
-				TopicRef: &kafkav1beta1.TopicRef{
-					Name: "topic-1",
-				},
+				TopicRef: "topic-1",
 				Record: &kafkav1beta1.Record{
 					Key:   []byte("key-1"),
 					Value: []byte("value-1"),

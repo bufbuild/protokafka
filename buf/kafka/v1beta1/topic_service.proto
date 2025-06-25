@@ -7,7 +7,7 @@ syntax = "proto3";
 package buf.kafka.v1beta1;
 
 import "buf/kafka/v1beta1/topic.proto";
-import "buf/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/topic_id_or_name.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf/kafka/v1beta1";
@@ -54,7 +54,7 @@ service TopicService {
 
 message GetTopicRequest {
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
 }
 
 message GetTopicResponse {
@@ -64,10 +64,10 @@ message GetTopicResponse {
 
 message GetTopicsRequest {
   // The Topics to request.
-  repeated TopicRef topic_refs = 1 [
+  repeated string topic_refs = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000,
-    (buf.validate.field).repeated.items.required = true
+    (buf.validate.field).repeated.items.string.(topic_id_or_name) = true
   ];
 }
 
@@ -151,7 +151,7 @@ message CreateTopicsResponse {
 
 message UpdateTopicRequest {
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
   // The replication factor.
   optional int32 replication_factor = 2 [(buf.validate.field).int32.gte = 1];
   // The number of partitions.
@@ -167,7 +167,7 @@ message UpdateTopicsRequest {
   // An individual request to update a Topic.
   message Value {
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+    string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
     // The replication factor.
     optional int32 replication_factor = 2 [(buf.validate.field).int32.gte = 1];
     // The number of partitions.
@@ -191,17 +191,17 @@ message UpdateTopicsResponse {
 
 message DeleteTopicRequest {
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
 }
 
 message DeleteTopicResponse {}
 
 message DeleteTopicsRequest {
   // The Topics to delete.
-  repeated TopicRef topic_refs = 1 [
+  repeated string topic_refs = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000,
-    (buf.validate.field).repeated.items.required = true
+    (buf.validate.field).repeated.items.string.(topic_id_or_name) = true
   ];
 }
 

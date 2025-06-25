@@ -1,0 +1,36 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// All rights reserved.
+
+syntax = "proto2";
+
+package buf.kafka.v1beta1;
+
+import "buf/validate/validate.proto";
+
+option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf/kafka/v1beta1";
+
+extend buf.validate.StringRules {
+  // A validation rule to validate that a string field is either:
+  //
+  // - A valid UUID as defined in [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122#section-4.1.2).
+  // - A valid Kafka topic name, which is a string of length 1 to 249 using only the characters [a-ZA-Z0-9._-].
+  //
+  // Topics can be referenced by either an ID or a name within requests. IDs were added in
+  // KIP-516 to provide a consistent reference to a Topic, so that if a Topic with
+  // the same name is deleted and re-created, the new Topic would have a different ID.
+  //
+  // You must use (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED if you would like empty string fields to be ignored.
+  optional bool topic_id_or_name = 80048954 [
+    (buf.validate.predefined).cel = {
+      id: "string.topic_id_or_name"
+      message: "value must be either a valid Kafka topic ID (a UUID) or a valid Kafka topic name (a string of length 1 to 249 using characters [a-zA-Z0-9._-])"
+      expression: "this == '' || this.matches('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[a-zA-Z0-9._-]{1,249})$')"
+    },
+    (buf.validate.predefined).cel = {
+      id: "string.topic_id_or_name_empty"
+      message: "value is empty, which is not a valid Kafka topic ID or name"
+      expression: "this != ''"
+    }
+  ];
+}

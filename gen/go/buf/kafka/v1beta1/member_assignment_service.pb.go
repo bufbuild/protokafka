@@ -33,7 +33,7 @@ type GetMemberAssignmentRequest struct {
 	// The ID of the Member.
 	MemberId string `protobuf:"bytes,2,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
 	// The reference to the Topic of the assignment, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      string `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -82,11 +82,11 @@ func (x *GetMemberAssignmentRequest) GetMemberId() string {
 	return ""
 }
 
-func (x *GetMemberAssignmentRequest) GetTopicRef() *TopicRef {
+func (x *GetMemberAssignmentRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 type GetMemberAssignmentResponse struct {
@@ -475,7 +475,7 @@ type UpdateMemberAssignmentsRequest_Value struct {
 	// The ID of the Member.
 	MemberId string `protobuf:"bytes,1,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef string `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The Partitions to assign.
 	PartitionNumbers []int32 `protobuf:"varint,3,rep,packed,name=partition_numbers,json=partitionNumbers,proto3" json:"partition_numbers,omitempty"`
 	unknownFields    protoimpl.UnknownFields
@@ -519,11 +519,11 @@ func (x *UpdateMemberAssignmentsRequest_Value) GetMemberId() string {
 	return ""
 }
 
-func (x *UpdateMemberAssignmentsRequest_Value) GetTopicRef() *TopicRef {
+func (x *UpdateMemberAssignmentsRequest_Value) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 func (x *UpdateMemberAssignmentsRequest_Value) GetPartitionNumbers() []int32 {
@@ -537,11 +537,11 @@ var File_buf_kafka_v1beta1_member_assignment_service_proto protoreflect.FileDesc
 
 const file_buf_kafka_v1beta1_member_assignment_service_proto_rawDesc = "" +
 	"\n" +
-	"1buf/kafka/v1beta1/member_assignment_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/member_assignment.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xa6\x01\n" +
+	"1buf/kafka/v1beta1/member_assignment_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/member_assignment.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\x8e\x01\n" +
 	"\x1aGetMemberAssignmentRequest\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
-	"\tmember_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12@\n" +
-	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"w\n" +
+	"\tmember_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12(\n" +
+	"\ttopic_ref\x18\x03 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\"w\n" +
 	"\x1bGetMemberAssignmentResponse\x12X\n" +
 	"\x11member_assignment\x18\x01 \x01(\v2#.buf.kafka.v1beta1.MemberAssignmentB\x06\xbaH\x03\xc8\x01\x01R\x10memberAssignment\"\xae\x01\n" +
 	"\x1cListMemberAssignmentsRequest\x12%\n" +
@@ -552,14 +552,14 @@ const file_buf_kafka_v1beta1_member_assignment_service_proto_rawDesc = "" +
 	"\tmember_id\x18\x04 \x01(\tR\bmemberId\"\xb0\x01\n" +
 	"\x1dListMemberAssignmentsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12]\n" +
-	"\x12member_assignments\x18\x02 \x03(\v2#.buf.kafka.v1beta1.MemberAssignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x11memberAssignments\"\xfe\x02\n" +
+	"\x12member_assignments\x18\x02 \x03(\v2#.buf.kafka.v1beta1.MemberAssignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x11memberAssignments\"\xe6\x02\n" +
 	"\x1eUpdateMemberAssignmentsRequest\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x120\n" +
 	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12Y\n" +
-	"\x06values\x18\x03 \x03(\v27.buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.ValueB\b\xbaH\x05\x92\x01\x02\b\x01R\x06values\x1a\xab\x01\n" +
+	"\x06values\x18\x03 \x03(\v27.buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.ValueB\b\xbaH\x05\x92\x01\x02\b\x01R\x06values\x1a\x93\x01\n" +
 	"\x05Value\x12#\n" +
-	"\tmember_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x12;\n" +
+	"\tmember_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12(\n" +
+	"\ttopic_ref\x18\x02 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x12;\n" +
 	"\x11partition_numbers\x18\x03 \x03(\x05B\x0e\xbaH\v\x92\x01\b\b\x01\"\x04\x1a\x02(\x00R\x10partitionNumbers\"!\n" +
 	"\x1fUpdateMemberAssignmentsResponse\"\x9f\x01\n" +
 	"\x1cFailMemberAssignmentsRequest\x12!\n" +
@@ -598,28 +598,25 @@ var file_buf_kafka_v1beta1_member_assignment_service_proto_goTypes = []any{
 	(*FailMemberAssignmentsRequest)(nil),         // 6: buf.kafka.v1beta1.FailMemberAssignmentsRequest
 	(*FailMemberAssignmentsResponse)(nil),        // 7: buf.kafka.v1beta1.FailMemberAssignmentsResponse
 	(*UpdateMemberAssignmentsRequest_Value)(nil), // 8: buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.Value
-	(*TopicRef)(nil),                             // 9: buf.kafka.v1beta1.TopicRef
-	(*MemberAssignment)(nil),                     // 10: buf.kafka.v1beta1.MemberAssignment
+	(*MemberAssignment)(nil),                     // 9: buf.kafka.v1beta1.MemberAssignment
 }
 var file_buf_kafka_v1beta1_member_assignment_service_proto_depIdxs = []int32{
-	9,  // 0: buf.kafka.v1beta1.GetMemberAssignmentRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	10, // 1: buf.kafka.v1beta1.GetMemberAssignmentResponse.member_assignment:type_name -> buf.kafka.v1beta1.MemberAssignment
-	10, // 2: buf.kafka.v1beta1.ListMemberAssignmentsResponse.member_assignments:type_name -> buf.kafka.v1beta1.MemberAssignment
-	8,  // 3: buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.values:type_name -> buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.Value
-	9,  // 4: buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.Value.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	0,  // 5: buf.kafka.v1beta1.MemberAssignmentService.GetMemberAssignment:input_type -> buf.kafka.v1beta1.GetMemberAssignmentRequest
-	2,  // 6: buf.kafka.v1beta1.MemberAssignmentService.ListMemberAssignments:input_type -> buf.kafka.v1beta1.ListMemberAssignmentsRequest
-	4,  // 7: buf.kafka.v1beta1.MemberAssignmentService.UpdateMemberAssignments:input_type -> buf.kafka.v1beta1.UpdateMemberAssignmentsRequest
-	6,  // 8: buf.kafka.v1beta1.MemberAssignmentService.FailMemberAssignments:input_type -> buf.kafka.v1beta1.FailMemberAssignmentsRequest
-	1,  // 9: buf.kafka.v1beta1.MemberAssignmentService.GetMemberAssignment:output_type -> buf.kafka.v1beta1.GetMemberAssignmentResponse
-	3,  // 10: buf.kafka.v1beta1.MemberAssignmentService.ListMemberAssignments:output_type -> buf.kafka.v1beta1.ListMemberAssignmentsResponse
-	5,  // 11: buf.kafka.v1beta1.MemberAssignmentService.UpdateMemberAssignments:output_type -> buf.kafka.v1beta1.UpdateMemberAssignmentsResponse
-	7,  // 12: buf.kafka.v1beta1.MemberAssignmentService.FailMemberAssignments:output_type -> buf.kafka.v1beta1.FailMemberAssignmentsResponse
-	9,  // [9:13] is the sub-list for method output_type
-	5,  // [5:9] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	9, // 0: buf.kafka.v1beta1.GetMemberAssignmentResponse.member_assignment:type_name -> buf.kafka.v1beta1.MemberAssignment
+	9, // 1: buf.kafka.v1beta1.ListMemberAssignmentsResponse.member_assignments:type_name -> buf.kafka.v1beta1.MemberAssignment
+	8, // 2: buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.values:type_name -> buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.Value
+	0, // 3: buf.kafka.v1beta1.MemberAssignmentService.GetMemberAssignment:input_type -> buf.kafka.v1beta1.GetMemberAssignmentRequest
+	2, // 4: buf.kafka.v1beta1.MemberAssignmentService.ListMemberAssignments:input_type -> buf.kafka.v1beta1.ListMemberAssignmentsRequest
+	4, // 5: buf.kafka.v1beta1.MemberAssignmentService.UpdateMemberAssignments:input_type -> buf.kafka.v1beta1.UpdateMemberAssignmentsRequest
+	6, // 6: buf.kafka.v1beta1.MemberAssignmentService.FailMemberAssignments:input_type -> buf.kafka.v1beta1.FailMemberAssignmentsRequest
+	1, // 7: buf.kafka.v1beta1.MemberAssignmentService.GetMemberAssignment:output_type -> buf.kafka.v1beta1.GetMemberAssignmentResponse
+	3, // 8: buf.kafka.v1beta1.MemberAssignmentService.ListMemberAssignments:output_type -> buf.kafka.v1beta1.ListMemberAssignmentsResponse
+	5, // 9: buf.kafka.v1beta1.MemberAssignmentService.UpdateMemberAssignments:output_type -> buf.kafka.v1beta1.UpdateMemberAssignmentsResponse
+	7, // 10: buf.kafka.v1beta1.MemberAssignmentService.FailMemberAssignments:output_type -> buf.kafka.v1beta1.FailMemberAssignmentsResponse
+	7, // [7:11] is the sub-list for method output_type
+	3, // [3:7] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_buf_kafka_v1beta1_member_assignment_service_proto_init() }
@@ -628,7 +625,7 @@ func file_buf_kafka_v1beta1_member_assignment_service_proto_init() {
 		return
 	}
 	file_buf_kafka_v1beta1_member_assignment_proto_init()
-	file_buf_kafka_v1beta1_topic_ref_proto_init()
+	file_buf_kafka_v1beta1_topic_id_or_name_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
