@@ -56,7 +56,7 @@ const (
 
 // ConfigServiceClient is a client for the buf.kafka.v1beta1.ConfigService service.
 type ConfigServiceClient interface {
-	// List Config entries for a specified Cluster.
+	// List Config entries for a cluster.
 	ListClusterConfigEntries(context.Context, *connect.Request[v1beta1.ListClusterConfigEntriesRequest]) (*connect.Response[v1beta1.ListClusterConfigEntriesResponse], error)
 	// List Config entries for a specified Broker.
 	ListBrokerConfigEntries(context.Context, *connect.Request[v1beta1.ListBrokerConfigEntriesRequest]) (*connect.Response[v1beta1.ListBrokerConfigEntriesResponse], error)
@@ -153,7 +153,7 @@ func (c *configServiceClient) UpdateConfigEntries(ctx context.Context, req *conn
 
 // ConfigServiceHandler is an implementation of the buf.kafka.v1beta1.ConfigService service.
 type ConfigServiceHandler interface {
-	// List Config entries for a specified Cluster.
+	// List Config entries for a cluster.
 	ListClusterConfigEntries(context.Context, *connect.Request[v1beta1.ListClusterConfigEntriesRequest]) (*connect.Response[v1beta1.ListClusterConfigEntriesResponse], error)
 	// List Config entries for a specified Broker.
 	ListBrokerConfigEntries(context.Context, *connect.Request[v1beta1.ListBrokerConfigEntriesRequest]) (*connect.Response[v1beta1.ListBrokerConfigEntriesResponse], error)

@@ -28,14 +28,12 @@ const (
 
 type GetPartitionReplicaRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the PartitionReplica belongs to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The ID of the Partition.
-	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	// The ID of the Broker.
-	BrokerId      int32 `protobuf:"varint,4,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
+	BrokerId      int32 `protobuf:"varint,3,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -68,13 +66,6 @@ func (x *GetPartitionReplicaRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetPartitionReplicaRequest.ProtoReflect.Descriptor instead.
 func (*GetPartitionReplicaRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_replica_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *GetPartitionReplicaRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetPartitionReplicaRequest) GetTopicRef() *TopicRef {
@@ -145,10 +136,8 @@ func (x *GetPartitionReplicaResponse) GetPartitionReplica() *PartitionReplica {
 
 type GetPartitionReplicasRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster the PartitionReplicas belong to.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The PartitionReplicas to request.
-	Values        []*GetPartitionReplicasRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*GetPartitionReplicasRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -181,13 +170,6 @@ func (x *GetPartitionReplicasRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetPartitionReplicasRequest.ProtoReflect.Descriptor instead.
 func (*GetPartitionReplicasRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_replica_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *GetPartitionReplicasRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *GetPartitionReplicasRequest) GetValues() []*GetPartitionReplicasRequest_Value {
@@ -252,16 +234,14 @@ type ListPartitionReplicasRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster the PartitionReplica belongs to.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Broker.
-	BrokerId *int32 `protobuf:"varint,4,opt,name=broker_id,json=brokerId,proto3,oneof" json:"broker_id,omitempty"`
+	BrokerId *int32 `protobuf:"varint,3,opt,name=broker_id,json=brokerId,proto3,oneof" json:"broker_id,omitempty"`
 	// The reference to the Topic to list for, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,5,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,4,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The Partition number to list for.
 	//
 	// May only be set if topic_ref is set.
-	PartitionNumber *int32 `protobuf:"varint,6,opt,name=partition_number,json=partitionNumber,proto3,oneof" json:"partition_number,omitempty"`
+	PartitionNumber *int32 `protobuf:"varint,5,opt,name=partition_number,json=partitionNumber,proto3,oneof" json:"partition_number,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -306,13 +286,6 @@ func (x *ListPartitionReplicasRequest) GetPageSize() uint32 {
 func (x *ListPartitionReplicasRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListPartitionReplicasRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -462,34 +435,28 @@ var File_buf_kafka_v1beta1_partition_replica_service_proto protoreflect.FileDesc
 
 const file_buf_kafka_v1beta1_partition_replica_service_proto_rawDesc = "" +
 	"\n" +
-	"1buf/kafka/v1beta1/partition_replica_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/partition_replica.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xd7\x01\n" +
-	"\x1aGetPartitionReplicaRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
-	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
-	"\tbroker_id\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"w\n" +
+	"1buf/kafka/v1beta1/partition_replica_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/partition_replica.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\xb8\x01\n" +
+	"\x1aGetPartitionReplicaRequest\x12@\n" +
+	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
+	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
+	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"w\n" +
 	"\x1bGetPartitionReplicaResponse\x12X\n" +
-	"\x11partition_replica\x18\x01 \x01(\v2#.buf.kafka.v1beta1.PartitionReplicaB\x06\xbaH\x03\xc8\x01\x01R\x10partitionReplica\"\xbd\x02\n" +
-	"\x1bGetPartitionReplicasRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12Y\n" +
-	"\x06values\x18\x02 \x03(\v24.buf.kafka.v1beta1.GetPartitionReplicasRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xa3\x01\n" +
+	"\x11partition_replica\x18\x01 \x01(\v2#.buf.kafka.v1beta1.PartitionReplicaB\x06\xbaH\x03\xc8\x01\x01R\x10partitionReplica\"\x9e\x02\n" +
+	"\x1bGetPartitionReplicasRequest\x12Y\n" +
+	"\x06values\x18\x01 \x03(\v24.buf.kafka.v1beta1.GetPartitionReplicasRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xa3\x01\n" +
 	"\x05Value\x12@\n" +
 	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
 	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"\x7f\n" +
 	"\x1cGetPartitionReplicasResponse\x12_\n" +
-	"\x12partition_replicas\x18\x01 \x03(\v2#.buf.kafka.v1beta1.PartitionReplicaB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x11partitionReplicas\"\x91\x04\n" +
+	"\x12partition_replicas\x18\x01 \x03(\v2#.buf.kafka.v1beta1.PartitionReplicaB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x11partitionReplicas\"\xf2\x03\n" +
 	"\x1cListPartitionReplicasRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12)\n" +
-	"\tbroker_id\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\bbrokerId\x88\x01\x01\x128\n" +
-	"\ttopic_ref\x18\x05 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefR\btopicRef\x127\n" +
-	"\x10partition_number\x18\x06 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x01R\x0fpartitionNumber\x88\x01\x01:\xc0\x01\xbaH\xbc\x01\x1a\xb9\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12)\n" +
+	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\bbrokerId\x88\x01\x01\x128\n" +
+	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefR\btopicRef\x127\n" +
+	"\x10partition_number\x18\x05 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x01R\x0fpartitionNumber\x88\x01\x01:\xc0\x01\xbaH\xbc\x01\x1a\xb9\x01\n" +
 	"Ibuf.kafka.v1beta1.ListPartitionReplicasRequest.topic_ref_partition_number\x128topic_ref must be present if partition_number is present\x1a2!has(this.partition_number) || has(this.topic_ref)B\f\n" +
 	"\n" +
 	"_broker_idB\x13\n" +

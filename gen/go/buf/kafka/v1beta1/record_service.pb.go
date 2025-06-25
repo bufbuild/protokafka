@@ -29,30 +29,28 @@ const (
 
 type ProduceRecordRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// A specific Partition ID to use.
 	//
 	// Optional. If not present, the server will hash the Record key (if present), and produce the
 	// Record to a partition based on the hash. If no key present, a random partition will be chosen.
 	//
 	// This must be present if idempotent_id or transaction_id is present.
-	PartitionNumber *int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3,oneof" json:"partition_number,omitempty"`
+	PartitionNumber *int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3,oneof" json:"partition_number,omitempty"`
 	// The Record to produce.
-	Record *Record `protobuf:"bytes,4,opt,name=record,proto3" json:"record,omitempty"`
+	Record *Record `protobuf:"bytes,3,opt,name=record,proto3" json:"record,omitempty"`
 	// The idempotent ID created via CreateIdempotent.
-	IdempotentId string `protobuf:"bytes,6,opt,name=idempotent_id,json=idempotentId,proto3" json:"idempotent_id,omitempty"`
+	IdempotentId string `protobuf:"bytes,5,opt,name=idempotent_id,json=idempotentId,proto3" json:"idempotent_id,omitempty"`
 	// The transaction ID create via BeginTransaction.
 	//
 	// If the transaction ID has been ended, an error will be returned.
-	TransactionId string `protobuf:"bytes,7,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	TransactionId string `protobuf:"bytes,6,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	// The sequence number for the Record in the current idempotent session or transaction.
 	//
 	// This must be present if idempotent_id or transaction_id is present, however note
 	// that 0 is a valid (and typical) sequence number.
-	SequenceNumber int32 `protobuf:"varint,8,opt,name=sequence_number,json=sequenceNumber,proto3" json:"sequence_number,omitempty"`
+	SequenceNumber int32 `protobuf:"varint,7,opt,name=sequence_number,json=sequenceNumber,proto3" json:"sequence_number,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -85,13 +83,6 @@ func (x *ProduceRecordRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ProduceRecordRequest.ProtoReflect.Descriptor instead.
 func (*ProduceRecordRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *ProduceRecordRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *ProduceRecordRequest) GetTopicRef() *TopicRef {
@@ -192,16 +183,14 @@ func (x *ProduceRecordResponse) GetNextSequenceNumber() int32 {
 
 type ProduceRecordsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The Records to produce.
-	Values []*ProduceRecordsRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values []*ProduceRecordsRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	// The idempotent ID created via CreateIdempotent.
-	IdempotentId string `protobuf:"bytes,6,opt,name=idempotent_id,json=idempotentId,proto3" json:"idempotent_id,omitempty"`
+	IdempotentId string `protobuf:"bytes,5,opt,name=idempotent_id,json=idempotentId,proto3" json:"idempotent_id,omitempty"`
 	// The transaction ID create via BeginTransaction.
 	//
 	// If the transaction ID has been ended, an error will be returned.
-	TransactionId string `protobuf:"bytes,7,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	TransactionId string `protobuf:"bytes,6,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -234,13 +223,6 @@ func (x *ProduceRecordsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ProduceRecordsRequest.ProtoReflect.Descriptor instead.
 func (*ProduceRecordsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *ProduceRecordsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *ProduceRecordsRequest) GetValues() []*ProduceRecordsRequest_Value {
@@ -311,25 +293,23 @@ func (x *ProduceRecordsResponse) GetValues() []*ProduceRecordsResponse_Value {
 
 type FetchGroupSessionRecordsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the session.
-	GroupSessionId string `protobuf:"bytes,2,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	GroupSessionId string `protobuf:"bytes,1,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// The maximum number of bytes of serialized Records to return.
 	//
 	// This is just a suggestion; the server may choose to send more Records.
-	MaxBytes uint32 `protobuf:"varint,3,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
+	MaxBytes uint32 `protobuf:"varint,2,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
 	// The minimum number of bytes of serialized Records to return.
 	//
 	// This is just a suggestion; the server may choose to send less Records.
 	//
 	// If max_wait is specified, a smaller amount of Records will be sent if the wait
 	// time is exceeded.
-	MinBytes uint32 `protobuf:"varint,4,opt,name=min_bytes,json=minBytes,proto3" json:"min_bytes,omitempty"`
+	MinBytes uint32 `protobuf:"varint,3,opt,name=min_bytes,json=minBytes,proto3" json:"min_bytes,omitempty"`
 	// The maximum amount of time to wait for a new Record.
 	//
 	// This is just a suggestion.
-	MaxWait       *durationpb.Duration `protobuf:"bytes,5,opt,name=max_wait,json=maxWait,proto3" json:"max_wait,omitempty"`
+	MaxWait       *durationpb.Duration `protobuf:"bytes,4,opt,name=max_wait,json=maxWait,proto3" json:"max_wait,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -362,13 +342,6 @@ func (x *FetchGroupSessionRecordsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use FetchGroupSessionRecordsRequest.ProtoReflect.Descriptor instead.
 func (*FetchGroupSessionRecordsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *FetchGroupSessionRecordsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *FetchGroupSessionRecordsRequest) GetGroupSessionId() string {
@@ -460,14 +433,12 @@ func (x *FetchGroupSessionRecordsResponse) GetBatchId() string {
 
 type FetchRecordRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The Partition ID to use.
-	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	// The specific offset to fetch.
-	Offset        int64 `protobuf:"varint,4,opt,name=offset,proto3" json:"offset,omitempty"`
+	Offset        int64 `protobuf:"varint,3,opt,name=offset,proto3" json:"offset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -500,13 +471,6 @@ func (x *FetchRecordRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use FetchRecordRequest.ProtoReflect.Descriptor instead.
 func (*FetchRecordRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *FetchRecordRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *FetchRecordRequest) GetTopicRef() *TopicRef {
@@ -587,29 +551,27 @@ func (x *FetchRecordResponse) GetBatchId() string {
 
 type FetchRecordsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,2,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The Partition ID to use.
-	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	// The specific offset of the first Record to fetch.
-	Offset int64 `protobuf:"varint,4,opt,name=offset,proto3" json:"offset,omitempty"`
+	Offset int64 `protobuf:"varint,3,opt,name=offset,proto3" json:"offset,omitempty"`
 	// The maximum number of bytes of serialized Records to return.
 	//
 	// This is just a suggestion; the server may choose to send more Records.
-	MaxBytes uint32 `protobuf:"varint,5,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
+	MaxBytes uint32 `protobuf:"varint,4,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
 	// The minimum number of bytes of serialized Records to return.
 	//
 	// This is just a suggestion; the server may choose to send less Records.
 	//
 	// If max_wait is specified, a smaller amount of Records will be sent if the wait
 	// time is exceeded.
-	MinBytes uint32 `protobuf:"varint,6,opt,name=min_bytes,json=minBytes,proto3" json:"min_bytes,omitempty"`
+	MinBytes uint32 `protobuf:"varint,5,opt,name=min_bytes,json=minBytes,proto3" json:"min_bytes,omitempty"`
 	// The maximum amount of time to wait for a new Record.
 	//
 	// This is just a suggestion.
-	MaxWait       *durationpb.Duration `protobuf:"bytes,7,opt,name=max_wait,json=maxWait,proto3" json:"max_wait,omitempty"`
+	MaxWait       *durationpb.Duration `protobuf:"bytes,6,opt,name=max_wait,json=maxWait,proto3" json:"max_wait,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -642,13 +604,6 @@ func (x *FetchRecordsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use FetchRecordsRequest.ProtoReflect.Descriptor instead.
 func (*FetchRecordsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *FetchRecordsRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *FetchRecordsRequest) GetTopicRef() *TopicRef {
@@ -763,16 +718,14 @@ func (x *FetchRecordsResponse) GetBatchId() string {
 
 type CommitFetchRecordBatchRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the session.
-	GroupSessionId string `protobuf:"bytes,2,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	GroupSessionId string `protobuf:"bytes,1,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// The batch ID. This ID identifies specific records that were fetched, and the
 	// system will update the offsets to be past these Records.
-	BatchId string `protobuf:"bytes,3,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
+	BatchId string `protobuf:"bytes,2,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
 	// An optional transaction ID. If this is present, the GroupOffsets
 	// we be updated as part of this transaction.
-	TransactionId string `protobuf:"bytes,4,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	TransactionId string `protobuf:"bytes,3,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -805,13 +758,6 @@ func (x *CommitFetchRecordBatchRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CommitFetchRecordBatchRequest.ProtoReflect.Descriptor instead.
 func (*CommitFetchRecordBatchRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *CommitFetchRecordBatchRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *CommitFetchRecordBatchRequest) GetGroupSessionId() string {
@@ -873,16 +819,14 @@ func (*CommitFetchRecordBatchResponse) Descriptor() ([]byte, []int) {
 
 type CommitFetchRecordBatchesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the session.
-	GroupSessionId string `protobuf:"bytes,2,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
+	GroupSessionId string `protobuf:"bytes,1,opt,name=group_session_id,json=groupSessionId,proto3" json:"group_session_id,omitempty"`
 	// The batch IDs. These IDs identify specific records that were fetched, and the
 	// system will update the offsets to be past these Records.
-	BatchIds []string `protobuf:"bytes,3,rep,name=batch_ids,json=batchIds,proto3" json:"batch_ids,omitempty"`
+	BatchIds []string `protobuf:"bytes,2,rep,name=batch_ids,json=batchIds,proto3" json:"batch_ids,omitempty"`
 	// An optional transaction ID. If this is present, the GroupOffsets
 	// we be updated as part of this transaction.
-	TransactionId string `protobuf:"bytes,4,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	TransactionId string `protobuf:"bytes,3,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -915,13 +859,6 @@ func (x *CommitFetchRecordBatchesRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CommitFetchRecordBatchesRequest.ProtoReflect.Descriptor instead.
 func (*CommitFetchRecordBatchesRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_record_service_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *CommitFetchRecordBatchesRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *CommitFetchRecordBatchesRequest) GetGroupSessionId() string {
@@ -1209,29 +1146,25 @@ var File_buf_kafka_v1beta1_record_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\n" +
-	"&buf/kafka/v1beta1/record_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1ebuf/kafka/v1beta1/record.proto\x1a'buf/kafka/v1beta1/record_location.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\"\x8f\x05\n" +
-	"\x14ProduceRecordRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x127\n" +
-	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\x0fpartitionNumber\x88\x01\x01\x129\n" +
-	"\x06record\x18\x04 \x01(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\x12#\n" +
-	"\ridempotent_id\x18\x06 \x01(\tR\fidempotentId\x12%\n" +
-	"\x0etransaction_id\x18\a \x01(\tR\rtransactionId\x120\n" +
-	"\x0fsequence_number\x18\b \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0esequenceNumber:\x8e\x02\xbaH\x8a\x02\x1a\xe6\x01\n" +
+	"&buf/kafka/v1beta1/record_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1ebuf/kafka/v1beta1/record.proto\x1a'buf/kafka/v1beta1/record_location.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\"\xf0\x04\n" +
+	"\x14ProduceRecordRequest\x12@\n" +
+	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x127\n" +
+	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\x0fpartitionNumber\x88\x01\x01\x129\n" +
+	"\x06record\x18\x03 \x01(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\x12#\n" +
+	"\ridempotent_id\x18\x05 \x01(\tR\fidempotentId\x12%\n" +
+	"\x0etransaction_id\x18\x06 \x01(\tR\rtransactionId\x120\n" +
+	"\x0fsequence_number\x18\a \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0esequenceNumber:\x8e\x02\xbaH\x8a\x02\x1a\xe6\x01\n" +
 	">buf.kafka.v1beta2.ProduceRecordRequest.partition_number_safety\x12Npartition_number must be present if idempotent_id or transaction_id is present\x1aT!(has(this.idempotent_id) || has(this.transaction_id)) || has(this.partition_number)\"\x1f\n" +
 	"\ridempotent_id\n" +
 	"\x0etransaction_idB\x13\n" +
 	"\x11_partition_number\"\xa6\x01\n" +
 	"\x15ProduceRecordResponse\x12R\n" +
 	"\x0frecord_location\x18\x01 \x01(\v2!.buf.kafka.v1beta1.RecordLocationB\x06\xbaH\x03\xc8\x01\x01R\x0erecordLocation\x129\n" +
-	"\x14next_sequence_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x12nextSequenceNumber\"\x8b\x04\n" +
-	"\x15ProduceRecordsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12S\n" +
-	"\x06values\x18\x02 \x03(\v2..buf.kafka.v1beta1.ProduceRecordsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x12#\n" +
-	"\ridempotent_id\x18\x06 \x01(\tR\fidempotentId\x12%\n" +
-	"\x0etransaction_id\x18\a \x01(\tR\rtransactionId\x1a\x8b\x02\n" +
+	"\x14next_sequence_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x12nextSequenceNumber\"\xec\x03\n" +
+	"\x15ProduceRecordsRequest\x12S\n" +
+	"\x06values\x18\x01 \x03(\v2..buf.kafka.v1beta1.ProduceRecordsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x12#\n" +
+	"\ridempotent_id\x18\x05 \x01(\tR\fidempotentId\x12%\n" +
+	"\x0etransaction_id\x18\x06 \x01(\tR\rtransactionId\x1a\x8b\x02\n" +
 	"\x05Value\x12@\n" +
 	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x127\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\x0fpartitionNumber\x88\x01\x01\x12@\n" +
@@ -1244,14 +1177,12 @@ const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\x06values\x18\x01 \x03(\v2/.buf.kafka.v1beta1.ProduceRecordsResponse.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x9d\x01\n" +
 	"\x05Value\x12Y\n" +
 	"\x10record_locations\x18\x01 \x03(\v2!.buf.kafka.v1beta1.RecordLocationB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x0frecordLocations\x129\n" +
-	"\x14next_sequence_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x12nextSequenceNumber\"\xe2\x01\n" +
-	"\x1fFetchGroupSessionRecordsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x120\n" +
-	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12\x1b\n" +
-	"\tmax_bytes\x18\x03 \x01(\rR\bmaxBytes\x12\x1b\n" +
-	"\tmin_bytes\x18\x04 \x01(\rR\bminBytes\x124\n" +
-	"\bmax_wait\x18\x05 \x01(\v2\x19.google.protobuf.DurationR\amaxWait\"\xc4\x04\n" +
+	"\x14next_sequence_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x12nextSequenceNumber\"\xc3\x01\n" +
+	"\x1fFetchGroupSessionRecordsRequest\x120\n" +
+	"\x10group_session_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12\x1b\n" +
+	"\tmax_bytes\x18\x02 \x01(\rR\bmaxBytes\x12\x1b\n" +
+	"\tmin_bytes\x18\x03 \x01(\rR\bminBytes\x124\n" +
+	"\bmax_wait\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\amaxWait\"\xc4\x04\n" +
 	" FetchGroupSessionRecordsResponse\x12Q\n" +
 	"\x06values\x18\x01 \x03(\v29.buf.kafka.v1beta1.FetchGroupSessionRecordsResponse.ValueR\x06values\x12\x19\n" +
 	"\bbatch_id\x18\x02 \x01(\tR\abatchId\x1a\x88\x02\n" +
@@ -1263,44 +1194,36 @@ const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\arecords\x18\x04 \x03(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\arecords\x12(\n" +
 	"\vnext_offset\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
 	"nextOffset:\xa6\x01\xbaH\xa2\x01\x1a\x9f\x01\n" +
-	"Bbuf.kafka.v1beta1.FetchGroupSessionRecordsResponse.values_batch_id\x121batch_id must be non-empty if values is non-empty\x1a&has(this.values) == has(this.batch_id)\"\xce\x01\n" +
-	"\x12FetchRecordRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x126\n" +
-	"\x10partition_number\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
-	"\x06offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\"s\n" +
+	"Bbuf.kafka.v1beta1.FetchGroupSessionRecordsResponse.values_batch_id\x121batch_id must be non-empty if values is non-empty\x1a&has(this.values) == has(this.batch_id)\"\xaf\x01\n" +
+	"\x12FetchRecordRequest\x12@\n" +
+	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x126\n" +
+	"\x10partition_number\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
+	"\x06offset\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\"s\n" +
 	"\x13FetchRecordResponse\x129\n" +
 	"\x06record\x18\x01 \x01(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\x12!\n" +
-	"\bbatch_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\"\xd3\x03\n" +
-	"\x13FetchRecordsRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x02 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x126\n" +
-	"\x10partition_number\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
-	"\x06offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\x12\x1b\n" +
-	"\tmax_bytes\x18\x05 \x01(\rR\bmaxBytes\x12\x1b\n" +
-	"\tmin_bytes\x18\x06 \x01(\rR\bminBytes\x124\n" +
-	"\bmax_wait\x18\a \x01(\v2\x19.google.protobuf.DurationR\amaxWait:\x91\x01\xbaH\x8d\x01\x1a\x8a\x01\n" +
+	"\bbatch_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\"\xb4\x03\n" +
+	"\x13FetchRecordsRequest\x12@\n" +
+	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x126\n" +
+	"\x10partition_number\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
+	"\x06offset\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\x12\x1b\n" +
+	"\tmax_bytes\x18\x04 \x01(\rR\bmaxBytes\x12\x1b\n" +
+	"\tmin_bytes\x18\x05 \x01(\rR\bminBytes\x124\n" +
+	"\bmax_wait\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\amaxWait:\x91\x01\xbaH\x8d\x01\x1a\x8a\x01\n" +
 	"3buf.kafka.v1beta2.FetchRecordsRequest.min_max_bytes\x121min_bytes must be less than or equal to max_bytes\x1a this.min_bytes <= this.max_bytes\"\x98\x01\n" +
 	"\x14FetchRecordsResponse\x123\n" +
 	"\arecords\x18\x01 \x03(\v2\x19.buf.kafka.v1beta1.RecordR\arecords\x12(\n" +
 	"\vnext_offset\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
 	"nextOffset\x12!\n" +
-	"\bbatch_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\"\xba\x01\n" +
-	"\x1dCommitFetchRecordBatchRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x120\n" +
-	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12!\n" +
-	"\bbatch_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\x12%\n" +
-	"\x0etransaction_id\x18\x04 \x01(\tR\rtransactionId\" \n" +
-	"\x1eCommitFetchRecordBatchResponse\"\xbe\x01\n" +
-	"\x1fCommitFetchRecordBatchesRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x120\n" +
-	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12#\n" +
-	"\tbatch_ids\x18\x03 \x03(\tB\x06\xbaH\x03\xc8\x01\x01R\bbatchIds\x12%\n" +
-	"\x0etransaction_id\x18\x04 \x01(\tR\rtransactionId\"\"\n" +
+	"\bbatch_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\"\x9b\x01\n" +
+	"\x1dCommitFetchRecordBatchRequest\x120\n" +
+	"\x10group_session_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12!\n" +
+	"\bbatch_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\x12%\n" +
+	"\x0etransaction_id\x18\x03 \x01(\tR\rtransactionId\" \n" +
+	"\x1eCommitFetchRecordBatchResponse\"\x9f\x01\n" +
+	"\x1fCommitFetchRecordBatchesRequest\x120\n" +
+	"\x10group_session_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12#\n" +
+	"\tbatch_ids\x18\x02 \x03(\tB\x06\xbaH\x03\xc8\x01\x01R\bbatchIds\x12%\n" +
+	"\x0etransaction_id\x18\x03 \x01(\tR\rtransactionId\"\"\n" +
 	" CommitFetchRecordBatchesResponse2\xb9\x06\n" +
 	"\rRecordService\x12b\n" +
 	"\rProduceRecord\x12'.buf.kafka.v1beta1.ProduceRecordRequest\x1a(.buf.kafka.v1beta1.ProduceRecordResponse\x12e\n" +

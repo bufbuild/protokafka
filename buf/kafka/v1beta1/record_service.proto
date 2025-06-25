@@ -89,19 +89,17 @@ message ProduceRecordRequest {
     message: "partition_number must be present if idempotent_id or transaction_id is present"
     expression: "!(has(this.idempotent_id) || has(this.transaction_id)) || has(this.partition_number)"
   };
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
   // A specific Partition ID to use.
   //
   // Optional. If not present, the server will hash the Record key (if present), and produce the
   // Record to a partition based on the hash. If no key present, a random partition will be chosen.
   //
   // This must be present if idempotent_id or transaction_id is present.
-  optional int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
+  optional int32 partition_number = 2 [(buf.validate.field).int32.gte = 0];
   // The Record to produce.
-  Record record = 4 [(buf.validate.field).required = true];
+  Record record = 3 [(buf.validate.field).required = true];
   // Optional. This is only required if idempotency and/or atomicity are required.
   option (buf.validate.message).oneof = {
     fields: [
@@ -110,16 +108,16 @@ message ProduceRecordRequest {
     ]
   };
   // The idempotent ID created via CreateIdempotent.
-  string idempotent_id = 6;
+  string idempotent_id = 5;
   // The transaction ID create via BeginTransaction.
   //
   // If the transaction ID has been ended, an error will be returned.
-  string transaction_id = 7;
+  string transaction_id = 6;
   // The sequence number for the Record in the current idempotent session or transaction.
   //
   // This must be present if idempotent_id or transaction_id is present, however note
   // that 0 is a valid (and typical) sequence number.
-  int32 sequence_number = 8 [(buf.validate.field).int32.gte = 0];
+  int32 sequence_number = 7 [(buf.validate.field).int32.gte = 0];
 }
 
 message ProduceRecordResponse {
@@ -153,10 +151,8 @@ message ProduceRecordsRequest {
     int32 sequence_number = 4 [(buf.validate.field).int32.gte = 0];
   }
 
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The Records to produce.
-  repeated Value values = 2 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
@@ -168,11 +164,11 @@ message ProduceRecordsRequest {
     ]
   };
   // The idempotent ID created via CreateIdempotent.
-  string idempotent_id = 6;
+  string idempotent_id = 5;
   // The transaction ID create via BeginTransaction.
   //
   // If the transaction ID has been ended, an error will be returned.
-  string transaction_id = 7;
+  string transaction_id = 6;
 }
 
 message ProduceRecordsResponse {
@@ -197,25 +193,23 @@ message ProduceRecordsResponse {
 }
 
 message FetchGroupSessionRecordsRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The ID of the session.
-  string group_session_id = 2 [(buf.validate.field).required = true];
+  string group_session_id = 1 [(buf.validate.field).required = true];
   // The maximum number of bytes of serialized Records to return.
   //
   // This is just a suggestion; the server may choose to send more Records.
-  uint32 max_bytes = 3;
+  uint32 max_bytes = 2;
   // The minimum number of bytes of serialized Records to return.
   //
   // This is just a suggestion; the server may choose to send less Records.
   //
   // If max_wait is specified, a smaller amount of Records will be sent if the wait
   // time is exceeded.
-  uint32 min_bytes = 4;
+  uint32 min_bytes = 3;
   // The maximum amount of time to wait for a new Record.
   //
   // This is just a suggestion.
-  google.protobuf.Duration max_wait = 5;
+  google.protobuf.Duration max_wait = 4;
 }
 
 message FetchGroupSessionRecordsResponse {
@@ -260,17 +254,15 @@ message FetchGroupSessionRecordsResponse {
 }
 
 message FetchRecordRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
   // The Partition ID to use.
-  int32 partition_number = 3 [
+  int32 partition_number = 2 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
   // The specific offset to fetch.
-  int64 offset = 4 [(buf.validate.field).int64.gte = 0];
+  int64 offset = 3 [(buf.validate.field).int64.gte = 0];
 }
 
 message FetchRecordResponse {
@@ -288,32 +280,30 @@ message FetchRecordsRequest {
     expression: "this.min_bytes <= this.max_bytes"
   };
 
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
   // The Partition ID to use.
-  int32 partition_number = 3 [
+  int32 partition_number = 2 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
   // The specific offset of the first Record to fetch.
-  int64 offset = 4 [(buf.validate.field).int64.gte = 0];
+  int64 offset = 3 [(buf.validate.field).int64.gte = 0];
   // The maximum number of bytes of serialized Records to return.
   //
   // This is just a suggestion; the server may choose to send more Records.
-  uint32 max_bytes = 5;
+  uint32 max_bytes = 4;
   // The minimum number of bytes of serialized Records to return.
   //
   // This is just a suggestion; the server may choose to send less Records.
   //
   // If max_wait is specified, a smaller amount of Records will be sent if the wait
   // time is exceeded.
-  uint32 min_bytes = 6;
+  uint32 min_bytes = 5;
   // The maximum amount of time to wait for a new Record.
   //
   // This is just a suggestion.
-  google.protobuf.Duration max_wait = 7;
+  google.protobuf.Duration max_wait = 6;
 }
 
 message FetchRecordsResponse {
@@ -331,31 +321,27 @@ message FetchRecordsResponse {
 }
 
 message CommitFetchRecordBatchRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The ID of the session.
-  string group_session_id = 2 [(buf.validate.field).required = true];
+  string group_session_id = 1 [(buf.validate.field).required = true];
   // The batch ID. This ID identifies specific records that were fetched, and the
   // system will update the offsets to be past these Records.
-  string batch_id = 3 [(buf.validate.field).required = true];
+  string batch_id = 2 [(buf.validate.field).required = true];
   // An optional transaction ID. If this is present, the GroupOffsets
   // we be updated as part of this transaction.
-  string transaction_id = 4;
+  string transaction_id = 3;
 }
 
 message CommitFetchRecordBatchResponse {}
 
 message CommitFetchRecordBatchesRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The ID of the session.
-  string group_session_id = 2 [(buf.validate.field).required = true];
+  string group_session_id = 1 [(buf.validate.field).required = true];
   // The batch IDs. These IDs identify specific records that were fetched, and the
   // system will update the offsets to be past these Records.
-  repeated string batch_ids = 3 [(buf.validate.field).required = true];
+  repeated string batch_ids = 2 [(buf.validate.field).required = true];
   // An optional transaction ID. If this is present, the GroupOffsets
   // we be updated as part of this transaction.
-  string transaction_id = 4;
+  string transaction_id = 3;
 }
 
 message CommitFetchRecordBatchesResponse {}

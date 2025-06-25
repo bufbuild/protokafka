@@ -28,16 +28,14 @@ const (
 
 type BeginTransactionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The caller-specified ID that uniquely identifies the given producer.
 	//
 	// This must remain consistent across restarts for a given producer to ensure fencing.
-	FenceId string `protobuf:"bytes,2,opt,name=fence_id,json=fenceId,proto3" json:"fence_id,omitempty"`
+	FenceId string `protobuf:"bytes,1,opt,name=fence_id,json=fenceId,proto3" json:"fence_id,omitempty"`
 	// The previous transaction, if any.
 	//
 	// The previous transaction must have been created with BeginTransaction or an error will be returned.
-	PreviousTransactionId string `protobuf:"bytes,3,opt,name=previous_transaction_id,json=previousTransactionId,proto3" json:"previous_transaction_id,omitempty"`
+	PreviousTransactionId string `protobuf:"bytes,2,opt,name=previous_transaction_id,json=previousTransactionId,proto3" json:"previous_transaction_id,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -72,13 +70,6 @@ func (*BeginTransactionRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_transaction_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *BeginTransactionRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
-}
-
 func (x *BeginTransactionRequest) GetFenceId() string {
 	if x != nil {
 		return x.FenceId
@@ -95,13 +86,11 @@ func (x *BeginTransactionRequest) GetPreviousTransactionId() string {
 
 type BeginTransactionResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The resulting transaction.
 	//
 	// The transaction is purposefully opaque, and users should not rely on its shape. In typical
 	// implementations, this string will likely represent a Kafka producer ID and producer epoch.
-	TransactionId string `protobuf:"bytes,2,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	TransactionId string `protobuf:"bytes,1,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -136,13 +125,6 @@ func (*BeginTransactionResponse) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_transaction_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *BeginTransactionResponse) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
-}
-
 func (x *BeginTransactionResponse) GetTransactionId() string {
 	if x != nil {
 		return x.TransactionId
@@ -152,14 +134,12 @@ func (x *BeginTransactionResponse) GetTransactionId() string {
 
 type EndTransactionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The transaction to commit.
-	TransactionId string `protobuf:"bytes,2,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	TransactionId string `protobuf:"bytes,1,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
 	// Whether to abort the transaction.
 	//
 	// If false, the transaction is committed.
-	Abort         bool `protobuf:"varint,3,opt,name=abort,proto3" json:"abort,omitempty"`
+	Abort         bool `protobuf:"varint,2,opt,name=abort,proto3" json:"abort,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -192,13 +172,6 @@ func (x *EndTransactionRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use EndTransactionRequest.ProtoReflect.Descriptor instead.
 func (*EndTransactionRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_transaction_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *EndTransactionRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *EndTransactionRequest) GetTransactionId() string {
@@ -255,21 +228,15 @@ var File_buf_kafka_v1beta1_transaction_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_transaction_service_proto_rawDesc = "" +
 	"\n" +
-	"+buf/kafka/v1beta1/transaction_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x8b\x01\n" +
-	"\x17BeginTransactionRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12\x19\n" +
-	"\bfence_id\x18\x02 \x01(\tR\afenceId\x126\n" +
-	"\x17previous_transaction_id\x18\x03 \x01(\tR\x15previousTransactionId\"h\n" +
-	"\x18BeginTransactionResponse\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12-\n" +
-	"\x0etransaction_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\rtransactionId\"{\n" +
-	"\x15EndTransactionRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12-\n" +
-	"\x0etransaction_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\rtransactionId\x12\x14\n" +
-	"\x05abort\x18\x03 \x01(\bR\x05abort\"\x18\n" +
+	"+buf/kafka/v1beta1/transaction_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"l\n" +
+	"\x17BeginTransactionRequest\x12\x19\n" +
+	"\bfence_id\x18\x01 \x01(\tR\afenceId\x126\n" +
+	"\x17previous_transaction_id\x18\x02 \x01(\tR\x15previousTransactionId\"I\n" +
+	"\x18BeginTransactionResponse\x12-\n" +
+	"\x0etransaction_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\rtransactionId\"\\\n" +
+	"\x15EndTransactionRequest\x12-\n" +
+	"\x0etransaction_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\rtransactionId\x12\x14\n" +
+	"\x05abort\x18\x02 \x01(\bR\x05abort\"\x18\n" +
 	"\x16EndTransactionResponse2\xe8\x01\n" +
 	"\x12TransactionService\x12k\n" +
 	"\x10BeginTransaction\x12*.buf.kafka.v1beta1.BeginTransactionRequest\x1a+.buf.kafka.v1beta1.BeginTransactionResponse\x12e\n" +

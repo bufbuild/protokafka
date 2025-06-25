@@ -35,26 +35,24 @@ type Partition struct {
 	//
 	// Unique within a given Topic.
 	Number int32 `protobuf:"varint,1,opt,name=number,proto3" json:"number,omitempty"`
-	// The ID of the Cluster that contains the Partition.
-	ClusterId string `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Topic that contains the Partition.
-	TopicId string `protobuf:"bytes,3,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
+	TopicId string `protobuf:"bytes,2,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
 	// The name of the Topic that contains the Partition.
-	TopicName string `protobuf:"bytes,4,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
+	TopicName string `protobuf:"bytes,3,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
 	// The first offset within the Partition.
 	//
 	// This is the log start offset within Kafka.
-	StartOffset int64 `protobuf:"varint,5,opt,name=start_offset,json=startOffset,proto3" json:"start_offset,omitempty"`
+	StartOffset int64 `protobuf:"varint,4,opt,name=start_offset,json=startOffset,proto3" json:"start_offset,omitempty"`
 	// The last stable offset within the Partition.
 	//
 	// Note that this is actually the offset *after* the last stable offset, however Kafka
 	// has called the the "last stable offset" for years, so this value matches Kafka's
 	// value for last stable offset.
-	LastStableOffset int64 `protobuf:"varint,6,opt,name=last_stable_offset,json=lastStableOffset,proto3" json:"last_stable_offset,omitempty"`
+	LastStableOffset int64 `protobuf:"varint,5,opt,name=last_stable_offset,json=lastStableOffset,proto3" json:"last_stable_offset,omitempty"`
 	// The next offset to write to within the Partition.
 	//
 	// This is the high watermark offset within Kafka.
-	NextOffset    int64 `protobuf:"varint,7,opt,name=next_offset,json=nextOffset,proto3" json:"next_offset,omitempty"`
+	NextOffset    int64 `protobuf:"varint,6,opt,name=next_offset,json=nextOffset,proto3" json:"next_offset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -96,13 +94,6 @@ func (x *Partition) GetNumber() int32 {
 	return 0
 }
 
-func (x *Partition) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
-}
-
 func (x *Partition) GetTopicId() string {
 	if x != nil {
 		return x.TopicId
@@ -142,17 +133,15 @@ var File_buf_kafka_v1beta1_partition_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_partition_proto_rawDesc = "" +
 	"\n" +
-	"!buf/kafka/v1beta1/partition.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xbe\x02\n" +
+	"!buf/kafka/v1beta1/partition.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x9f\x02\n" +
 	"\tPartition\x12\x1f\n" +
-	"\x06number\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x06number\x12\x1d\n" +
+	"\x06number\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x06number\x12&\n" +
+	"\btopic_id\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
 	"\n" +
-	"cluster_id\x18\x02 \x01(\tR\tclusterId\x12&\n" +
-	"\btopic_id\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
-	"\n" +
-	"topic_name\x18\x04 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x12*\n" +
-	"\fstart_offset\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\vstartOffset\x125\n" +
-	"\x12last_stable_offset\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10lastStableOffset\x12(\n" +
-	"\vnext_offset\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
+	"topic_name\x18\x03 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x12*\n" +
+	"\fstart_offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\vstartOffset\x125\n" +
+	"\x12last_stable_offset\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10lastStableOffset\x12(\n" +
+	"\vnext_offset\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
 	"nextOffsetB\xd3\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\x0ePartitionProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 

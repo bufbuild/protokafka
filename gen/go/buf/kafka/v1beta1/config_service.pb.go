@@ -35,9 +35,7 @@ type ListClusterConfigEntriesRequest struct {
 	// The page to start from.
 	//
 	// If empty, the first page is returned.
-	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster.
-	ClusterId     string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	PageToken     string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -82,13 +80,6 @@ func (x *ListClusterConfigEntriesRequest) GetPageSize() uint32 {
 func (x *ListClusterConfigEntriesRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListClusterConfigEntriesRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -159,10 +150,8 @@ type ListBrokerConfigEntriesRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Broker.
-	BrokerId      int32 `protobuf:"varint,4,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
+	BrokerId      int32 `protobuf:"varint,3,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -207,13 +196,6 @@ func (x *ListBrokerConfigEntriesRequest) GetPageSize() uint32 {
 func (x *ListBrokerConfigEntriesRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListBrokerConfigEntriesRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -291,10 +273,8 @@ type ListTopicConfigEntriesRequest struct {
 	//
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,4,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -339,13 +319,6 @@ func (x *ListTopicConfigEntriesRequest) GetPageSize() uint32 {
 func (x *ListTopicConfigEntriesRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
-	}
-	return ""
-}
-
-func (x *ListTopicConfigEntriesRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
 	}
 	return ""
 }
@@ -415,15 +388,13 @@ func (x *ListTopicConfigEntriesResponse) GetConfigEntries() []*ConfigEntry {
 
 type UpdateConfigEntryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The configuration name.
-	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	// The configuration value.
 	//
 	// If not present, this indicates to delete any dynamically-set config and
 	// to revert to the default.
-	Value         *string `protobuf:"bytes,3,opt,name=value,proto3,oneof" json:"value,omitempty"`
+	Value         *string `protobuf:"bytes,2,opt,name=value,proto3,oneof" json:"value,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -456,13 +427,6 @@ func (x *UpdateConfigEntryRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpdateConfigEntryRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConfigEntryRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *UpdateConfigEntryRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *UpdateConfigEntryRequest) GetName() string {
@@ -526,10 +490,8 @@ func (x *UpdateConfigEntryResponse) GetConfigEntry() *ConfigEntry {
 
 type UpdateConfigEntriesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The Config entries to update.
-	Values        []*UpdateConfigEntriesRequest_Value `protobuf:"bytes,2,rep,name=values,proto3" json:"values,omitempty"`
+	Values        []*UpdateConfigEntriesRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -562,13 +524,6 @@ func (x *UpdateConfigEntriesRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpdateConfigEntriesRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConfigEntriesRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *UpdateConfigEntriesRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *UpdateConfigEntriesRequest) GetValues() []*UpdateConfigEntriesRequest_Value {
@@ -685,48 +640,38 @@ var File_buf_kafka_v1beta1_config_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_config_service_proto_rawDesc = "" +
 	"\n" +
-	"&buf/kafka/v1beta1/config_service.proto\x12\x11buf.kafka.v1beta1\x1a$buf/kafka/v1beta1/config_entry.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\x90\x01\n" +
+	"&buf/kafka/v1beta1/config_service.proto\x12\x11buf.kafka.v1beta1\x1a$buf/kafka/v1beta1/config_entry.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"q\n" +
 	"\x1fListClusterConfigEntriesRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\"\xa6\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\"\xa6\x01\n" +
 	" ListClusterConfigEntriesResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12P\n" +
-	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\xb5\x01\n" +
+	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\x96\x01\n" +
 	"\x1eListBrokerConfigEntriesRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12$\n" +
-	"\tbroker_id\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"\xa5\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12$\n" +
+	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"\xa5\x01\n" +
 	"\x1fListBrokerConfigEntriesResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12P\n" +
-	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\xd0\x01\n" +
+	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\xb1\x01\n" +
 	"\x1dListTopicConfigEntriesRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x03 \x01(\tR\tclusterId\x12@\n" +
-	"\ttopic_ref\x18\x04 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"\xa4\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12@\n" +
+	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"\xa4\x01\n" +
 	"\x1eListTopicConfigEntriesResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12P\n" +
-	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\x9a\x01\n" +
-	"\x18UpdateConfigEntryRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12:\n" +
-	"\x04name\x18\x02 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e2\x1c^[a-z0-9][a-z0-9.]*[a-z0-9]$R\x04name\x12\x19\n" +
-	"\x05value\x18\x03 \x01(\tH\x00R\x05value\x88\x01\x01B\b\n" +
+	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"{\n" +
+	"\x18UpdateConfigEntryRequest\x12:\n" +
+	"\x04name\x18\x01 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e2\x1c^[a-z0-9][a-z0-9.]*[a-z0-9]$R\x04name\x12\x19\n" +
+	"\x05value\x18\x02 \x01(\tH\x00R\x05value\x88\x01\x01B\b\n" +
 	"\x06_value\"f\n" +
 	"\x19UpdateConfigEntryResponse\x12I\n" +
-	"\fconfig_entry\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\x06\xbaH\x03\xc8\x01\x01R\vconfigEntry\"\xff\x01\n" +
-	"\x1aUpdateConfigEntriesRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12X\n" +
-	"\x06values\x18\x02 \x03(\v23.buf.kafka.v1beta1.UpdateConfigEntriesRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1ah\n" +
+	"\fconfig_entry\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\x06\xbaH\x03\xc8\x01\x01R\vconfigEntry\"\xe0\x01\n" +
+	"\x1aUpdateConfigEntriesRequest\x12X\n" +
+	"\x06values\x18\x01 \x03(\v23.buf.kafka.v1beta1.UpdateConfigEntriesRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1ah\n" +
 	"\x05Value\x12:\n" +
 	"\x04name\x18\x01 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e2\x1c^[a-z0-9][a-z0-9.]*[a-z0-9]$R\x04name\x12\x19\n" +
 	"\x05value\x18\x02 \x01(\tH\x00R\x05value\x88\x01\x01B\b\n" +

@@ -18,15 +18,13 @@ message Partition {
   //
   // Unique within a given Topic.
   int32 number = 1 [(buf.validate.field).int32.gte = 0];
-  // The ID of the Cluster that contains the Partition.
-  string cluster_id = 2;
   // The ID of the Topic that contains the Partition.
-  string topic_id = 3 [
+  string topic_id = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.uuid = true
   ];
   // The name of the Topic that contains the Partition.
-  string topic_name = 4 [
+  string topic_name = 3 [
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 249,
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
@@ -34,15 +32,15 @@ message Partition {
   // The first offset within the Partition.
   //
   // This is the log start offset within Kafka.
-  int64 start_offset = 5 [(buf.validate.field).int64.gte = 0];
+  int64 start_offset = 4 [(buf.validate.field).int64.gte = 0];
   // The last stable offset within the Partition.
   //
   // Note that this is actually the offset *after* the last stable offset, however Kafka
   // has called the the "last stable offset" for years, so this value matches Kafka's
   // value for last stable offset.
-  int64 last_stable_offset = 6 [(buf.validate.field).int64.gte = 0];
+  int64 last_stable_offset = 5 [(buf.validate.field).int64.gte = 0];
   // The next offset to write to within the Partition.
   //
   // This is the high watermark offset within Kafka.
-  int64 next_offset = 7 [(buf.validate.field).int64.gte = 0];
+  int64 next_offset = 6 [(buf.validate.field).int64.gte = 0];
 }

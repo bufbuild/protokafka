@@ -29,14 +29,12 @@ service PartitionReplicaService {
 }
 
 message GetPartitionReplicaRequest {
-  // The ID of the Cluster the PartitionReplica belongs to.
-  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
   // The ID of the Partition.
-  int32 partition_number = 3 [(buf.validate.field).int32.gte = 0];
+  int32 partition_number = 2 [(buf.validate.field).int32.gte = 0];
   // The ID of the Broker.
-  int32 broker_id = 4 [(buf.validate.field).int32.gte = 0];
+  int32 broker_id = 3 [(buf.validate.field).int32.gte = 0];
 }
 
 message GetPartitionReplicaResponse {
@@ -55,10 +53,8 @@ message GetPartitionReplicasRequest {
     int32 broker_id = 3 [(buf.validate.field).int32.gte = 0];
   }
 
-  // The ID of the Cluster the PartitionReplicas belong to.
-  string cluster_id = 1;
   // The PartitionReplicas to request.
-  repeated Value values = 2 [
+  repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
   ];
@@ -87,16 +83,14 @@ message ListPartitionReplicasRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster the PartitionReplica belongs to.
-  string cluster_id = 3;
   // The ID of the Broker.
-  optional int32 broker_id = 4 [(buf.validate.field).int32.gte = 0];
+  optional int32 broker_id = 3 [(buf.validate.field).int32.gte = 0];
   // The reference to the Topic to list for, either an ID or a name.
-  TopicRef topic_ref = 5;
+  TopicRef topic_ref = 4;
   // The Partition number to list for.
   //
   // May only be set if topic_ref is set.
-  optional int32 partition_number = 6 [(buf.validate.field).int32.gte = 0];
+  optional int32 partition_number = 5 [(buf.validate.field).int32.gte = 0];
 }
 
 message ListPartitionReplicasResponse {

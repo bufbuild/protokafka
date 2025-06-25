@@ -27,9 +27,7 @@ const (
 )
 
 type CreateIdempotentRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster.
-	ClusterId     string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -62,13 +60,6 @@ func (x *CreateIdempotentRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CreateIdempotentRequest.ProtoReflect.Descriptor instead.
 func (*CreateIdempotentRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_idempotent_service_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *CreateIdempotentRequest) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 type CreateIdempotentResponse struct {
@@ -123,10 +114,8 @@ var File_buf_kafka_v1beta1_idempotent_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_idempotent_service_proto_rawDesc = "" +
 	"\n" +
-	"*buf/kafka/v1beta1/idempotent_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"8\n" +
-	"\x17CreateIdempotentRequest\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\"G\n" +
+	"*buf/kafka/v1beta1/idempotent_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x19\n" +
+	"\x17CreateIdempotentRequest\"G\n" +
 	"\x18CreateIdempotentResponse\x12+\n" +
 	"\ridempotent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fidempotentId2\x80\x01\n" +
 	"\x11IdempotentService\x12k\n" +

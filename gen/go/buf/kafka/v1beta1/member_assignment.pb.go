@@ -29,22 +29,20 @@ const (
 // An assignment of Partitions to a specific Member.
 type MemberAssignment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Member.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group that contains the Member.
 	//
-	// Unique within a given Cluster.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	// Unique within a given cluster.
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The ID of the Member.
 	//
 	// Unique within a given Group.
-	MemberId string `protobuf:"bytes,3,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
+	MemberId string `protobuf:"bytes,2,opt,name=member_id,json=memberId,proto3" json:"member_id,omitempty"`
 	// The ID of the Topic for the assignment.
-	TopicId string `protobuf:"bytes,4,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
+	TopicId string `protobuf:"bytes,3,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
 	// The name of the Topic for the assignment.
-	TopicName string `protobuf:"bytes,5,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
+	TopicName string `protobuf:"bytes,4,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
 	// The assigned Partitions.
-	PartitionNumbers []int32 `protobuf:"varint,6,rep,packed,name=partition_numbers,json=partitionNumbers,proto3" json:"partition_numbers,omitempty"`
+	PartitionNumbers []int32 `protobuf:"varint,5,rep,packed,name=partition_numbers,json=partitionNumbers,proto3" json:"partition_numbers,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -77,13 +75,6 @@ func (x *MemberAssignment) ProtoReflect() protoreflect.Message {
 // Deprecated: Use MemberAssignment.ProtoReflect.Descriptor instead.
 func (*MemberAssignment) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_member_assignment_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *MemberAssignment) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *MemberAssignment) GetGroupId() string {
@@ -125,16 +116,14 @@ var File_buf_kafka_v1beta1_member_assignment_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_member_assignment_proto_rawDesc = "" +
 	"\n" +
-	")buf/kafka/v1beta1/member_assignment.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x9c\x02\n" +
-	"\x10MemberAssignment\x12\x1d\n" +
+	")buf/kafka/v1beta1/member_assignment.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xfd\x01\n" +
+	"\x10MemberAssignment\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
+	"\tmember_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12&\n" +
+	"\btopic_id\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
-	"\tmember_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12&\n" +
-	"\btopic_id\x18\x04 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
-	"\n" +
-	"topic_name\x18\x05 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x12;\n" +
-	"\x11partition_numbers\x18\x06 \x03(\x05B\x0e\xbaH\v\x92\x01\b\b\x01\"\x04\x1a\x02(\x00R\x10partitionNumbersB\xda\x01\n" +
+	"topic_name\x18\x04 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x12;\n" +
+	"\x11partition_numbers\x18\x05 \x03(\x05B\x0e\xbaH\v\x92\x01\b\b\x01\"\x04\x1a\x02(\x00R\x10partitionNumbersB\xda\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\x15MemberAssignmentProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 
 var (

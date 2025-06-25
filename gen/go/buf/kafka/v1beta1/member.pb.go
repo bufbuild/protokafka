@@ -33,21 +33,19 @@ type Member struct {
 	//
 	// Unique within a Group.
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// The ID of the Cluster that contains the Member.
-	ClusterId string `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group that contains the Member.
-	GroupId string `protobuf:"bytes,3,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The client ID as specified by the caller.
 	//
 	// As part of the Kafka protocol, every Kafka client specifies a client ID.
 	// If not specified, the default value "protokafka" will be used if the Member
 	// was created via Protokafka.
-	ClientId string `protobuf:"bytes,4,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	ClientId string `protobuf:"bytes,3,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
 	// The instance ID.
 	//
 	// This is a caller-provided identifier to maintain assignments across multiple
 	// group sessions. Most users will never need to worry about this.
-	InstanceId    string `protobuf:"bytes,5,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
+	InstanceId    string `protobuf:"bytes,4,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -89,13 +87,6 @@ func (x *Member) GetId() string {
 	return ""
 }
 
-func (x *Member) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
-}
-
 func (x *Member) GetGroupId() string {
 	if x != nil {
 		return x.GroupId
@@ -121,14 +112,12 @@ var File_buf_kafka_v1beta1_member_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_member_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebuf/kafka/v1beta1/member.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xa8\x01\n" +
+	"\x1ebuf/kafka/v1beta1/member.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x89\x01\n" +
 	"\x06Member\x12\x16\n" +
-	"\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id\x12\x1d\n" +
-	"\n" +
-	"cluster_id\x18\x02 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
-	"\tclient_id\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bclientId\x12\x1f\n" +
-	"\vinstance_id\x18\x05 \x01(\tR\n" +
+	"\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id\x12!\n" +
+	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
+	"\tclient_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bclientId\x12\x1f\n" +
+	"\vinstance_id\x18\x04 \x01(\tR\n" +
 	"instanceIdB\xd0\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\vMemberProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 

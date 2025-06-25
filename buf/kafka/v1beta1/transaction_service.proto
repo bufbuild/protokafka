@@ -30,37 +30,31 @@ service TransactionService {
 }
 
 message BeginTransactionRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The caller-specified ID that uniquely identifies the given producer.
   //
   // This must remain consistent across restarts for a given producer to ensure fencing.
-  string fence_id = 2;
+  string fence_id = 1;
   // The previous transaction, if any.
   //
   // The previous transaction must have been created with BeginTransaction or an error will be returned.
-  string previous_transaction_id = 3;
+  string previous_transaction_id = 2;
 }
 
 message BeginTransactionResponse {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The resulting transaction.
   //
   // The transaction is purposefully opaque, and users should not rely on its shape. In typical
   // implementations, this string will likely represent a Kafka producer ID and producer epoch.
-  string transaction_id = 2 [(buf.validate.field).required = true];
+  string transaction_id = 1 [(buf.validate.field).required = true];
 }
 
 message EndTransactionRequest {
-  // The ID of the Cluster.
-  string cluster_id = 1;
   // The transaction to commit.
-  string transaction_id = 2 [(buf.validate.field).required = true];
+  string transaction_id = 1 [(buf.validate.field).required = true];
   // Whether to abort the transaction.
   //
   // If false, the transaction is committed.
-  bool abort = 3;
+  bool abort = 2;
 }
 
 message EndTransactionResponse {}

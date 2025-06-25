@@ -29,20 +29,18 @@ const (
 // A Kafka group offset.
 type GroupOffset struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the offset.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Group that contains the offset.
-	GroupId string `protobuf:"bytes,2,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
+	GroupId string `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
 	// The ID of the Topic that contains the offset.
-	TopicId string `protobuf:"bytes,3,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
+	TopicId string `protobuf:"bytes,2,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
 	// The name of the Topic that contains the offset.
-	TopicName string `protobuf:"bytes,4,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
-	// The ID of the Partition that contains the offset.
-	PartitionNumber int32 `protobuf:"varint,6,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	TopicName string `protobuf:"bytes,3,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
 	// The offset.
-	Offset        int64 `protobuf:"varint,5,opt,name=offset,proto3" json:"offset,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Offset int64 `protobuf:"varint,4,opt,name=offset,proto3" json:"offset,omitempty"`
+	// The ID of the Partition that contains the offset.
+	PartitionNumber int32 `protobuf:"varint,5,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *GroupOffset) Reset() {
@@ -75,13 +73,6 @@ func (*GroupOffset) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_group_offset_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *GroupOffset) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
-}
-
 func (x *GroupOffset) GetGroupId() string {
 	if x != nil {
 		return x.GroupId
@@ -103,16 +94,16 @@ func (x *GroupOffset) GetTopicName() string {
 	return ""
 }
 
-func (x *GroupOffset) GetPartitionNumber() int32 {
+func (x *GroupOffset) GetOffset() int64 {
 	if x != nil {
-		return x.PartitionNumber
+		return x.Offset
 	}
 	return 0
 }
 
-func (x *GroupOffset) GetOffset() int64 {
+func (x *GroupOffset) GetPartitionNumber() int32 {
 	if x != nil {
-		return x.Offset
+		return x.PartitionNumber
 	}
 	return 0
 }
@@ -121,16 +112,14 @@ var File_buf_kafka_v1beta1_group_offset_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_group_offset_proto_rawDesc = "" +
 	"\n" +
-	"$buf/kafka/v1beta1/group_offset.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x8e\x02\n" +
-	"\vGroupOffset\x12\x1d\n" +
+	"$buf/kafka/v1beta1/group_offset.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xef\x01\n" +
+	"\vGroupOffset\x12!\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12&\n" +
+	"\btopic_id\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12!\n" +
-	"\bgroup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12&\n" +
-	"\btopic_id\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
-	"\n" +
-	"topic_name\x18\x04 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x126\n" +
-	"\x10partition_number\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
-	"\x06offset\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offsetB\xd5\x01\n" +
+	"topic_name\x18\x03 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x12\x1f\n" +
+	"\x06offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\x126\n" +
+	"\x10partition_number\x18\x05 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumberB\xd5\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\x10GroupOffsetProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 
 var (

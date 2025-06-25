@@ -29,12 +29,10 @@ service PartitionService {
 }
 
 message GetPartitionRequest {
-  // The ID of the Cluster the Partition belongs to.
-  string cluster_id = 1;
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
   // The ID of the Partition.
-  int32 partition_number = 3 [
+  int32 partition_number = 2 [
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 65536
   ];
@@ -48,12 +46,10 @@ message GetPartitionResponse {
 message GetPartitionsRequest {
   // A Partition to retrieve.
   message Value {
-    // The ID of the Cluster the Partition belongs to.
-    string cluster_id = 1;
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
     // The ID of the Partition.
-    int32 partition_number = 3 [
+    int32 partition_number = 2 [
       (buf.validate.field).int32.gte = 0,
       (buf.validate.field).int32.lte = 65536
     ];
@@ -82,10 +78,8 @@ message ListPartitionsRequest {
   //
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
-  // The ID of the Cluster the Partition belongs to.
-  string cluster_id = 3;
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 4 [(buf.validate.field).required = true];
+  TopicRef topic_ref = 3 [(buf.validate.field).required = true];
 }
 
 message ListPartitionsResponse {

@@ -16,19 +16,17 @@ message Member {
   //
   // Unique within a Group.
   string id = 1 [(buf.validate.field).required = true];
-  // The ID of the Cluster that contains the Member.
-  string cluster_id = 2;
   // The ID of the Group that contains the Member.
-  string group_id = 3 [(buf.validate.field).required = true];
+  string group_id = 2 [(buf.validate.field).required = true];
   // The client ID as specified by the caller.
   //
   // As part of the Kafka protocol, every Kafka client specifies a client ID.
   // If not specified, the default value "protokafka" will be used if the Member
   // was created via Protokafka.
-  string client_id = 4 [(buf.validate.field).required = true];
+  string client_id = 3 [(buf.validate.field).required = true];
   // The instance ID.
   //
   // This is a caller-provided identifier to maintain assignments across multiple
   // group sessions. Most users will never need to worry about this.
-  string instance_id = 5;
+  string instance_id = 4;
 }

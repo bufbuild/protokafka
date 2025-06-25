@@ -29,24 +29,22 @@ const (
 // A replica of a Partition.
 type PartitionReplica struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the Cluster that contains the Partition.
-	ClusterId string `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	// The ID of the Topic that contains the Partition.
-	TopicId string `protobuf:"bytes,2,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
+	TopicId string `protobuf:"bytes,1,opt,name=topic_id,json=topicId,proto3" json:"topic_id,omitempty"`
 	// The name of the Topic that contains the Partition.
-	TopicName string `protobuf:"bytes,3,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
+	TopicName string `protobuf:"bytes,2,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
 	// The Partition number.
 	//
 	// This will be between 0 and (num_partitions - 1).
 	//
 	// Unique within a given Topic.
-	PartitionNumber int32 `protobuf:"varint,4,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
+	PartitionNumber int32 `protobuf:"varint,3,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	// The ID of the Broker.
-	BrokerId int32 `protobuf:"varint,5,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
+	BrokerId int32 `protobuf:"varint,4,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
 	// True if this Replica is the leader of the Partition.
-	IsLeader bool `protobuf:"varint,6,opt,name=is_leader,json=isLeader,proto3" json:"is_leader,omitempty"`
+	IsLeader bool `protobuf:"varint,5,opt,name=is_leader,json=isLeader,proto3" json:"is_leader,omitempty"`
 	// True if this Replica is in sync.
-	IsInSync      bool `protobuf:"varint,7,opt,name=is_in_sync,json=isInSync,proto3" json:"is_in_sync,omitempty"`
+	IsInSync      bool `protobuf:"varint,6,opt,name=is_in_sync,json=isInSync,proto3" json:"is_in_sync,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -79,13 +77,6 @@ func (x *PartitionReplica) ProtoReflect() protoreflect.Message {
 // Deprecated: Use PartitionReplica.ProtoReflect.Descriptor instead.
 func (*PartitionReplica) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_replica_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *PartitionReplica) GetClusterId() string {
-	if x != nil {
-		return x.ClusterId
-	}
-	return ""
 }
 
 func (x *PartitionReplica) GetTopicId() string {
@@ -134,18 +125,16 @@ var File_buf_kafka_v1beta1_partition_replica_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_partition_replica_proto_rawDesc = "" +
 	"\n" +
-	")buf/kafka/v1beta1/partition_replica.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\xac\x02\n" +
-	"\x10PartitionReplica\x12\x1d\n" +
+	")buf/kafka/v1beta1/partition_replica.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto\"\x8d\x02\n" +
+	"\x10PartitionReplica\x12&\n" +
+	"\btopic_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
 	"\n" +
-	"cluster_id\x18\x01 \x01(\tR\tclusterId\x12&\n" +
-	"\btopic_id\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\atopicId\x12<\n" +
+	"topic_name\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x122\n" +
+	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
+	"\tbroker_id\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\x12\x1b\n" +
+	"\tis_leader\x18\x05 \x01(\bR\bisLeader\x12\x1c\n" +
 	"\n" +
-	"topic_name\x18\x03 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x122\n" +
-	"\x10partition_number\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
-	"\tbroker_id\x18\x05 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\x12\x1b\n" +
-	"\tis_leader\x18\x06 \x01(\bR\bisLeader\x12\x1c\n" +
-	"\n" +
-	"is_in_sync\x18\a \x01(\bR\bisInSyncB\xda\x01\n" +
+	"is_in_sync\x18\x06 \x01(\bR\bisInSyncB\xda\x01\n" +
 	"\x15com.buf.kafka.v1beta1B\x15PartitionReplicaProtoP\x01ZDgithub.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1;kafkav1beta1\xa2\x02\x03BKX\xaa\x02\x11Buf.Kafka.V1beta1\xca\x02\x11Buf\\Kafka\\V1beta1\xe2\x02\x1dBuf\\Kafka\\V1beta1\\GPBMetadata\xea\x02\x13Buf::Kafka::V1beta1b\x06proto3"
 
 var (
