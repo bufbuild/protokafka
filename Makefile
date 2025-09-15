@@ -11,6 +11,7 @@ export PATH := $(abspath $(BIN)):$(PATH)
 export GOBIN := $(abspath $(BIN))
 
 COPYRIGHT_YEARS := 2025
+PROTOC_GEN_GO_VERSION := $(shell go list -m -f '{{.Version}}' google.golang.org/protobuf)
 
 .PHONY: help
 help: ## Describe useful make targets
@@ -68,7 +69,7 @@ $(BIN)/license-header: Makefile
 .PHONY: $(BIN)/protoc-gen-go
 $(BIN)/protoc-gen-go:
 	@mkdir -p $(@D)
-	go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+	go install google.golang.org/protobuf/cmd/protoc-gen-go@$(PROTOC_GEN_GO_VERSION)
 
 .PHONY: $(BIN)/protoc-gen-connect-go
 $(BIN)/protoc-gen-connect-go:
