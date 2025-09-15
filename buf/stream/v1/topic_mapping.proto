@@ -1,0 +1,23 @@
+// Copyright 2025 Buf Technologies, Inc.
+//
+// All rights reserved.
+
+syntax = "proto3";
+
+package buf.stream.v1;
+
+import "google/protobuf/descriptor.proto";
+
+// Declares a unique mapping between a Protobuf message and Kafka topic.
+message TopicMapping {
+  // Name of the Kafka topic.
+  string name = 1;
+  // True if the message is used as the record key, false if used as the value.
+  bool key = 2;
+}
+
+extend google.protobuf.MessageOptions {
+  // Associates a message with one or more Kafka topics. The message is used as
+  // either the key or value of records published to thet topic.
+  repeated TopicMapping topic = 1164;
+}
