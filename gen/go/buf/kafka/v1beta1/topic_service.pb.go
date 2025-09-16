@@ -1019,14 +1019,14 @@ var File_buf_kafka_v1beta1_topic_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_topic_service_proto_rawDesc = "" +
 	"\n" +
-	"%buf/kafka/v1beta1/topic_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1dbuf/kafka/v1beta1/topic.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\";\n" +
-	"\x0fGetTopicRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\"J\n" +
+	"%buf/kafka/v1beta1/topic_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1dbuf/kafka/v1beta1/topic.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"8\n" +
+	"\x0fGetTopicRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\"J\n" +
 	"\x10GetTopicResponse\x126\n" +
-	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"H\n" +
-	"\x10GetTopicsRequest\x124\n" +
+	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"E\n" +
+	"\x10GetTopicsRequest\x121\n" +
 	"\n" +
-	"topic_refs\x18\x01 \x03(\tB\x15\xbaH\x12\x92\x01\x0f\b\x01\x10\xe8\a\"\br\x06г\xae\xb1\x02\x01R\ttopicRefs\"R\n" +
+	"topic_refs\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\xe8\a\"\x05r\x03\xe0H\x01R\ttopicRefs\"R\n" +
 	"\x11GetTopicsResponse\x12=\n" +
 	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\x91\x01\n" +
 	"\x11ListTopicsRequest\x12%\n" +
@@ -1052,31 +1052,31 @@ const file_buf_kafka_v1beta1_topic_service_proto_rawDesc = "" +
 	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x11replicationFactor\x120\n" +
 	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"U\n" +
 	"\x14CreateTopicsResponse\x12=\n" +
-	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\xdd\x01\n" +
-	"\x12UpdateTopicRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x12;\n" +
+	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\xda\x01\n" +
+	"\x12UpdateTopicRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12;\n" +
 	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x00R\x11replicationFactor\x88\x01\x01\x125\n" +
 	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x01R\x0epartitionCount\x88\x01\x01B\x15\n" +
 	"\x13_replication_factorB\x12\n" +
 	"\x10_partition_count\"M\n" +
 	"\x13UpdateTopicResponse\x126\n" +
-	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\xbb\x02\n" +
+	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\xb8\x02\n" +
 	"\x13UpdateTopicsRequest\x12Q\n" +
-	"\x06values\x18\x01 \x03(\v2,.buf.kafka.v1beta1.UpdateTopicsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xd0\x01\n" +
-	"\x05Value\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x12;\n" +
+	"\x06values\x18\x01 \x03(\v2,.buf.kafka.v1beta1.UpdateTopicsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xcd\x01\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12;\n" +
 	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x00R\x11replicationFactor\x88\x01\x01\x125\n" +
 	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x01R\x0epartitionCount\x88\x01\x01B\x15\n" +
 	"\x13_replication_factorB\x12\n" +
 	"\x10_partition_count\"U\n" +
 	"\x14UpdateTopicsResponse\x12=\n" +
-	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\">\n" +
-	"\x12DeleteTopicRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\"\x15\n" +
-	"\x13DeleteTopicResponse\"K\n" +
-	"\x13DeleteTopicsRequest\x124\n" +
+	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\";\n" +
+	"\x12DeleteTopicRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\"\x15\n" +
+	"\x13DeleteTopicResponse\"H\n" +
+	"\x13DeleteTopicsRequest\x121\n" +
 	"\n" +
-	"topic_refs\x18\x01 \x03(\tB\x15\xbaH\x12\x92\x01\x0f\b\x01\x10\xe8\a\"\br\x06г\xae\xb1\x02\x01R\ttopicRefs\"\x16\n" +
+	"topic_refs\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\xe8\a\"\x05r\x03\xe0H\x01R\ttopicRefs\"\x16\n" +
 	"\x14DeleteTopicsResponse2\x80\a\n" +
 	"\fTopicService\x12X\n" +
 	"\bGetTopic\x12\".buf.kafka.v1beta1.GetTopicRequest\x1a#.buf.kafka.v1beta1.GetTopicResponse\"\x03\x90\x02\x01\x12[\n" +

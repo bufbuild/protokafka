@@ -994,60 +994,60 @@ var File_buf_kafka_v1beta1_group_offset_service_proto protoreflect.FileDescripto
 
 const file_buf_kafka_v1beta1_group_offset_service_proto_rawDesc = "" +
 	"\n" +
-	",buf/kafka/v1beta1/group_offset_service.proto\x12\x11buf.kafka.v1beta1\x1a$buf/kafka/v1beta1/group_offset.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\x98\x01\n" +
+	",buf/kafka/v1beta1/group_offset_service.proto\x12\x11buf.kafka.v1beta1\x1a$buf/kafka/v1beta1/group_offset.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\x95\x01\n" +
 	"\x15GetGroupOffsetRequest\x12!\n" +
-	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12(\n" +
-	"\ttopic_ref\x18\x02 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12%\n" +
+	"\ttopic_ref\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"c\n" +
 	"\x16GetGroupOffsetResponse\x12I\n" +
-	"\fgroup_offset\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\x06\xbaH\x03\xc8\x01\x01R\vgroupOffset\"\xf9\x01\n" +
+	"\fgroup_offset\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\x06\xbaH\x03\xc8\x01\x01R\vgroupOffset\"\xf6\x01\n" +
 	"\x16GetGroupOffsetsRequest\x12T\n" +
-	"\x06values\x18\x01 \x03(\v2/.buf.kafka.v1beta1.GetGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x88\x01\n" +
+	"\x06values\x18\x01 \x03(\v2/.buf.kafka.v1beta1.GetGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x85\x01\n" +
 	"\x05Value\x12!\n" +
-	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12(\n" +
-	"\ttopic_ref\x18\x02 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12%\n" +
+	"\ttopic_ref\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"k\n" +
 	"\x17GetGroupOffsetsResponse\x12P\n" +
-	"\rgroup_offsets\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\fgroupOffsets\"\xb9\x01\n" +
+	"\rgroup_offsets\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\fgroupOffsets\"\xb6\x01\n" +
 	"\x17ListGroupOffsetsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12!\n" +
-	"\bgroup_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12+\n" +
-	"\ttopic_ref\x18\x04 \x01(\tB\x0e\xbaH\v\xd8\x01\x01r\x06г\xae\xb1\x02\x01R\btopicRef\"\x9c\x01\n" +
+	"\bgroup_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12(\n" +
+	"\ttopic_ref\x18\x04 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xe0H\x01R\btopicRef\"\x9c\x01\n" +
 	"\x18ListGroupOffsetsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12N\n" +
-	"\rgroup_offsets\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\fgroupOffsets\"\x91\x02\n" +
+	"\rgroup_offsets\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\fgroupOffsets\"\x8e\x02\n" +
 	"\x18UpdateGroupOffsetRequest\x12!\n" +
-	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12(\n" +
-	"\ttopic_ref\x18\x02 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x126\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12%\n" +
+	"\ttopic_ref\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x126\n" +
 	"\x10partition_number\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
 	"\x06offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\x12(\n" +
 	"\x10group_session_id\x18\x05 \x01(\tR\x0egroupSessionId\x12%\n" +
 	"\x0etransaction_id\x18\x06 \x01(\tR\rtransactionId\"f\n" +
 	"\x19UpdateGroupOffsetResponse\x12I\n" +
-	"\fgroup_offset\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\x06\xbaH\x03\xc8\x01\x01R\vgroupOffset\"\xf1\x02\n" +
+	"\fgroup_offset\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\x06\xbaH\x03\xc8\x01\x01R\vgroupOffset\"\xee\x02\n" +
 	"\x19UpdateGroupOffsetsRequest\x12W\n" +
-	"\x06values\x18\x01 \x03(\v22.buf.kafka.v1beta1.UpdateGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xfa\x01\n" +
+	"\x06values\x18\x01 \x03(\v22.buf.kafka.v1beta1.UpdateGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xf7\x01\n" +
 	"\x05Value\x12!\n" +
-	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12(\n" +
-	"\ttopic_ref\x18\x02 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12%\n" +
+	"\ttopic_ref\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12\x1f\n" +
 	"\x06offset\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\x12(\n" +
 	"\x10group_session_id\x18\x05 \x01(\tR\x0egroupSessionId\x12%\n" +
 	"\x0etransaction_id\x18\x06 \x01(\tR\rtransactionId\"n\n" +
 	"\x1aUpdateGroupOffsetsResponse\x12P\n" +
-	"\rgroup_offsets\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\fgroupOffsets\"\xa5\x01\n" +
+	"\rgroup_offsets\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.GroupOffsetB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\fgroupOffsets\"\xa2\x01\n" +
 	"\x18DeleteGroupOffsetRequest\x12!\n" +
-	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12(\n" +
-	"\ttopic_ref\x18\x02 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x12<\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12%\n" +
+	"\ttopic_ref\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12<\n" +
 	"\x11partition_numbers\x18\x03 \x03(\x05B\x0f\xbaH\f\x92\x01\t\x10\xe8\a\"\x04\x1a\x02(\x00R\x10partitionNumbers\"\x1b\n" +
-	"\x19DeleteGroupOffsetResponse\"\x89\x02\n" +
+	"\x19DeleteGroupOffsetResponse\"\x86\x02\n" +
 	"\x19DeleteGroupOffsetsRequest\x12W\n" +
-	"\x06values\x18\x01 \x03(\v22.buf.kafka.v1beta1.DeleteGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x92\x01\n" +
+	"\x06values\x18\x01 \x03(\v22.buf.kafka.v1beta1.DeleteGroupOffsetsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x8f\x01\n" +
 	"\x05Value\x12!\n" +
-	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12(\n" +
-	"\ttopic_ref\x18\x03 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x12<\n" +
+	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12%\n" +
+	"\ttopic_ref\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12<\n" +
 	"\x11partition_numbers\x18\x02 \x03(\x05B\x0f\xbaH\f\x92\x01\t\x10\xe8\a\"\x04\x1a\x02(\x00R\x10partitionNumbers\"\x1c\n" +
 	"\x1aDeleteGroupOffsetsResponse2\xbb\x06\n" +
 	"\x12GroupOffsetService\x12j\n" +

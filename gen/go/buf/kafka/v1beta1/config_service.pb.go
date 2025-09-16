@@ -1191,12 +1191,12 @@ const file_buf_kafka_v1beta1_config_service_proto_rawDesc = "" +
 	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"\xa5\x01\n" +
 	"\x1fListBrokerConfigEntriesResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12P\n" +
-	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\x99\x01\n" +
+	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\x96\x01\n" +
 	"\x1dListTopicConfigEntriesRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12(\n" +
-	"\ttopic_ref\x18\x03 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\"\xa4\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12%\n" +
+	"\ttopic_ref\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\"\xa4\x01\n" +
 	"\x1eListTopicConfigEntriesResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12P\n" +
 	"\x0econfig_entries\x18\x02 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\rconfigEntries\"\x82\x01\n" +
@@ -1229,18 +1229,18 @@ const file_buf_kafka_v1beta1_config_service_proto_rawDesc = "" +
 	"\x05value\x18\x03 \x01(\tH\x00R\x05value\x88\x01\x01B\b\n" +
 	"\x06_value\"w\n" +
 	"!UpdateBrokerConfigEntriesResponse\x12R\n" +
-	"\x0econfig_entries\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\rconfigEntries\"\xaa\x01\n" +
-	"\x1dUpdateTopicConfigEntryRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x12:\n" +
+	"\x0econfig_entries\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\rconfigEntries\"\xa7\x01\n" +
+	"\x1dUpdateTopicConfigEntryRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12:\n" +
 	"\x04name\x18\x02 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e2\x1c^[a-z0-9][a-z0-9.]*[a-z0-9]$R\x04name\x12\x19\n" +
 	"\x05value\x18\x03 \x01(\tH\x00R\x05value\x88\x01\x01B\b\n" +
 	"\x06_value\"k\n" +
 	"\x1eUpdateTopicConfigEntryResponse\x12I\n" +
-	"\fconfig_entry\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\x06\xbaH\x03\xc8\x01\x01R\vconfigEntry\"\x95\x02\n" +
+	"\fconfig_entry\x18\x01 \x01(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\x06\xbaH\x03\xc8\x01\x01R\vconfigEntry\"\x92\x02\n" +
 	"\x1fUpdateTopicConfigEntriesRequest\x12]\n" +
-	"\x06values\x18\x01 \x03(\v28.buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x92\x01\n" +
-	"\x05Value\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x12:\n" +
+	"\x06values\x18\x01 \x03(\v28.buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x8f\x01\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12:\n" +
 	"\x04name\x18\x02 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e2\x1c^[a-z0-9][a-z0-9.]*[a-z0-9]$R\x04name\x12\x19\n" +
 	"\x05value\x18\x03 \x01(\tH\x00R\x05value\x88\x01\x01B\b\n" +
 	"\x06_value\"v\n" +

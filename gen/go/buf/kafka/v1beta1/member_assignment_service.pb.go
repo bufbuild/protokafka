@@ -537,11 +537,11 @@ var File_buf_kafka_v1beta1_member_assignment_service_proto protoreflect.FileDesc
 
 const file_buf_kafka_v1beta1_member_assignment_service_proto_rawDesc = "" +
 	"\n" +
-	"1buf/kafka/v1beta1/member_assignment_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/member_assignment.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\x8e\x01\n" +
+	"1buf/kafka/v1beta1/member_assignment_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/member_assignment.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\x8b\x01\n" +
 	"\x1aGetMemberAssignmentRequest\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12#\n" +
-	"\tmember_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12(\n" +
-	"\ttopic_ref\x18\x03 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\"w\n" +
+	"\tmember_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12%\n" +
+	"\ttopic_ref\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\"w\n" +
 	"\x1bGetMemberAssignmentResponse\x12X\n" +
 	"\x11member_assignment\x18\x01 \x01(\v2#.buf.kafka.v1beta1.MemberAssignmentB\x06\xbaH\x03\xc8\x01\x01R\x10memberAssignment\"\xae\x01\n" +
 	"\x1cListMemberAssignmentsRequest\x12%\n" +
@@ -552,14 +552,14 @@ const file_buf_kafka_v1beta1_member_assignment_service_proto_rawDesc = "" +
 	"\tmember_id\x18\x04 \x01(\tR\bmemberId\"\xb0\x01\n" +
 	"\x1dListMemberAssignmentsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12]\n" +
-	"\x12member_assignments\x18\x02 \x03(\v2#.buf.kafka.v1beta1.MemberAssignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x11memberAssignments\"\xe6\x02\n" +
+	"\x12member_assignments\x18\x02 \x03(\v2#.buf.kafka.v1beta1.MemberAssignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x11memberAssignments\"\xe3\x02\n" +
 	"\x1eUpdateMemberAssignmentsRequest\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x120\n" +
 	"\x10group_session_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\x12Y\n" +
-	"\x06values\x18\x03 \x03(\v27.buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.ValueB\b\xbaH\x05\x92\x01\x02\b\x01R\x06values\x1a\x93\x01\n" +
+	"\x06values\x18\x03 \x03(\v27.buf.kafka.v1beta1.UpdateMemberAssignmentsRequest.ValueB\b\xbaH\x05\x92\x01\x02\b\x01R\x06values\x1a\x90\x01\n" +
 	"\x05Value\x12#\n" +
-	"\tmember_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12(\n" +
-	"\ttopic_ref\x18\x02 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x12;\n" +
+	"\tmember_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bmemberId\x12%\n" +
+	"\ttopic_ref\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12;\n" +
 	"\x11partition_numbers\x18\x03 \x03(\x05B\x0e\xbaH\v\x92\x01\b\b\x01\"\x04\x1a\x02(\x00R\x10partitionNumbers\"!\n" +
 	"\x1fUpdateMemberAssignmentsResponse\"\x9f\x01\n" +
 	"\x1cFailMemberAssignmentsRequest\x12!\n" +

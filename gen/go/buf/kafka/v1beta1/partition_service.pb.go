@@ -397,26 +397,26 @@ var File_buf_kafka_v1beta1_partition_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_partition_service_proto_rawDesc = "" +
 	"\n" +
-	")buf/kafka/v1beta1/partition_service.proto\x12\x11buf.kafka.v1beta1\x1a!buf/kafka/v1beta1/partition.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"w\n" +
-	"\x13GetPartitionRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x126\n" +
+	")buf/kafka/v1beta1/partition_service.proto\x12\x11buf.kafka.v1beta1\x1a!buf/kafka/v1beta1/partition.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"t\n" +
+	"\x13GetPartitionRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x126\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\"Z\n" +
 	"\x14GetPartitionResponse\x12B\n" +
-	"\tpartition\x18\x01 \x01(\v2\x1c.buf.kafka.v1beta1.PartitionB\x06\xbaH\x03\xc8\x01\x01R\tpartition\"\xd5\x01\n" +
+	"\tpartition\x18\x01 \x01(\v2\x1c.buf.kafka.v1beta1.PartitionB\x06\xbaH\x03\xc8\x01\x01R\tpartition\"\xd2\x01\n" +
 	"\x14GetPartitionsRequest\x12R\n" +
-	"\x06values\x18\x01 \x03(\v2-.buf.kafka.v1beta1.GetPartitionsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1ai\n" +
-	"\x05Value\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x126\n" +
+	"\x06values\x18\x01 \x03(\v2-.buf.kafka.v1beta1.GetPartitionsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1af\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x126\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\"b\n" +
 	"\x15GetPartitionsResponse\x12I\n" +
 	"\n" +
 	"partitions\x18\x01 \x03(\v2\x1c.buf.kafka.v1beta1.PartitionB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\n" +
-	"partitions\"\x91\x01\n" +
+	"partitions\"\x8e\x01\n" +
 	"\x15ListPartitionsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12(\n" +
-	"\ttopic_ref\x18\x03 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\"\x95\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12%\n" +
+	"\ttopic_ref\x18\x03 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\"\x95\x01\n" +
 	"\x16ListPartitionsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12I\n" +
 	"\n" +

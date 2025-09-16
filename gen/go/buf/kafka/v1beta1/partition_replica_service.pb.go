@@ -435,27 +435,27 @@ var File_buf_kafka_v1beta1_partition_replica_service_proto protoreflect.FileDesc
 
 const file_buf_kafka_v1beta1_partition_replica_service_proto_rawDesc = "" +
 	"\n" +
-	"1buf/kafka/v1beta1/partition_replica_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/partition_replica.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\xa0\x01\n" +
-	"\x1aGetPartitionReplicaRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
+	"1buf/kafka/v1beta1/partition_replica_service.proto\x12\x11buf.kafka.v1beta1\x1a)buf/kafka/v1beta1/partition_replica.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\x9d\x01\n" +
+	"\x1aGetPartitionReplicaRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
 	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"w\n" +
 	"\x1bGetPartitionReplicaResponse\x12X\n" +
-	"\x11partition_replica\x18\x01 \x01(\v2#.buf.kafka.v1beta1.PartitionReplicaB\x06\xbaH\x03\xc8\x01\x01R\x10partitionReplica\"\x86\x02\n" +
+	"\x11partition_replica\x18\x01 \x01(\v2#.buf.kafka.v1beta1.PartitionReplicaB\x06\xbaH\x03\xc8\x01\x01R\x10partitionReplica\"\x83\x02\n" +
 	"\x1bGetPartitionReplicasRequest\x12Y\n" +
-	"\x06values\x18\x01 \x03(\v24.buf.kafka.v1beta1.GetPartitionReplicasRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x8b\x01\n" +
-	"\x05Value\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
+	"\x06values\x18\x01 \x03(\v24.buf.kafka.v1beta1.GetPartitionReplicasRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\x88\x01\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\x12$\n" +
 	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\"\x7f\n" +
 	"\x1cGetPartitionReplicasResponse\x12_\n" +
-	"\x12partition_replicas\x18\x01 \x03(\v2#.buf.kafka.v1beta1.PartitionReplicaB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x11partitionReplicas\"\xe5\x03\n" +
+	"\x12partition_replicas\x18\x01 \x03(\v2#.buf.kafka.v1beta1.PartitionReplicaB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x11partitionReplicas\"\xe2\x03\n" +
 	"\x1cListPartitionReplicasRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12)\n" +
-	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\bbrokerId\x88\x01\x01\x12+\n" +
-	"\ttopic_ref\x18\x04 \x01(\tB\x0e\xbaH\v\xd8\x01\x01r\x06г\xae\xb1\x02\x01R\btopicRef\x127\n" +
+	"\tbroker_id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\bbrokerId\x88\x01\x01\x12(\n" +
+	"\ttopic_ref\x18\x04 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xe0H\x01R\btopicRef\x127\n" +
 	"\x10partition_number\x18\x05 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x01R\x0fpartitionNumber\x88\x01\x01:\xc0\x01\xbaH\xbc\x01\x1a\xb9\x01\n" +
 	"Ibuf.kafka.v1beta1.ListPartitionReplicasRequest.topic_ref_partition_number\x128topic_ref must be present if partition_number is present\x1a2!has(this.partition_number) || has(this.topic_ref)B\f\n" +
 	"\n" +

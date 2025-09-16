@@ -29,9 +29,9 @@ var file_buf_kafka_v1beta1_topic_id_or_name_proto_extTypes = []protoimpl.Extensi
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80048954,
+		Field:         1164,
 		Name:          "buf.kafka.v1beta1.topic_id_or_name",
-		Tag:           "varint,80048954,opt,name=topic_id_or_name",
+		Tag:           "varint,1164,opt,name=topic_id_or_name",
 		Filename:      "buf/kafka/v1beta1/topic_id_or_name.proto",
 	},
 }
@@ -49,7 +49,7 @@ var (
 	//
 	// You must use (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED if you would like empty string fields to be ignored.
 	//
-	// optional bool topic_id_or_name = 80048954;
+	// optional bool topic_id_or_name = 1164;
 	E_TopicIdOrName = &file_buf_kafka_v1beta1_topic_id_or_name_proto_extTypes[0]
 )
 
@@ -57,8 +57,8 @@ var File_buf_kafka_v1beta1_topic_id_or_name_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_topic_id_or_name_proto_rawDesc = "" +
 	"\n" +
-	"(buf/kafka/v1beta1/topic_id_or_name.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto:\xe9\x03\n" +
-	"\x10topic_id_or_name\x12\x19.buf.validate.StringRules\x18\xba\xe6\x95& \x01(\bB\xa1\x03\xc2H\x9d\x03\n" +
+	"(buf/kafka/v1beta1/topic_id_or_name.proto\x12\x11buf.kafka.v1beta1\x1a\x1bbuf/validate/validate.proto:\xe7\x03\n" +
+	"\x10topic_id_or_name\x12\x19.buf.validate.StringRules\x18\x8c\t \x01(\bB\xa1\x03\xc2H\x9d\x03\n" +
 	"\xb0\x02\n" +
 	"\x17string.topic_id_or_name\x12\x8e\x01value must be either a valid Kafka topic ID (a UUID) or a valid Kafka topic name (a string of length 1 to 249 using characters [a-zA-Z0-9._-])\x1a\x83\x01this == '' || this.matches('^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[a-zA-Z0-9._-]{1,249})$')\n" +
 	"h\n" +

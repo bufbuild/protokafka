@@ -397,24 +397,24 @@ var File_buf_kafka_v1beta1_partition_reassignment_service_proto protoreflect.Fil
 
 const file_buf_kafka_v1beta1_partition_reassignment_service_proto_rawDesc = "" +
 	"\n" +
-	"6buf/kafka/v1beta1/partition_reassignment_service.proto\x12\x11buf.kafka.v1beta1\x1a.buf/kafka/v1beta1/partition_reassignment.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"\x7f\n" +
-	"\x1fGetPartitionReassignmentRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
+	"6buf/kafka/v1beta1/partition_reassignment_service.proto\x12\x11buf.kafka.v1beta1\x1a.buf/kafka/v1beta1/partition_reassignment.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"|\n" +
+	"\x1fGetPartitionReassignmentRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"\x8b\x01\n" +
 	" GetPartitionReassignmentResponse\x12g\n" +
-	"\x16partition_reassignment\x18\x01 \x01(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\x06\xbaH\x03\xc8\x01\x01R\x15partitionReassignment\"\xe9\x01\n" +
+	"\x16partition_reassignment\x18\x01 \x01(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\x06\xbaH\x03\xc8\x01\x01R\x15partitionReassignment\"\xe6\x01\n" +
 	" GetPartitionReassignmentsRequest\x12^\n" +
-	"\x06values\x18\x01 \x03(\v29.buf.kafka.v1beta1.GetPartitionReassignmentsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1ae\n" +
-	"\x05Value\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x122\n" +
+	"\x06values\x18\x01 \x03(\v29.buf.kafka.v1beta1.GetPartitionReassignmentsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1ab\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"\x93\x01\n" +
 	"!GetPartitionReassignmentsResponse\x12n\n" +
-	"\x17partition_reassignments\x18\x01 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x16partitionReassignments\"\xa0\x01\n" +
+	"\x17partition_reassignments\x18\x01 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x16partitionReassignments\"\x9d\x01\n" +
 	"!ListPartitionReassignmentsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12+\n" +
-	"\ttopic_ref\x18\x03 \x01(\tB\x0e\xbaH\v\xd8\x01\x01r\x06г\xae\xb1\x02\x01R\btopicRef\"\xc4\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12(\n" +
+	"\ttopic_ref\x18\x03 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xe0H\x01R\btopicRef\"\xc4\x01\n" +
 	"\"ListPartitionReassignmentsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12l\n" +
 	"\x17partition_reassignments\x18\x02 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x16partitionReassignments2\xc8\x03\n" +

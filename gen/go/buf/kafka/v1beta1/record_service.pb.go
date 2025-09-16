@@ -1146,9 +1146,9 @@ var File_buf_kafka_v1beta1_record_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\n" +
-	"&buf/kafka/v1beta1/record_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1ebuf/kafka/v1beta1/record.proto\x1a'buf/kafka/v1beta1/record_location.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\"\xd8\x04\n" +
-	"\x14ProduceRecordRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x127\n" +
+	"&buf/kafka/v1beta1/record_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1ebuf/kafka/v1beta1/record.proto\x1a'buf/kafka/v1beta1/record_location.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\"\xd5\x04\n" +
+	"\x14ProduceRecordRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x127\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\x0fpartitionNumber\x88\x01\x01\x129\n" +
 	"\x06record\x18\x03 \x01(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\x12#\n" +
 	"\ridempotent_id\x18\x05 \x01(\tR\fidempotentId\x12%\n" +
@@ -1160,13 +1160,13 @@ const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\x11_partition_number\"\xa6\x01\n" +
 	"\x15ProduceRecordResponse\x12R\n" +
 	"\x0frecord_location\x18\x01 \x01(\v2!.buf.kafka.v1beta1.RecordLocationB\x06\xbaH\x03\xc8\x01\x01R\x0erecordLocation\x129\n" +
-	"\x14next_sequence_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x12nextSequenceNumber\"\xd4\x03\n" +
+	"\x14next_sequence_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x12nextSequenceNumber\"\xd1\x03\n" +
 	"\x15ProduceRecordsRequest\x12S\n" +
 	"\x06values\x18\x01 \x03(\v2..buf.kafka.v1beta1.ProduceRecordsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x12#\n" +
 	"\ridempotent_id\x18\x05 \x01(\tR\fidempotentId\x12%\n" +
-	"\x0etransaction_id\x18\x06 \x01(\tR\rtransactionId\x1a\xf3\x01\n" +
-	"\x05Value\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x127\n" +
+	"\x0etransaction_id\x18\x06 \x01(\tR\rtransactionId\x1a\xf0\x01\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x127\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x00R\x0fpartitionNumber\x88\x01\x01\x12@\n" +
 	"\arecords\x18\x03 \x03(\v2\x19.buf.kafka.v1beta1.RecordB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\arecords\x120\n" +
 	"\x0fsequence_number\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0esequenceNumberB\x13\n" +
@@ -1194,16 +1194,16 @@ const file_buf_kafka_v1beta1_record_service_proto_rawDesc = "" +
 	"\arecords\x18\x04 \x03(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\arecords\x12(\n" +
 	"\vnext_offset\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
 	"nextOffset:\xa6\x01\xbaH\xa2\x01\x1a\x9f\x01\n" +
-	"Bbuf.kafka.v1beta1.FetchGroupSessionRecordsResponse.values_batch_id\x121batch_id must be non-empty if values is non-empty\x1a&has(this.values) == has(this.batch_id)\"\x97\x01\n" +
-	"\x12FetchRecordRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x126\n" +
+	"Bbuf.kafka.v1beta1.FetchGroupSessionRecordsResponse.values_batch_id\x121batch_id must be non-empty if values is non-empty\x1a&has(this.values) == has(this.batch_id)\"\x94\x01\n" +
+	"\x12FetchRecordRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x126\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
 	"\x06offset\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\"s\n" +
 	"\x13FetchRecordResponse\x129\n" +
 	"\x06record\x18\x01 \x01(\v2\x19.buf.kafka.v1beta1.RecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\x12!\n" +
-	"\bbatch_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\"\x9c\x03\n" +
-	"\x13FetchRecordsRequest\x12(\n" +
-	"\ttopic_ref\x18\x01 \x01(\tB\v\xbaH\br\x06г\xae\xb1\x02\x01R\btopicRef\x126\n" +
+	"\bbatch_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\abatchId\"\x99\x03\n" +
+	"\x13FetchRecordsRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x126\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\x80\x04(\x00R\x0fpartitionNumber\x12\x1f\n" +
 	"\x06offset\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06offset\x12\x1b\n" +
 	"\tmax_bytes\x18\x04 \x01(\rR\bmaxBytes\x12\x1b\n" +

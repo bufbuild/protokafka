@@ -563,16 +563,16 @@ var File_buf_kafka_v1beta1_group_session_service_proto protoreflect.FileDescript
 
 const file_buf_kafka_v1beta1_group_session_service_proto_rawDesc = "" +
 	"\n" +
-	"-buf/kafka/v1beta1/group_session_service.proto\x12\x11buf.kafka.v1beta1\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\"\xda\x04\n" +
+	"-buf/kafka/v1beta1/group_session_service.proto\x12\x11buf.kafka.v1beta1\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\"\xd7\x04\n" +
 	"\x18BeginGroupSessionRequest\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12\x1f\n" +
 	"\vinstance_id\x18\x03 \x01(\tR\n" +
 	"instanceId\x129\n" +
-	"\x19previous_group_session_id\x18\x04 \x01(\tR\x16previousGroupSessionId\x12/\n" +
+	"\x19previous_group_session_id\x18\x04 \x01(\tR\x16previousGroupSessionId\x12,\n" +
 	"\n" +
-	"topic_refs\x18\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
-	"\"\br\x06г\xae\xb1\x02\x01R\ttopicRefs\x12,\n" +
+	"topic_refs\x18\x05 \x03(\tB\r\xbaH\n" +
+	"\x92\x01\a\"\x05r\x03\xe0H\x01R\ttopicRefs\x12,\n" +
 	"\x12topic_name_pattern\x18\x06 \x01(\tR\x10topicNamePattern\x123\n" +
 	"\atimeout\x18\a \x01(\v2\x19.google.protobuf.DurationR\atimeout\x12F\n" +
 	"\x11rebalance_timeout\x18\b \x01(\v2\x19.google.protobuf.DurationR\x10rebalanceTimeout:\xc5\x01\xbaH\xc1\x01\x1a\xbe\x01\n" +
@@ -585,16 +585,16 @@ const file_buf_kafka_v1beta1_group_session_service_proto_rawDesc = "" +
 	"\x1dHeartbeatGroupSessionResponse\"J\n" +
 	"\x16EndGroupSessionRequest\x120\n" +
 	"\x10group_session_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\"\x19\n" +
-	"\x17EndGroupSessionResponse\"\xdc\x04\n" +
+	"\x17EndGroupSessionResponse\"\xd9\x04\n" +
 	"\x19StreamGroupSessionRequest\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12\x1f\n" +
 	"\vinstance_id\x18\x03 \x01(\tR\n" +
 	"instanceId\x129\n" +
-	"\x19previous_group_session_id\x18\x04 \x01(\tR\x16previousGroupSessionId\x12/\n" +
+	"\x19previous_group_session_id\x18\x04 \x01(\tR\x16previousGroupSessionId\x12,\n" +
 	"\n" +
-	"topic_refs\x18\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
-	"\"\br\x06г\xae\xb1\x02\x01R\ttopicRefs\x12,\n" +
+	"topic_refs\x18\x05 \x03(\tB\r\xbaH\n" +
+	"\x92\x01\a\"\x05r\x03\xe0H\x01R\ttopicRefs\x12,\n" +
 	"\x12topic_name_pattern\x18\x06 \x01(\tR\x10topicNamePattern\x123\n" +
 	"\atimeout\x18\a \x01(\v2\x19.google.protobuf.DurationR\atimeout\x12F\n" +
 	"\x11rebalance_timeout\x18\b \x01(\v2\x19.google.protobuf.DurationR\x10rebalanceTimeout:\xc6\x01\xbaH\xc2\x01\x1a\xbf\x01\n" +
