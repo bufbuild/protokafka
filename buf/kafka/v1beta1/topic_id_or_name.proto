@@ -21,7 +21,7 @@ extend buf.validate.StringRules {
   // the same name is deleted and re-created, the new Topic would have a different ID.
   //
   // You must use (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED if you would like empty string fields to be ignored.
-  optional bool topic_id_or_name = 80048954 [
+  optional bool topic_id_or_name = 1164 [
     (buf.validate.predefined).cel = {
       id: "string.topic_id_or_name"
       message: "value must be either a valid Kafka topic ID (a UUID) or a valid Kafka topic name (a string of length 1 to 249 using characters [a-zA-Z0-9._-])"
