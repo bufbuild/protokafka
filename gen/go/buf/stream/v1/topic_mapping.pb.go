@@ -26,10 +26,10 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Declares a unique mapping between a Protobuf message and Kafka topic.
+// Declares a unique mapping between a Protobuf message and Bufstream topic.
 type TopicMapping struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Name of the Kafka topic.
+	// Name of the Kafka topic (required).
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	// True if the message is used as the record key, false if used as the value.
 	Key           bool `protobuf:"varint,2,opt,name=key,proto3" json:"key,omitempty"`
@@ -94,7 +94,7 @@ var file_buf_stream_v1_topic_mapping_proto_extTypes = []protoimpl.ExtensionInfo{
 
 // Extension fields to descriptorpb.MessageOptions.
 var (
-	// Associates a message with one or more Kafka topics. The message is used as
+	// Associates a message with one or more Bufstream topics. The message is used as
 	// either the key or value of records published to thet topic.
 	//
 	// repeated buf.stream.v1.TopicMapping topic = 1164;
