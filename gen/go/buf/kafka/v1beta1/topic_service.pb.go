@@ -29,7 +29,7 @@ const (
 type GetTopicRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -64,11 +64,11 @@ func (*GetTopicRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *GetTopicRequest) GetTopicRef() *TopicRef {
+func (x *GetTopicRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 type GetTopicResponse struct {
@@ -119,7 +119,7 @@ func (x *GetTopicResponse) GetTopic() *Topic {
 type GetTopicsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The Topics to request.
-	TopicRefs     []*TopicRef `protobuf:"bytes,1,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
+	TopicRefs     []string `protobuf:"bytes,1,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -154,7 +154,7 @@ func (*GetTopicsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *GetTopicsRequest) GetTopicRefs() []*TopicRef {
+func (x *GetTopicsRequest) GetTopicRefs() []string {
 	if x != nil {
 		return x.TopicRefs
 	}
@@ -530,7 +530,7 @@ func (x *CreateTopicsResponse) GetTopics() []*Topic {
 type UpdateTopicRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The replication factor.
 	ReplicationFactor *int32 `protobuf:"varint,2,opt,name=replication_factor,json=replicationFactor,proto3,oneof" json:"replication_factor,omitempty"`
 	// The number of partitions.
@@ -569,11 +569,11 @@ func (*UpdateTopicRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *UpdateTopicRequest) GetTopicRef() *TopicRef {
+func (x *UpdateTopicRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 func (x *UpdateTopicRequest) GetReplicationFactor() int32 {
@@ -728,7 +728,7 @@ func (x *UpdateTopicsResponse) GetTopics() []*Topic {
 type DeleteTopicRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -763,11 +763,11 @@ func (*DeleteTopicRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *DeleteTopicRequest) GetTopicRef() *TopicRef {
+func (x *DeleteTopicRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 type DeleteTopicResponse struct {
@@ -809,7 +809,7 @@ func (*DeleteTopicResponse) Descriptor() ([]byte, []int) {
 type DeleteTopicsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The Topics to delete.
-	TopicRefs     []*TopicRef `protobuf:"bytes,1,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
+	TopicRefs     []string `protobuf:"bytes,1,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -844,7 +844,7 @@ func (*DeleteTopicsRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{16}
 }
 
-func (x *DeleteTopicsRequest) GetTopicRefs() []*TopicRef {
+func (x *DeleteTopicsRequest) GetTopicRefs() []string {
 	if x != nil {
 		return x.TopicRefs
 	}
@@ -955,7 +955,7 @@ func (x *CreateTopicsRequest_Value) GetPartitionCount() int32 {
 type UpdateTopicsRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The replication factor.
 	ReplicationFactor *int32 `protobuf:"varint,2,opt,name=replication_factor,json=replicationFactor,proto3,oneof" json:"replication_factor,omitempty"`
 	// The number of partitions.
@@ -994,11 +994,11 @@ func (*UpdateTopicsRequest_Value) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_topic_service_proto_rawDescGZIP(), []int{12, 0}
 }
 
-func (x *UpdateTopicsRequest_Value) GetTopicRef() *TopicRef {
+func (x *UpdateTopicsRequest_Value) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 func (x *UpdateTopicsRequest_Value) GetReplicationFactor() int32 {
@@ -1019,15 +1019,14 @@ var File_buf_kafka_v1beta1_topic_service_proto protoreflect.FileDescriptor
 
 const file_buf_kafka_v1beta1_topic_service_proto_rawDesc = "" +
 	"\n" +
-	"%buf/kafka/v1beta1/topic_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1dbuf/kafka/v1beta1/topic.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"S\n" +
-	"\x0fGetTopicRequest\x12@\n" +
-	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"J\n" +
+	"%buf/kafka/v1beta1/topic_service.proto\x12\x11buf.kafka.v1beta1\x1a\x1dbuf/kafka/v1beta1/topic.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"8\n" +
+	"\x0fGetTopicRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\"J\n" +
 	"\x10GetTopicResponse\x126\n" +
-	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"`\n" +
-	"\x10GetTopicsRequest\x12L\n" +
+	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"E\n" +
+	"\x10GetTopicsRequest\x121\n" +
 	"\n" +
-	"topic_refs\x18\x01 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x10\xbaH\r\x92\x01\n" +
-	"\b\x01\x10\xe8\a\"\x03\xc8\x01\x01R\ttopicRefs\"R\n" +
+	"topic_refs\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\xe8\a\"\x05r\x03\xe0H\x01R\ttopicRefs\"R\n" +
 	"\x11GetTopicsResponse\x12=\n" +
 	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\x91\x01\n" +
 	"\x11ListTopicsRequest\x12%\n" +
@@ -1053,32 +1052,31 @@ const file_buf_kafka_v1beta1_topic_service_proto_rawDesc = "" +
 	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x11replicationFactor\x120\n" +
 	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"U\n" +
 	"\x14CreateTopicsResponse\x12=\n" +
-	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\xf5\x01\n" +
-	"\x12UpdateTopicRequest\x12@\n" +
-	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x12;\n" +
+	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\xda\x01\n" +
+	"\x12UpdateTopicRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12;\n" +
 	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x00R\x11replicationFactor\x88\x01\x01\x125\n" +
 	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x01R\x0epartitionCount\x88\x01\x01B\x15\n" +
 	"\x13_replication_factorB\x12\n" +
 	"\x10_partition_count\"M\n" +
 	"\x13UpdateTopicResponse\x126\n" +
-	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\xd3\x02\n" +
+	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\xb8\x02\n" +
 	"\x13UpdateTopicsRequest\x12Q\n" +
-	"\x06values\x18\x01 \x03(\v2,.buf.kafka.v1beta1.UpdateTopicsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xe8\x01\n" +
-	"\x05Value\x12@\n" +
-	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x12;\n" +
+	"\x06values\x18\x01 \x03(\v2,.buf.kafka.v1beta1.UpdateTopicsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a\xcd\x01\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12;\n" +
 	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x00R\x11replicationFactor\x88\x01\x01\x125\n" +
 	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x01R\x0epartitionCount\x88\x01\x01B\x15\n" +
 	"\x13_replication_factorB\x12\n" +
 	"\x10_partition_count\"U\n" +
 	"\x14UpdateTopicsResponse\x12=\n" +
-	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"V\n" +
-	"\x12DeleteTopicRequest\x12@\n" +
-	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\"\x15\n" +
-	"\x13DeleteTopicResponse\"c\n" +
-	"\x13DeleteTopicsRequest\x12L\n" +
+	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\";\n" +
+	"\x12DeleteTopicRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\"\x15\n" +
+	"\x13DeleteTopicResponse\"H\n" +
+	"\x13DeleteTopicsRequest\x121\n" +
 	"\n" +
-	"topic_refs\x18\x01 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x10\xbaH\r\x92\x01\n" +
-	"\b\x01\x10\xe8\a\"\x03\xc8\x01\x01R\ttopicRefs\"\x16\n" +
+	"topic_refs\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\xe8\a\"\x05r\x03\xe0H\x01R\ttopicRefs\"\x16\n" +
 	"\x14DeleteTopicsResponse2\x80\a\n" +
 	"\fTopicService\x12X\n" +
 	"\bGetTopic\x12\".buf.kafka.v1beta1.GetTopicRequest\x1a#.buf.kafka.v1beta1.GetTopicResponse\"\x03\x90\x02\x01\x12[\n" +
@@ -1127,48 +1125,41 @@ var file_buf_kafka_v1beta1_topic_service_proto_goTypes = []any{
 	(*DeleteTopicsResponse)(nil),      // 17: buf.kafka.v1beta1.DeleteTopicsResponse
 	(*CreateTopicsRequest_Value)(nil), // 18: buf.kafka.v1beta1.CreateTopicsRequest.Value
 	(*UpdateTopicsRequest_Value)(nil), // 19: buf.kafka.v1beta1.UpdateTopicsRequest.Value
-	(*TopicRef)(nil),                  // 20: buf.kafka.v1beta1.TopicRef
-	(*Topic)(nil),                     // 21: buf.kafka.v1beta1.Topic
+	(*Topic)(nil),                     // 20: buf.kafka.v1beta1.Topic
 }
 var file_buf_kafka_v1beta1_topic_service_proto_depIdxs = []int32{
-	20, // 0: buf.kafka.v1beta1.GetTopicRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	21, // 1: buf.kafka.v1beta1.GetTopicResponse.topic:type_name -> buf.kafka.v1beta1.Topic
-	20, // 2: buf.kafka.v1beta1.GetTopicsRequest.topic_refs:type_name -> buf.kafka.v1beta1.TopicRef
-	21, // 3: buf.kafka.v1beta1.GetTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
-	21, // 4: buf.kafka.v1beta1.ListTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
-	21, // 5: buf.kafka.v1beta1.CreateTopicResponse.topic:type_name -> buf.kafka.v1beta1.Topic
-	18, // 6: buf.kafka.v1beta1.CreateTopicsRequest.values:type_name -> buf.kafka.v1beta1.CreateTopicsRequest.Value
-	21, // 7: buf.kafka.v1beta1.CreateTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
-	20, // 8: buf.kafka.v1beta1.UpdateTopicRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	21, // 9: buf.kafka.v1beta1.UpdateTopicResponse.topic:type_name -> buf.kafka.v1beta1.Topic
-	19, // 10: buf.kafka.v1beta1.UpdateTopicsRequest.values:type_name -> buf.kafka.v1beta1.UpdateTopicsRequest.Value
-	21, // 11: buf.kafka.v1beta1.UpdateTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
-	20, // 12: buf.kafka.v1beta1.DeleteTopicRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	20, // 13: buf.kafka.v1beta1.DeleteTopicsRequest.topic_refs:type_name -> buf.kafka.v1beta1.TopicRef
-	20, // 14: buf.kafka.v1beta1.UpdateTopicsRequest.Value.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	0,  // 15: buf.kafka.v1beta1.TopicService.GetTopic:input_type -> buf.kafka.v1beta1.GetTopicRequest
-	2,  // 16: buf.kafka.v1beta1.TopicService.GetTopics:input_type -> buf.kafka.v1beta1.GetTopicsRequest
-	4,  // 17: buf.kafka.v1beta1.TopicService.ListTopics:input_type -> buf.kafka.v1beta1.ListTopicsRequest
-	6,  // 18: buf.kafka.v1beta1.TopicService.CreateTopic:input_type -> buf.kafka.v1beta1.CreateTopicRequest
-	8,  // 19: buf.kafka.v1beta1.TopicService.CreateTopics:input_type -> buf.kafka.v1beta1.CreateTopicsRequest
-	10, // 20: buf.kafka.v1beta1.TopicService.UpdateTopic:input_type -> buf.kafka.v1beta1.UpdateTopicRequest
-	12, // 21: buf.kafka.v1beta1.TopicService.UpdateTopics:input_type -> buf.kafka.v1beta1.UpdateTopicsRequest
-	14, // 22: buf.kafka.v1beta1.TopicService.DeleteTopic:input_type -> buf.kafka.v1beta1.DeleteTopicRequest
-	16, // 23: buf.kafka.v1beta1.TopicService.DeleteTopics:input_type -> buf.kafka.v1beta1.DeleteTopicsRequest
-	1,  // 24: buf.kafka.v1beta1.TopicService.GetTopic:output_type -> buf.kafka.v1beta1.GetTopicResponse
-	3,  // 25: buf.kafka.v1beta1.TopicService.GetTopics:output_type -> buf.kafka.v1beta1.GetTopicsResponse
-	5,  // 26: buf.kafka.v1beta1.TopicService.ListTopics:output_type -> buf.kafka.v1beta1.ListTopicsResponse
-	7,  // 27: buf.kafka.v1beta1.TopicService.CreateTopic:output_type -> buf.kafka.v1beta1.CreateTopicResponse
-	9,  // 28: buf.kafka.v1beta1.TopicService.CreateTopics:output_type -> buf.kafka.v1beta1.CreateTopicsResponse
-	11, // 29: buf.kafka.v1beta1.TopicService.UpdateTopic:output_type -> buf.kafka.v1beta1.UpdateTopicResponse
-	13, // 30: buf.kafka.v1beta1.TopicService.UpdateTopics:output_type -> buf.kafka.v1beta1.UpdateTopicsResponse
-	15, // 31: buf.kafka.v1beta1.TopicService.DeleteTopic:output_type -> buf.kafka.v1beta1.DeleteTopicResponse
-	17, // 32: buf.kafka.v1beta1.TopicService.DeleteTopics:output_type -> buf.kafka.v1beta1.DeleteTopicsResponse
-	24, // [24:33] is the sub-list for method output_type
-	15, // [15:24] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	20, // 0: buf.kafka.v1beta1.GetTopicResponse.topic:type_name -> buf.kafka.v1beta1.Topic
+	20, // 1: buf.kafka.v1beta1.GetTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
+	20, // 2: buf.kafka.v1beta1.ListTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
+	20, // 3: buf.kafka.v1beta1.CreateTopicResponse.topic:type_name -> buf.kafka.v1beta1.Topic
+	18, // 4: buf.kafka.v1beta1.CreateTopicsRequest.values:type_name -> buf.kafka.v1beta1.CreateTopicsRequest.Value
+	20, // 5: buf.kafka.v1beta1.CreateTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
+	20, // 6: buf.kafka.v1beta1.UpdateTopicResponse.topic:type_name -> buf.kafka.v1beta1.Topic
+	19, // 7: buf.kafka.v1beta1.UpdateTopicsRequest.values:type_name -> buf.kafka.v1beta1.UpdateTopicsRequest.Value
+	20, // 8: buf.kafka.v1beta1.UpdateTopicsResponse.topics:type_name -> buf.kafka.v1beta1.Topic
+	0,  // 9: buf.kafka.v1beta1.TopicService.GetTopic:input_type -> buf.kafka.v1beta1.GetTopicRequest
+	2,  // 10: buf.kafka.v1beta1.TopicService.GetTopics:input_type -> buf.kafka.v1beta1.GetTopicsRequest
+	4,  // 11: buf.kafka.v1beta1.TopicService.ListTopics:input_type -> buf.kafka.v1beta1.ListTopicsRequest
+	6,  // 12: buf.kafka.v1beta1.TopicService.CreateTopic:input_type -> buf.kafka.v1beta1.CreateTopicRequest
+	8,  // 13: buf.kafka.v1beta1.TopicService.CreateTopics:input_type -> buf.kafka.v1beta1.CreateTopicsRequest
+	10, // 14: buf.kafka.v1beta1.TopicService.UpdateTopic:input_type -> buf.kafka.v1beta1.UpdateTopicRequest
+	12, // 15: buf.kafka.v1beta1.TopicService.UpdateTopics:input_type -> buf.kafka.v1beta1.UpdateTopicsRequest
+	14, // 16: buf.kafka.v1beta1.TopicService.DeleteTopic:input_type -> buf.kafka.v1beta1.DeleteTopicRequest
+	16, // 17: buf.kafka.v1beta1.TopicService.DeleteTopics:input_type -> buf.kafka.v1beta1.DeleteTopicsRequest
+	1,  // 18: buf.kafka.v1beta1.TopicService.GetTopic:output_type -> buf.kafka.v1beta1.GetTopicResponse
+	3,  // 19: buf.kafka.v1beta1.TopicService.GetTopics:output_type -> buf.kafka.v1beta1.GetTopicsResponse
+	5,  // 20: buf.kafka.v1beta1.TopicService.ListTopics:output_type -> buf.kafka.v1beta1.ListTopicsResponse
+	7,  // 21: buf.kafka.v1beta1.TopicService.CreateTopic:output_type -> buf.kafka.v1beta1.CreateTopicResponse
+	9,  // 22: buf.kafka.v1beta1.TopicService.CreateTopics:output_type -> buf.kafka.v1beta1.CreateTopicsResponse
+	11, // 23: buf.kafka.v1beta1.TopicService.UpdateTopic:output_type -> buf.kafka.v1beta1.UpdateTopicResponse
+	13, // 24: buf.kafka.v1beta1.TopicService.UpdateTopics:output_type -> buf.kafka.v1beta1.UpdateTopicsResponse
+	15, // 25: buf.kafka.v1beta1.TopicService.DeleteTopic:output_type -> buf.kafka.v1beta1.DeleteTopicResponse
+	17, // 26: buf.kafka.v1beta1.TopicService.DeleteTopics:output_type -> buf.kafka.v1beta1.DeleteTopicsResponse
+	18, // [18:27] is the sub-list for method output_type
+	9,  // [9:18] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_buf_kafka_v1beta1_topic_service_proto_init() }
@@ -1177,7 +1168,7 @@ func file_buf_kafka_v1beta1_topic_service_proto_init() {
 		return
 	}
 	file_buf_kafka_v1beta1_topic_proto_init()
-	file_buf_kafka_v1beta1_topic_ref_proto_init()
+	file_buf_kafka_v1beta1_topic_id_or_name_proto_init()
 	file_buf_kafka_v1beta1_topic_service_proto_msgTypes[10].OneofWrappers = []any{}
 	file_buf_kafka_v1beta1_topic_service_proto_msgTypes[19].OneofWrappers = []any{}
 	type x struct{}

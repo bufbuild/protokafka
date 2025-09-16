@@ -7,7 +7,7 @@ syntax = "proto3";
 package buf.kafka.v1beta1;
 
 import "buf/kafka/v1beta1/config_entry.proto";
-import "buf/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/topic_id_or_name.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf/kafka/v1beta1";
@@ -104,7 +104,7 @@ message ListTopicConfigEntriesRequest {
   // If empty, the first page is returned.
   string page_token = 2 [(buf.validate.field).string.max_len = 4096];
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 3 [(buf.validate.field).required = true];
+  string topic_ref = 3 [(buf.validate.field).string.(topic_id_or_name) = true];
 }
 
 message ListTopicConfigEntriesResponse {
@@ -216,7 +216,7 @@ message UpdateBrokerConfigEntriesResponse {
 
 message UpdateTopicConfigEntryRequest {
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
   // The configuration name.
   string name = 2 [
     (buf.validate.field).required = true,
@@ -238,7 +238,7 @@ message UpdateTopicConfigEntriesRequest {
   // An individual request to update a Config.
   message Value {
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+    string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
     // The configuration name.
     string name = 2 [
       (buf.validate.field).required = true,

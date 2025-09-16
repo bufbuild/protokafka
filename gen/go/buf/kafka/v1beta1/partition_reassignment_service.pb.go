@@ -29,7 +29,7 @@ const (
 type GetPartitionReassignmentRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The ID of the Partition.
 	PartitionNumber int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	unknownFields   protoimpl.UnknownFields
@@ -66,11 +66,11 @@ func (*GetPartitionReassignmentRequest) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_reassignment_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *GetPartitionReassignmentRequest) GetTopicRef() *TopicRef {
+func (x *GetPartitionReassignmentRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 func (x *GetPartitionReassignmentRequest) GetPartitionNumber() int32 {
@@ -226,7 +226,7 @@ type ListPartitionReassignmentsRequest struct {
 	// If empty, the first page is returned.
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	// The reference to the Topic to list for, either an ID or a name.
-	TopicRef      *TopicRef `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef      string `protobuf:"bytes,3,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -275,11 +275,11 @@ func (x *ListPartitionReassignmentsRequest) GetPageToken() string {
 	return ""
 }
 
-func (x *ListPartitionReassignmentsRequest) GetTopicRef() *TopicRef {
+func (x *ListPartitionReassignmentsRequest) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 type ListPartitionReassignmentsResponse struct {
@@ -342,7 +342,7 @@ func (x *ListPartitionReassignmentsResponse) GetPartitionReassignments() []*Part
 type GetPartitionReassignmentsRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The reference to the Topic, either an ID or a name.
-	TopicRef *TopicRef `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	TopicRef string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
 	// The ID of the Partition.
 	PartitionNumber int32 `protobuf:"varint,2,opt,name=partition_number,json=partitionNumber,proto3" json:"partition_number,omitempty"`
 	unknownFields   protoimpl.UnknownFields
@@ -379,11 +379,11 @@ func (*GetPartitionReassignmentsRequest_Value) Descriptor() ([]byte, []int) {
 	return file_buf_kafka_v1beta1_partition_reassignment_service_proto_rawDescGZIP(), []int{2, 0}
 }
 
-func (x *GetPartitionReassignmentsRequest_Value) GetTopicRef() *TopicRef {
+func (x *GetPartitionReassignmentsRequest_Value) GetTopicRef() string {
 	if x != nil {
 		return x.TopicRef
 	}
-	return nil
+	return ""
 }
 
 func (x *GetPartitionReassignmentsRequest_Value) GetPartitionNumber() int32 {
@@ -397,24 +397,24 @@ var File_buf_kafka_v1beta1_partition_reassignment_service_proto protoreflect.Fil
 
 const file_buf_kafka_v1beta1_partition_reassignment_service_proto_rawDesc = "" +
 	"\n" +
-	"6buf/kafka/v1beta1/partition_reassignment_service.proto\x12\x11buf.kafka.v1beta1\x1a.buf/kafka/v1beta1/partition_reassignment.proto\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\"\x97\x01\n" +
-	"\x1fGetPartitionReassignmentRequest\x12@\n" +
-	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
+	"6buf/kafka/v1beta1/partition_reassignment_service.proto\x12\x11buf.kafka.v1beta1\x1a.buf/kafka/v1beta1/partition_reassignment.proto\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\"|\n" +
+	"\x1fGetPartitionReassignmentRequest\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"\x8b\x01\n" +
 	" GetPartitionReassignmentResponse\x12g\n" +
-	"\x16partition_reassignment\x18\x01 \x01(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\x06\xbaH\x03\xc8\x01\x01R\x15partitionReassignment\"\x81\x02\n" +
+	"\x16partition_reassignment\x18\x01 \x01(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\x06\xbaH\x03\xc8\x01\x01R\x15partitionReassignment\"\xe6\x01\n" +
 	" GetPartitionReassignmentsRequest\x12^\n" +
-	"\x06values\x18\x01 \x03(\v29.buf.kafka.v1beta1.GetPartitionReassignmentsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1a}\n" +
-	"\x05Value\x12@\n" +
-	"\ttopic_ref\x18\x01 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefB\x06\xbaH\x03\xc8\x01\x01R\btopicRef\x122\n" +
+	"\x06values\x18\x01 \x03(\v29.buf.kafka.v1beta1.GetPartitionReassignmentsRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1ab\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x122\n" +
 	"\x10partition_number\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0fpartitionNumber\"\x93\x01\n" +
 	"!GetPartitionReassignmentsResponse\x12n\n" +
-	"\x17partition_reassignments\x18\x01 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x16partitionReassignments\"\xad\x01\n" +
+	"\x17partition_reassignments\x18\x01 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x16partitionReassignments\"\x9d\x01\n" +
 	"!ListPartitionReassignmentsRequest\x12%\n" +
 	"\tpage_size\x18\x01 \x01(\rB\b\xbaH\x05*\x03\x18\xe8\aR\bpageSize\x12'\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x128\n" +
-	"\ttopic_ref\x18\x03 \x01(\v2\x1b.buf.kafka.v1beta1.TopicRefR\btopicRef\"\xc4\x01\n" +
+	"page_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\tpageToken\x12(\n" +
+	"\ttopic_ref\x18\x03 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xe0H\x01R\btopicRef\"\xc4\x01\n" +
 	"\"ListPartitionReassignmentsResponse\x120\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\rnextPageToken\x12l\n" +
 	"\x17partition_reassignments\x18\x02 \x03(\v2(.buf.kafka.v1beta1.PartitionReassignmentB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x16partitionReassignments2\xc8\x03\n" +
@@ -445,28 +445,24 @@ var file_buf_kafka_v1beta1_partition_reassignment_service_proto_goTypes = []any{
 	(*ListPartitionReassignmentsRequest)(nil),      // 4: buf.kafka.v1beta1.ListPartitionReassignmentsRequest
 	(*ListPartitionReassignmentsResponse)(nil),     // 5: buf.kafka.v1beta1.ListPartitionReassignmentsResponse
 	(*GetPartitionReassignmentsRequest_Value)(nil), // 6: buf.kafka.v1beta1.GetPartitionReassignmentsRequest.Value
-	(*TopicRef)(nil),              // 7: buf.kafka.v1beta1.TopicRef
-	(*PartitionReassignment)(nil), // 8: buf.kafka.v1beta1.PartitionReassignment
+	(*PartitionReassignment)(nil),                  // 7: buf.kafka.v1beta1.PartitionReassignment
 }
 var file_buf_kafka_v1beta1_partition_reassignment_service_proto_depIdxs = []int32{
-	7,  // 0: buf.kafka.v1beta1.GetPartitionReassignmentRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	8,  // 1: buf.kafka.v1beta1.GetPartitionReassignmentResponse.partition_reassignment:type_name -> buf.kafka.v1beta1.PartitionReassignment
-	6,  // 2: buf.kafka.v1beta1.GetPartitionReassignmentsRequest.values:type_name -> buf.kafka.v1beta1.GetPartitionReassignmentsRequest.Value
-	8,  // 3: buf.kafka.v1beta1.GetPartitionReassignmentsResponse.partition_reassignments:type_name -> buf.kafka.v1beta1.PartitionReassignment
-	7,  // 4: buf.kafka.v1beta1.ListPartitionReassignmentsRequest.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	8,  // 5: buf.kafka.v1beta1.ListPartitionReassignmentsResponse.partition_reassignments:type_name -> buf.kafka.v1beta1.PartitionReassignment
-	7,  // 6: buf.kafka.v1beta1.GetPartitionReassignmentsRequest.Value.topic_ref:type_name -> buf.kafka.v1beta1.TopicRef
-	0,  // 7: buf.kafka.v1beta1.PartitionReassignmentService.GetPartitionReassignment:input_type -> buf.kafka.v1beta1.GetPartitionReassignmentRequest
-	2,  // 8: buf.kafka.v1beta1.PartitionReassignmentService.GetPartitionReassignments:input_type -> buf.kafka.v1beta1.GetPartitionReassignmentsRequest
-	4,  // 9: buf.kafka.v1beta1.PartitionReassignmentService.ListPartitionReassignments:input_type -> buf.kafka.v1beta1.ListPartitionReassignmentsRequest
-	1,  // 10: buf.kafka.v1beta1.PartitionReassignmentService.GetPartitionReassignment:output_type -> buf.kafka.v1beta1.GetPartitionReassignmentResponse
-	3,  // 11: buf.kafka.v1beta1.PartitionReassignmentService.GetPartitionReassignments:output_type -> buf.kafka.v1beta1.GetPartitionReassignmentsResponse
-	5,  // 12: buf.kafka.v1beta1.PartitionReassignmentService.ListPartitionReassignments:output_type -> buf.kafka.v1beta1.ListPartitionReassignmentsResponse
-	10, // [10:13] is the sub-list for method output_type
-	7,  // [7:10] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	7, // 0: buf.kafka.v1beta1.GetPartitionReassignmentResponse.partition_reassignment:type_name -> buf.kafka.v1beta1.PartitionReassignment
+	6, // 1: buf.kafka.v1beta1.GetPartitionReassignmentsRequest.values:type_name -> buf.kafka.v1beta1.GetPartitionReassignmentsRequest.Value
+	7, // 2: buf.kafka.v1beta1.GetPartitionReassignmentsResponse.partition_reassignments:type_name -> buf.kafka.v1beta1.PartitionReassignment
+	7, // 3: buf.kafka.v1beta1.ListPartitionReassignmentsResponse.partition_reassignments:type_name -> buf.kafka.v1beta1.PartitionReassignment
+	0, // 4: buf.kafka.v1beta1.PartitionReassignmentService.GetPartitionReassignment:input_type -> buf.kafka.v1beta1.GetPartitionReassignmentRequest
+	2, // 5: buf.kafka.v1beta1.PartitionReassignmentService.GetPartitionReassignments:input_type -> buf.kafka.v1beta1.GetPartitionReassignmentsRequest
+	4, // 6: buf.kafka.v1beta1.PartitionReassignmentService.ListPartitionReassignments:input_type -> buf.kafka.v1beta1.ListPartitionReassignmentsRequest
+	1, // 7: buf.kafka.v1beta1.PartitionReassignmentService.GetPartitionReassignment:output_type -> buf.kafka.v1beta1.GetPartitionReassignmentResponse
+	3, // 8: buf.kafka.v1beta1.PartitionReassignmentService.GetPartitionReassignments:output_type -> buf.kafka.v1beta1.GetPartitionReassignmentsResponse
+	5, // 9: buf.kafka.v1beta1.PartitionReassignmentService.ListPartitionReassignments:output_type -> buf.kafka.v1beta1.ListPartitionReassignmentsResponse
+	7, // [7:10] is the sub-list for method output_type
+	4, // [4:7] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_buf_kafka_v1beta1_partition_reassignment_service_proto_init() }
@@ -475,7 +471,7 @@ func file_buf_kafka_v1beta1_partition_reassignment_service_proto_init() {
 		return
 	}
 	file_buf_kafka_v1beta1_partition_reassignment_proto_init()
-	file_buf_kafka_v1beta1_topic_ref_proto_init()
+	file_buf_kafka_v1beta1_topic_id_or_name_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

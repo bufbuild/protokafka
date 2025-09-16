@@ -7,7 +7,7 @@ syntax = "proto3";
 package buf.kafka.v1beta1;
 
 import "buf/kafka/v1beta1/member_assignment.proto";
-import "buf/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/topic_id_or_name.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf/kafka/v1beta1";
@@ -42,7 +42,7 @@ message GetMemberAssignmentRequest {
   // The ID of the Member.
   string member_id = 2 [(buf.validate.field).required = true];
   // The reference to the Topic of the assignment, either an ID or a name.
-  TopicRef topic_ref = 3 [(buf.validate.field).required = true];
+  string topic_ref = 3 [(buf.validate.field).string.(topic_id_or_name) = true];
 }
 
 message GetMemberAssignmentResponse {
@@ -83,7 +83,7 @@ message UpdateMemberAssignmentsRequest {
     // The ID of the Member.
     string member_id = 1 [(buf.validate.field).required = true];
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 2 [(buf.validate.field).required = true];
+    string topic_ref = 2 [(buf.validate.field).string.(topic_id_or_name) = true];
     // The Partitions to assign.
     repeated int32 partition_numbers = 3 [
       (buf.validate.field).repeated.min_items = 1,

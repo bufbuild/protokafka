@@ -47,7 +47,7 @@ type BeginGroupSessionRequest struct {
 	//
 	// Either this must contain a value or topic_pattern must be set (and match a Topic name).
 	// Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
-	TopicRefs []*TopicRef `protobuf:"bytes,5,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
+	TopicRefs []string `protobuf:"bytes,5,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
 	// The RE2 pattern of Topics that the Member is subscribing to.
 	//
 	// Either this must contain a value (and match a Topic name) or topic_refs must be non-empty.
@@ -122,7 +122,7 @@ func (x *BeginGroupSessionRequest) GetPreviousGroupSessionId() string {
 	return ""
 }
 
-func (x *BeginGroupSessionRequest) GetTopicRefs() []*TopicRef {
+func (x *BeginGroupSessionRequest) GetTopicRefs() []string {
 	if x != nil {
 		return x.TopicRefs
 	}
@@ -394,7 +394,7 @@ type StreamGroupSessionRequest struct {
 	//
 	// Either this must contain a value or topic_pattern must be set (and match a Topic name).
 	// Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
-	TopicRefs []*TopicRef `protobuf:"bytes,5,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
+	TopicRefs []string `protobuf:"bytes,5,rep,name=topic_refs,json=topicRefs,proto3" json:"topic_refs,omitempty"`
 	// The RE2 pattern of Topics that the Member is subscribing to.
 	//
 	// Either this must contain a value (and match a Topic name) or topic_refs must be non-empty.
@@ -469,7 +469,7 @@ func (x *StreamGroupSessionRequest) GetPreviousGroupSessionId() string {
 	return ""
 }
 
-func (x *StreamGroupSessionRequest) GetTopicRefs() []*TopicRef {
+func (x *StreamGroupSessionRequest) GetTopicRefs() []string {
 	if x != nil {
 		return x.TopicRefs
 	}
@@ -563,15 +563,16 @@ var File_buf_kafka_v1beta1_group_session_service_proto protoreflect.FileDescript
 
 const file_buf_kafka_v1beta1_group_session_service_proto_rawDesc = "" +
 	"\n" +
-	"-buf/kafka/v1beta1/group_session_service.proto\x12\x11buf.kafka.v1beta1\x1a!buf/kafka/v1beta1/topic_ref.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\"\xe5\x04\n" +
+	"-buf/kafka/v1beta1/group_session_service.proto\x12\x11buf.kafka.v1beta1\x1a(buf/kafka/v1beta1/topic_id_or_name.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\"\xd7\x04\n" +
 	"\x18BeginGroupSessionRequest\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12\x1f\n" +
 	"\vinstance_id\x18\x03 \x01(\tR\n" +
 	"instanceId\x129\n" +
-	"\x19previous_group_session_id\x18\x04 \x01(\tR\x16previousGroupSessionId\x12:\n" +
+	"\x19previous_group_session_id\x18\x04 \x01(\tR\x16previousGroupSessionId\x12,\n" +
 	"\n" +
-	"topic_refs\x18\x05 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefR\ttopicRefs\x12,\n" +
+	"topic_refs\x18\x05 \x03(\tB\r\xbaH\n" +
+	"\x92\x01\a\"\x05r\x03\xe0H\x01R\ttopicRefs\x12,\n" +
 	"\x12topic_name_pattern\x18\x06 \x01(\tR\x10topicNamePattern\x123\n" +
 	"\atimeout\x18\a \x01(\v2\x19.google.protobuf.DurationR\atimeout\x12F\n" +
 	"\x11rebalance_timeout\x18\b \x01(\v2\x19.google.protobuf.DurationR\x10rebalanceTimeout:\xc5\x01\xbaH\xc1\x01\x1a\xbe\x01\n" +
@@ -584,15 +585,16 @@ const file_buf_kafka_v1beta1_group_session_service_proto_rawDesc = "" +
 	"\x1dHeartbeatGroupSessionResponse\"J\n" +
 	"\x16EndGroupSessionRequest\x120\n" +
 	"\x10group_session_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0egroupSessionId\"\x19\n" +
-	"\x17EndGroupSessionResponse\"\xe7\x04\n" +
+	"\x17EndGroupSessionResponse\"\xd9\x04\n" +
 	"\x19StreamGroupSessionRequest\x12!\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\agroupId\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12\x1f\n" +
 	"\vinstance_id\x18\x03 \x01(\tR\n" +
 	"instanceId\x129\n" +
-	"\x19previous_group_session_id\x18\x04 \x01(\tR\x16previousGroupSessionId\x12:\n" +
+	"\x19previous_group_session_id\x18\x04 \x01(\tR\x16previousGroupSessionId\x12,\n" +
 	"\n" +
-	"topic_refs\x18\x05 \x03(\v2\x1b.buf.kafka.v1beta1.TopicRefR\ttopicRefs\x12,\n" +
+	"topic_refs\x18\x05 \x03(\tB\r\xbaH\n" +
+	"\x92\x01\a\"\x05r\x03\xe0H\x01R\ttopicRefs\x12,\n" +
 	"\x12topic_name_pattern\x18\x06 \x01(\tR\x10topicNamePattern\x123\n" +
 	"\atimeout\x18\a \x01(\v2\x19.google.protobuf.DurationR\atimeout\x12F\n" +
 	"\x11rebalance_timeout\x18\b \x01(\v2\x19.google.protobuf.DurationR\x10rebalanceTimeout:\xc6\x01\xbaH\xc2\x01\x1a\xbf\x01\n" +
@@ -629,31 +631,28 @@ var file_buf_kafka_v1beta1_group_session_service_proto_goTypes = []any{
 	(*EndGroupSessionResponse)(nil),       // 5: buf.kafka.v1beta1.EndGroupSessionResponse
 	(*StreamGroupSessionRequest)(nil),     // 6: buf.kafka.v1beta1.StreamGroupSessionRequest
 	(*StreamGroupSessionResponse)(nil),    // 7: buf.kafka.v1beta1.StreamGroupSessionResponse
-	(*TopicRef)(nil),                      // 8: buf.kafka.v1beta1.TopicRef
-	(*durationpb.Duration)(nil),           // 9: google.protobuf.Duration
+	(*durationpb.Duration)(nil),           // 8: google.protobuf.Duration
 }
 var file_buf_kafka_v1beta1_group_session_service_proto_depIdxs = []int32{
-	8,  // 0: buf.kafka.v1beta1.BeginGroupSessionRequest.topic_refs:type_name -> buf.kafka.v1beta1.TopicRef
-	9,  // 1: buf.kafka.v1beta1.BeginGroupSessionRequest.timeout:type_name -> google.protobuf.Duration
-	9,  // 2: buf.kafka.v1beta1.BeginGroupSessionRequest.rebalance_timeout:type_name -> google.protobuf.Duration
-	9,  // 3: buf.kafka.v1beta1.BeginGroupSessionResponse.timeout:type_name -> google.protobuf.Duration
-	8,  // 4: buf.kafka.v1beta1.StreamGroupSessionRequest.topic_refs:type_name -> buf.kafka.v1beta1.TopicRef
-	9,  // 5: buf.kafka.v1beta1.StreamGroupSessionRequest.timeout:type_name -> google.protobuf.Duration
-	9,  // 6: buf.kafka.v1beta1.StreamGroupSessionRequest.rebalance_timeout:type_name -> google.protobuf.Duration
-	9,  // 7: buf.kafka.v1beta1.StreamGroupSessionResponse.timeout:type_name -> google.protobuf.Duration
-	0,  // 8: buf.kafka.v1beta1.GroupSessionService.BeginGroupSession:input_type -> buf.kafka.v1beta1.BeginGroupSessionRequest
-	2,  // 9: buf.kafka.v1beta1.GroupSessionService.HeartbeatGroupSession:input_type -> buf.kafka.v1beta1.HeartbeatGroupSessionRequest
-	4,  // 10: buf.kafka.v1beta1.GroupSessionService.EndGroupSession:input_type -> buf.kafka.v1beta1.EndGroupSessionRequest
-	6,  // 11: buf.kafka.v1beta1.GroupSessionService.StreamGroupSession:input_type -> buf.kafka.v1beta1.StreamGroupSessionRequest
-	1,  // 12: buf.kafka.v1beta1.GroupSessionService.BeginGroupSession:output_type -> buf.kafka.v1beta1.BeginGroupSessionResponse
-	3,  // 13: buf.kafka.v1beta1.GroupSessionService.HeartbeatGroupSession:output_type -> buf.kafka.v1beta1.HeartbeatGroupSessionResponse
-	5,  // 14: buf.kafka.v1beta1.GroupSessionService.EndGroupSession:output_type -> buf.kafka.v1beta1.EndGroupSessionResponse
-	7,  // 15: buf.kafka.v1beta1.GroupSessionService.StreamGroupSession:output_type -> buf.kafka.v1beta1.StreamGroupSessionResponse
-	12, // [12:16] is the sub-list for method output_type
-	8,  // [8:12] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	8,  // 0: buf.kafka.v1beta1.BeginGroupSessionRequest.timeout:type_name -> google.protobuf.Duration
+	8,  // 1: buf.kafka.v1beta1.BeginGroupSessionRequest.rebalance_timeout:type_name -> google.protobuf.Duration
+	8,  // 2: buf.kafka.v1beta1.BeginGroupSessionResponse.timeout:type_name -> google.protobuf.Duration
+	8,  // 3: buf.kafka.v1beta1.StreamGroupSessionRequest.timeout:type_name -> google.protobuf.Duration
+	8,  // 4: buf.kafka.v1beta1.StreamGroupSessionRequest.rebalance_timeout:type_name -> google.protobuf.Duration
+	8,  // 5: buf.kafka.v1beta1.StreamGroupSessionResponse.timeout:type_name -> google.protobuf.Duration
+	0,  // 6: buf.kafka.v1beta1.GroupSessionService.BeginGroupSession:input_type -> buf.kafka.v1beta1.BeginGroupSessionRequest
+	2,  // 7: buf.kafka.v1beta1.GroupSessionService.HeartbeatGroupSession:input_type -> buf.kafka.v1beta1.HeartbeatGroupSessionRequest
+	4,  // 8: buf.kafka.v1beta1.GroupSessionService.EndGroupSession:input_type -> buf.kafka.v1beta1.EndGroupSessionRequest
+	6,  // 9: buf.kafka.v1beta1.GroupSessionService.StreamGroupSession:input_type -> buf.kafka.v1beta1.StreamGroupSessionRequest
+	1,  // 10: buf.kafka.v1beta1.GroupSessionService.BeginGroupSession:output_type -> buf.kafka.v1beta1.BeginGroupSessionResponse
+	3,  // 11: buf.kafka.v1beta1.GroupSessionService.HeartbeatGroupSession:output_type -> buf.kafka.v1beta1.HeartbeatGroupSessionResponse
+	5,  // 12: buf.kafka.v1beta1.GroupSessionService.EndGroupSession:output_type -> buf.kafka.v1beta1.EndGroupSessionResponse
+	7,  // 13: buf.kafka.v1beta1.GroupSessionService.StreamGroupSession:output_type -> buf.kafka.v1beta1.StreamGroupSessionResponse
+	10, // [10:14] is the sub-list for method output_type
+	6,  // [6:10] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_buf_kafka_v1beta1_group_session_service_proto_init() }
@@ -661,7 +660,7 @@ func file_buf_kafka_v1beta1_group_session_service_proto_init() {
 	if File_buf_kafka_v1beta1_group_session_service_proto != nil {
 		return
 	}
-	file_buf_kafka_v1beta1_topic_ref_proto_init()
+	file_buf_kafka_v1beta1_topic_id_or_name_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -6,7 +6,7 @@ syntax = "proto3";
 
 package buf.kafka.v1beta1;
 
-import "buf/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/topic_id_or_name.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/duration.proto";
 
@@ -66,7 +66,7 @@ message BeginGroupSessionRequest {
   //
   // Either this must contain a value or topic_pattern must be set (and match a Topic name).
   // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
-  repeated TopicRef topic_refs = 5;
+  repeated string topic_refs = 5 [(buf.validate.field).repeated.items.string.(topic_id_or_name) = true];
   // The RE2 pattern of Topics that the Member is subscribing to.
   //
   // Either this must contain a value (and match a Topic name) or topic_refs must be non-empty.
@@ -135,7 +135,7 @@ message StreamGroupSessionRequest {
   //
   // Either this must contain a value or topic_pattern must be set (and match a Topic name).
   // Some Kafka implementations may choose to allow only one of topic_refs and topic_name_pattern.
-  repeated TopicRef topic_refs = 5;
+  repeated string topic_refs = 5 [(buf.validate.field).repeated.items.string.(topic_id_or_name) = true];
   // The RE2 pattern of Topics that the Member is subscribing to.
   //
   // Either this must contain a value (and match a Topic name) or topic_refs must be non-empty.

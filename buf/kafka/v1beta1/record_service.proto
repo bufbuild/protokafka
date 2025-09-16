@@ -8,7 +8,7 @@ package buf.kafka.v1beta1;
 
 import "buf/kafka/v1beta1/record.proto";
 import "buf/kafka/v1beta1/record_location.proto";
-import "buf/kafka/v1beta1/topic_ref.proto";
+import "buf/kafka/v1beta1/topic_id_or_name.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/duration.proto";
 
@@ -90,7 +90,7 @@ message ProduceRecordRequest {
     expression: "!(has(this.idempotent_id) || has(this.transaction_id)) || has(this.partition_number)"
   };
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
   // A specific Partition ID to use.
   //
   // Optional. If not present, the server will hash the Record key (if present), and produce the
@@ -131,7 +131,7 @@ message ProduceRecordsRequest {
   // A single set of Records to produce to a given Topic and Partition.
   message Value {
     // The reference to the Topic, either an ID or a name.
-    TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+    string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
     // A specific Partition ID to use.
     //
     // Optional. If not present, the server will hash the Record key (if present), and produce the
@@ -255,7 +255,7 @@ message FetchGroupSessionRecordsResponse {
 
 message FetchRecordRequest {
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
   // The Partition ID to use.
   int32 partition_number = 2 [
     (buf.validate.field).int32.gte = 0,
@@ -281,7 +281,7 @@ message FetchRecordsRequest {
   };
 
   // The reference to the Topic, either an ID or a name.
-  TopicRef topic_ref = 1 [(buf.validate.field).required = true];
+  string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
   // The Partition ID to use.
   int32 partition_number = 2 [
     (buf.validate.field).int32.gte = 0,
