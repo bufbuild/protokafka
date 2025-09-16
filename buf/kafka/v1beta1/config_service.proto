@@ -26,12 +26,28 @@ service ConfigService {
   rpc ListTopicConfigEntries(ListTopicConfigEntriesRequest) returns (ListTopicConfigEntriesResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // Update a Config entry.
-  rpc UpdateConfigEntry(UpdateConfigEntryRequest) returns (UpdateConfigEntryResponse) {
+  // Update a Config entry for a cluster.
+  rpc UpdateClusterConfigEntry(UpdateClusterConfigEntryRequest) returns (UpdateClusterConfigEntryResponse) {
     option idempotency_level = IDEMPOTENT;
   }
-  // Update Config entries.
-  rpc UpdateConfigEntries(UpdateConfigEntriesRequest) returns (UpdateConfigEntriesResponse) {
+  // Update Config entries for a cluster.
+  rpc UpdateClusterConfigEntries(UpdateClusterConfigEntriesRequest) returns (UpdateClusterConfigEntriesResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Update a Config entry for a specified Broker.
+  rpc UpdateBrokerConfigEntry(UpdateBrokerConfigEntryRequest) returns (UpdateBrokerConfigEntryResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Update Config entries for a specified Broker.
+  rpc UpdateBrokerConfigEntries(UpdateBrokerConfigEntriesRequest) returns (UpdateBrokerConfigEntriesResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Update a Config entry for a specified Topic.
+  rpc UpdateTopicConfigEntry(UpdateTopicConfigEntryRequest) returns (UpdateTopicConfigEntryResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  // Update Config entries for a specified Topic.
+  rpc UpdateTopicConfigEntries(UpdateTopicConfigEntriesRequest) returns (UpdateTopicConfigEntriesResponse) {
     option idempotency_level = IDEMPOTENT;
   }
 }
@@ -100,7 +116,7 @@ message ListTopicConfigEntriesResponse {
   repeated ConfigEntry config_entries = 2 [(buf.validate.field).repeated.max_items = 1000];
 }
 
-message UpdateConfigEntryRequest {
+message UpdateClusterConfigEntryRequest {
   // The configuration name.
   string name = 1 [
     (buf.validate.field).required = true,
@@ -113,12 +129,12 @@ message UpdateConfigEntryRequest {
   optional string value = 2;
 }
 
-message UpdateConfigEntryResponse {
+message UpdateClusterConfigEntryResponse {
   // The updated ConfigEntry.
   ConfigEntry config_entry = 1 [(buf.validate.field).required = true];
 }
 
-message UpdateConfigEntriesRequest {
+message UpdateClusterConfigEntriesRequest {
   // An individual request to update a Config.
   message Value {
     // The configuration name.
@@ -139,7 +155,109 @@ message UpdateConfigEntriesRequest {
   ];
 }
 
-message UpdateConfigEntriesResponse {
+message UpdateClusterConfigEntriesResponse {
+  // The updated Config entries in the same order as given on the request.
+  repeated ConfigEntry config_entries = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message UpdateBrokerConfigEntryRequest {
+  // The ID of the Broker.
+  int32 broker_id = 1 [(buf.validate.field).int32.gte = 0];
+  // The configuration name.
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
+  ];
+  // The configuration value.
+  //
+  // If not present, this indicates to delete any dynamically-set config and
+  // to revert to the default.
+  optional string value = 3;
+}
+
+message UpdateBrokerConfigEntryResponse {
+  // The updated ConfigEntry.
+  ConfigEntry config_entry = 1 [(buf.validate.field).required = true];
+}
+
+message UpdateBrokerConfigEntriesRequest {
+  // An individual request to update a Config.
+  message Value {
+    // The ID of the Broker.
+    int32 broker_id = 1 [(buf.validate.field).int32.gte = 0];
+    // The configuration name.
+    string name = 2 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
+    ];
+    // The configuration value.
+    //
+    // If not present, this indicates to delete any dynamically-set config and
+    // to revert to the default.
+    optional string value = 3;
+  }
+  // The Config entries to update.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message UpdateBrokerConfigEntriesResponse {
+  // The updated Config entries in the same order as given on the request.
+  repeated ConfigEntry config_entries = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message UpdateTopicConfigEntryRequest {
+  // The reference to the Topic, either an ID or a name.
+  string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
+  // The configuration name.
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
+  ];
+  // The configuration value.
+  //
+  // If not present, this indicates to delete any dynamically-set config and
+  // to revert to the default.
+  optional string value = 3;
+}
+
+message UpdateTopicConfigEntryResponse {
+  // The updated ConfigEntry.
+  ConfigEntry config_entry = 1 [(buf.validate.field).required = true];
+}
+
+message UpdateTopicConfigEntriesRequest {
+  // An individual request to update a Config.
+  message Value {
+    // The reference to the Topic, either an ID or a name.
+    string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
+    // The configuration name.
+    string name = 2 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
+    ];
+    // The configuration value.
+    //
+    // If not present, this indicates to delete any dynamically-set config and
+    // to revert to the default.
+    optional string value = 3;
+  }
+  // The Config entries to update.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message UpdateTopicConfigEntriesResponse {
   // The updated Config entries in the same order as given on the request.
   repeated ConfigEntry config_entries = 1 [
     (buf.validate.field).repeated.min_items = 1,

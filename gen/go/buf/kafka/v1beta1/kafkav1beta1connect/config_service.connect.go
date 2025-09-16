@@ -46,12 +46,24 @@ const (
 	// ConfigServiceListTopicConfigEntriesProcedure is the fully-qualified name of the ConfigService's
 	// ListTopicConfigEntries RPC.
 	ConfigServiceListTopicConfigEntriesProcedure = "/buf.kafka.v1beta1.ConfigService/ListTopicConfigEntries"
-	// ConfigServiceUpdateConfigEntryProcedure is the fully-qualified name of the ConfigService's
-	// UpdateConfigEntry RPC.
-	ConfigServiceUpdateConfigEntryProcedure = "/buf.kafka.v1beta1.ConfigService/UpdateConfigEntry"
-	// ConfigServiceUpdateConfigEntriesProcedure is the fully-qualified name of the ConfigService's
-	// UpdateConfigEntries RPC.
-	ConfigServiceUpdateConfigEntriesProcedure = "/buf.kafka.v1beta1.ConfigService/UpdateConfigEntries"
+	// ConfigServiceUpdateClusterConfigEntryProcedure is the fully-qualified name of the ConfigService's
+	// UpdateClusterConfigEntry RPC.
+	ConfigServiceUpdateClusterConfigEntryProcedure = "/buf.kafka.v1beta1.ConfigService/UpdateClusterConfigEntry"
+	// ConfigServiceUpdateClusterConfigEntriesProcedure is the fully-qualified name of the
+	// ConfigService's UpdateClusterConfigEntries RPC.
+	ConfigServiceUpdateClusterConfigEntriesProcedure = "/buf.kafka.v1beta1.ConfigService/UpdateClusterConfigEntries"
+	// ConfigServiceUpdateBrokerConfigEntryProcedure is the fully-qualified name of the ConfigService's
+	// UpdateBrokerConfigEntry RPC.
+	ConfigServiceUpdateBrokerConfigEntryProcedure = "/buf.kafka.v1beta1.ConfigService/UpdateBrokerConfigEntry"
+	// ConfigServiceUpdateBrokerConfigEntriesProcedure is the fully-qualified name of the
+	// ConfigService's UpdateBrokerConfigEntries RPC.
+	ConfigServiceUpdateBrokerConfigEntriesProcedure = "/buf.kafka.v1beta1.ConfigService/UpdateBrokerConfigEntries"
+	// ConfigServiceUpdateTopicConfigEntryProcedure is the fully-qualified name of the ConfigService's
+	// UpdateTopicConfigEntry RPC.
+	ConfigServiceUpdateTopicConfigEntryProcedure = "/buf.kafka.v1beta1.ConfigService/UpdateTopicConfigEntry"
+	// ConfigServiceUpdateTopicConfigEntriesProcedure is the fully-qualified name of the ConfigService's
+	// UpdateTopicConfigEntries RPC.
+	ConfigServiceUpdateTopicConfigEntriesProcedure = "/buf.kafka.v1beta1.ConfigService/UpdateTopicConfigEntries"
 )
 
 // ConfigServiceClient is a client for the buf.kafka.v1beta1.ConfigService service.
@@ -62,10 +74,18 @@ type ConfigServiceClient interface {
 	ListBrokerConfigEntries(context.Context, *connect.Request[v1beta1.ListBrokerConfigEntriesRequest]) (*connect.Response[v1beta1.ListBrokerConfigEntriesResponse], error)
 	// List Config entries for a specified Topic.
 	ListTopicConfigEntries(context.Context, *connect.Request[v1beta1.ListTopicConfigEntriesRequest]) (*connect.Response[v1beta1.ListTopicConfigEntriesResponse], error)
-	// Update a Config entry.
-	UpdateConfigEntry(context.Context, *connect.Request[v1beta1.UpdateConfigEntryRequest]) (*connect.Response[v1beta1.UpdateConfigEntryResponse], error)
-	// Update Config entries.
-	UpdateConfigEntries(context.Context, *connect.Request[v1beta1.UpdateConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateConfigEntriesResponse], error)
+	// Update a Config entry for a cluster.
+	UpdateClusterConfigEntry(context.Context, *connect.Request[v1beta1.UpdateClusterConfigEntryRequest]) (*connect.Response[v1beta1.UpdateClusterConfigEntryResponse], error)
+	// Update Config entries for a cluster.
+	UpdateClusterConfigEntries(context.Context, *connect.Request[v1beta1.UpdateClusterConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateClusterConfigEntriesResponse], error)
+	// Update a Config entry for a specified Broker.
+	UpdateBrokerConfigEntry(context.Context, *connect.Request[v1beta1.UpdateBrokerConfigEntryRequest]) (*connect.Response[v1beta1.UpdateBrokerConfigEntryResponse], error)
+	// Update Config entries for a specified Broker.
+	UpdateBrokerConfigEntries(context.Context, *connect.Request[v1beta1.UpdateBrokerConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateBrokerConfigEntriesResponse], error)
+	// Update a Config entry for a specified Topic.
+	UpdateTopicConfigEntry(context.Context, *connect.Request[v1beta1.UpdateTopicConfigEntryRequest]) (*connect.Response[v1beta1.UpdateTopicConfigEntryResponse], error)
+	// Update Config entries for a specified Topic.
+	UpdateTopicConfigEntries(context.Context, *connect.Request[v1beta1.UpdateTopicConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateTopicConfigEntriesResponse], error)
 }
 
 // NewConfigServiceClient constructs a client for the buf.kafka.v1beta1.ConfigService service. By
@@ -100,17 +120,45 @@ func NewConfigServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
-		updateConfigEntry: connect.NewClient[v1beta1.UpdateConfigEntryRequest, v1beta1.UpdateConfigEntryResponse](
+		updateClusterConfigEntry: connect.NewClient[v1beta1.UpdateClusterConfigEntryRequest, v1beta1.UpdateClusterConfigEntryResponse](
 			httpClient,
-			baseURL+ConfigServiceUpdateConfigEntryProcedure,
-			connect.WithSchema(configServiceMethods.ByName("UpdateConfigEntry")),
+			baseURL+ConfigServiceUpdateClusterConfigEntryProcedure,
+			connect.WithSchema(configServiceMethods.ByName("UpdateClusterConfigEntry")),
 			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
-		updateConfigEntries: connect.NewClient[v1beta1.UpdateConfigEntriesRequest, v1beta1.UpdateConfigEntriesResponse](
+		updateClusterConfigEntries: connect.NewClient[v1beta1.UpdateClusterConfigEntriesRequest, v1beta1.UpdateClusterConfigEntriesResponse](
 			httpClient,
-			baseURL+ConfigServiceUpdateConfigEntriesProcedure,
-			connect.WithSchema(configServiceMethods.ByName("UpdateConfigEntries")),
+			baseURL+ConfigServiceUpdateClusterConfigEntriesProcedure,
+			connect.WithSchema(configServiceMethods.ByName("UpdateClusterConfigEntries")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
+			connect.WithClientOptions(opts...),
+		),
+		updateBrokerConfigEntry: connect.NewClient[v1beta1.UpdateBrokerConfigEntryRequest, v1beta1.UpdateBrokerConfigEntryResponse](
+			httpClient,
+			baseURL+ConfigServiceUpdateBrokerConfigEntryProcedure,
+			connect.WithSchema(configServiceMethods.ByName("UpdateBrokerConfigEntry")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
+			connect.WithClientOptions(opts...),
+		),
+		updateBrokerConfigEntries: connect.NewClient[v1beta1.UpdateBrokerConfigEntriesRequest, v1beta1.UpdateBrokerConfigEntriesResponse](
+			httpClient,
+			baseURL+ConfigServiceUpdateBrokerConfigEntriesProcedure,
+			connect.WithSchema(configServiceMethods.ByName("UpdateBrokerConfigEntries")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
+			connect.WithClientOptions(opts...),
+		),
+		updateTopicConfigEntry: connect.NewClient[v1beta1.UpdateTopicConfigEntryRequest, v1beta1.UpdateTopicConfigEntryResponse](
+			httpClient,
+			baseURL+ConfigServiceUpdateTopicConfigEntryProcedure,
+			connect.WithSchema(configServiceMethods.ByName("UpdateTopicConfigEntry")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
+			connect.WithClientOptions(opts...),
+		),
+		updateTopicConfigEntries: connect.NewClient[v1beta1.UpdateTopicConfigEntriesRequest, v1beta1.UpdateTopicConfigEntriesResponse](
+			httpClient,
+			baseURL+ConfigServiceUpdateTopicConfigEntriesProcedure,
+			connect.WithSchema(configServiceMethods.ByName("UpdateTopicConfigEntries")),
 			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
@@ -119,11 +167,15 @@ func NewConfigServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 
 // configServiceClient implements ConfigServiceClient.
 type configServiceClient struct {
-	listClusterConfigEntries *connect.Client[v1beta1.ListClusterConfigEntriesRequest, v1beta1.ListClusterConfigEntriesResponse]
-	listBrokerConfigEntries  *connect.Client[v1beta1.ListBrokerConfigEntriesRequest, v1beta1.ListBrokerConfigEntriesResponse]
-	listTopicConfigEntries   *connect.Client[v1beta1.ListTopicConfigEntriesRequest, v1beta1.ListTopicConfigEntriesResponse]
-	updateConfigEntry        *connect.Client[v1beta1.UpdateConfigEntryRequest, v1beta1.UpdateConfigEntryResponse]
-	updateConfigEntries      *connect.Client[v1beta1.UpdateConfigEntriesRequest, v1beta1.UpdateConfigEntriesResponse]
+	listClusterConfigEntries   *connect.Client[v1beta1.ListClusterConfigEntriesRequest, v1beta1.ListClusterConfigEntriesResponse]
+	listBrokerConfigEntries    *connect.Client[v1beta1.ListBrokerConfigEntriesRequest, v1beta1.ListBrokerConfigEntriesResponse]
+	listTopicConfigEntries     *connect.Client[v1beta1.ListTopicConfigEntriesRequest, v1beta1.ListTopicConfigEntriesResponse]
+	updateClusterConfigEntry   *connect.Client[v1beta1.UpdateClusterConfigEntryRequest, v1beta1.UpdateClusterConfigEntryResponse]
+	updateClusterConfigEntries *connect.Client[v1beta1.UpdateClusterConfigEntriesRequest, v1beta1.UpdateClusterConfigEntriesResponse]
+	updateBrokerConfigEntry    *connect.Client[v1beta1.UpdateBrokerConfigEntryRequest, v1beta1.UpdateBrokerConfigEntryResponse]
+	updateBrokerConfigEntries  *connect.Client[v1beta1.UpdateBrokerConfigEntriesRequest, v1beta1.UpdateBrokerConfigEntriesResponse]
+	updateTopicConfigEntry     *connect.Client[v1beta1.UpdateTopicConfigEntryRequest, v1beta1.UpdateTopicConfigEntryResponse]
+	updateTopicConfigEntries   *connect.Client[v1beta1.UpdateTopicConfigEntriesRequest, v1beta1.UpdateTopicConfigEntriesResponse]
 }
 
 // ListClusterConfigEntries calls buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries.
@@ -141,14 +193,34 @@ func (c *configServiceClient) ListTopicConfigEntries(ctx context.Context, req *c
 	return c.listTopicConfigEntries.CallUnary(ctx, req)
 }
 
-// UpdateConfigEntry calls buf.kafka.v1beta1.ConfigService.UpdateConfigEntry.
-func (c *configServiceClient) UpdateConfigEntry(ctx context.Context, req *connect.Request[v1beta1.UpdateConfigEntryRequest]) (*connect.Response[v1beta1.UpdateConfigEntryResponse], error) {
-	return c.updateConfigEntry.CallUnary(ctx, req)
+// UpdateClusterConfigEntry calls buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntry.
+func (c *configServiceClient) UpdateClusterConfigEntry(ctx context.Context, req *connect.Request[v1beta1.UpdateClusterConfigEntryRequest]) (*connect.Response[v1beta1.UpdateClusterConfigEntryResponse], error) {
+	return c.updateClusterConfigEntry.CallUnary(ctx, req)
 }
 
-// UpdateConfigEntries calls buf.kafka.v1beta1.ConfigService.UpdateConfigEntries.
-func (c *configServiceClient) UpdateConfigEntries(ctx context.Context, req *connect.Request[v1beta1.UpdateConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateConfigEntriesResponse], error) {
-	return c.updateConfigEntries.CallUnary(ctx, req)
+// UpdateClusterConfigEntries calls buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntries.
+func (c *configServiceClient) UpdateClusterConfigEntries(ctx context.Context, req *connect.Request[v1beta1.UpdateClusterConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateClusterConfigEntriesResponse], error) {
+	return c.updateClusterConfigEntries.CallUnary(ctx, req)
+}
+
+// UpdateBrokerConfigEntry calls buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntry.
+func (c *configServiceClient) UpdateBrokerConfigEntry(ctx context.Context, req *connect.Request[v1beta1.UpdateBrokerConfigEntryRequest]) (*connect.Response[v1beta1.UpdateBrokerConfigEntryResponse], error) {
+	return c.updateBrokerConfigEntry.CallUnary(ctx, req)
+}
+
+// UpdateBrokerConfigEntries calls buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntries.
+func (c *configServiceClient) UpdateBrokerConfigEntries(ctx context.Context, req *connect.Request[v1beta1.UpdateBrokerConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateBrokerConfigEntriesResponse], error) {
+	return c.updateBrokerConfigEntries.CallUnary(ctx, req)
+}
+
+// UpdateTopicConfigEntry calls buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntry.
+func (c *configServiceClient) UpdateTopicConfigEntry(ctx context.Context, req *connect.Request[v1beta1.UpdateTopicConfigEntryRequest]) (*connect.Response[v1beta1.UpdateTopicConfigEntryResponse], error) {
+	return c.updateTopicConfigEntry.CallUnary(ctx, req)
+}
+
+// UpdateTopicConfigEntries calls buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntries.
+func (c *configServiceClient) UpdateTopicConfigEntries(ctx context.Context, req *connect.Request[v1beta1.UpdateTopicConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateTopicConfigEntriesResponse], error) {
+	return c.updateTopicConfigEntries.CallUnary(ctx, req)
 }
 
 // ConfigServiceHandler is an implementation of the buf.kafka.v1beta1.ConfigService service.
@@ -159,10 +231,18 @@ type ConfigServiceHandler interface {
 	ListBrokerConfigEntries(context.Context, *connect.Request[v1beta1.ListBrokerConfigEntriesRequest]) (*connect.Response[v1beta1.ListBrokerConfigEntriesResponse], error)
 	// List Config entries for a specified Topic.
 	ListTopicConfigEntries(context.Context, *connect.Request[v1beta1.ListTopicConfigEntriesRequest]) (*connect.Response[v1beta1.ListTopicConfigEntriesResponse], error)
-	// Update a Config entry.
-	UpdateConfigEntry(context.Context, *connect.Request[v1beta1.UpdateConfigEntryRequest]) (*connect.Response[v1beta1.UpdateConfigEntryResponse], error)
-	// Update Config entries.
-	UpdateConfigEntries(context.Context, *connect.Request[v1beta1.UpdateConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateConfigEntriesResponse], error)
+	// Update a Config entry for a cluster.
+	UpdateClusterConfigEntry(context.Context, *connect.Request[v1beta1.UpdateClusterConfigEntryRequest]) (*connect.Response[v1beta1.UpdateClusterConfigEntryResponse], error)
+	// Update Config entries for a cluster.
+	UpdateClusterConfigEntries(context.Context, *connect.Request[v1beta1.UpdateClusterConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateClusterConfigEntriesResponse], error)
+	// Update a Config entry for a specified Broker.
+	UpdateBrokerConfigEntry(context.Context, *connect.Request[v1beta1.UpdateBrokerConfigEntryRequest]) (*connect.Response[v1beta1.UpdateBrokerConfigEntryResponse], error)
+	// Update Config entries for a specified Broker.
+	UpdateBrokerConfigEntries(context.Context, *connect.Request[v1beta1.UpdateBrokerConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateBrokerConfigEntriesResponse], error)
+	// Update a Config entry for a specified Topic.
+	UpdateTopicConfigEntry(context.Context, *connect.Request[v1beta1.UpdateTopicConfigEntryRequest]) (*connect.Response[v1beta1.UpdateTopicConfigEntryResponse], error)
+	// Update Config entries for a specified Topic.
+	UpdateTopicConfigEntries(context.Context, *connect.Request[v1beta1.UpdateTopicConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateTopicConfigEntriesResponse], error)
 }
 
 // NewConfigServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -193,17 +273,45 @@ func NewConfigServiceHandler(svc ConfigServiceHandler, opts ...connect.HandlerOp
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
-	configServiceUpdateConfigEntryHandler := connect.NewUnaryHandler(
-		ConfigServiceUpdateConfigEntryProcedure,
-		svc.UpdateConfigEntry,
-		connect.WithSchema(configServiceMethods.ByName("UpdateConfigEntry")),
+	configServiceUpdateClusterConfigEntryHandler := connect.NewUnaryHandler(
+		ConfigServiceUpdateClusterConfigEntryProcedure,
+		svc.UpdateClusterConfigEntry,
+		connect.WithSchema(configServiceMethods.ByName("UpdateClusterConfigEntry")),
 		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
-	configServiceUpdateConfigEntriesHandler := connect.NewUnaryHandler(
-		ConfigServiceUpdateConfigEntriesProcedure,
-		svc.UpdateConfigEntries,
-		connect.WithSchema(configServiceMethods.ByName("UpdateConfigEntries")),
+	configServiceUpdateClusterConfigEntriesHandler := connect.NewUnaryHandler(
+		ConfigServiceUpdateClusterConfigEntriesProcedure,
+		svc.UpdateClusterConfigEntries,
+		connect.WithSchema(configServiceMethods.ByName("UpdateClusterConfigEntries")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
+		connect.WithHandlerOptions(opts...),
+	)
+	configServiceUpdateBrokerConfigEntryHandler := connect.NewUnaryHandler(
+		ConfigServiceUpdateBrokerConfigEntryProcedure,
+		svc.UpdateBrokerConfigEntry,
+		connect.WithSchema(configServiceMethods.ByName("UpdateBrokerConfigEntry")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
+		connect.WithHandlerOptions(opts...),
+	)
+	configServiceUpdateBrokerConfigEntriesHandler := connect.NewUnaryHandler(
+		ConfigServiceUpdateBrokerConfigEntriesProcedure,
+		svc.UpdateBrokerConfigEntries,
+		connect.WithSchema(configServiceMethods.ByName("UpdateBrokerConfigEntries")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
+		connect.WithHandlerOptions(opts...),
+	)
+	configServiceUpdateTopicConfigEntryHandler := connect.NewUnaryHandler(
+		ConfigServiceUpdateTopicConfigEntryProcedure,
+		svc.UpdateTopicConfigEntry,
+		connect.WithSchema(configServiceMethods.ByName("UpdateTopicConfigEntry")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
+		connect.WithHandlerOptions(opts...),
+	)
+	configServiceUpdateTopicConfigEntriesHandler := connect.NewUnaryHandler(
+		ConfigServiceUpdateTopicConfigEntriesProcedure,
+		svc.UpdateTopicConfigEntries,
+		connect.WithSchema(configServiceMethods.ByName("UpdateTopicConfigEntries")),
 		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
@@ -215,10 +323,18 @@ func NewConfigServiceHandler(svc ConfigServiceHandler, opts ...connect.HandlerOp
 			configServiceListBrokerConfigEntriesHandler.ServeHTTP(w, r)
 		case ConfigServiceListTopicConfigEntriesProcedure:
 			configServiceListTopicConfigEntriesHandler.ServeHTTP(w, r)
-		case ConfigServiceUpdateConfigEntryProcedure:
-			configServiceUpdateConfigEntryHandler.ServeHTTP(w, r)
-		case ConfigServiceUpdateConfigEntriesProcedure:
-			configServiceUpdateConfigEntriesHandler.ServeHTTP(w, r)
+		case ConfigServiceUpdateClusterConfigEntryProcedure:
+			configServiceUpdateClusterConfigEntryHandler.ServeHTTP(w, r)
+		case ConfigServiceUpdateClusterConfigEntriesProcedure:
+			configServiceUpdateClusterConfigEntriesHandler.ServeHTTP(w, r)
+		case ConfigServiceUpdateBrokerConfigEntryProcedure:
+			configServiceUpdateBrokerConfigEntryHandler.ServeHTTP(w, r)
+		case ConfigServiceUpdateBrokerConfigEntriesProcedure:
+			configServiceUpdateBrokerConfigEntriesHandler.ServeHTTP(w, r)
+		case ConfigServiceUpdateTopicConfigEntryProcedure:
+			configServiceUpdateTopicConfigEntryHandler.ServeHTTP(w, r)
+		case ConfigServiceUpdateTopicConfigEntriesProcedure:
+			configServiceUpdateTopicConfigEntriesHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -240,10 +356,26 @@ func (UnimplementedConfigServiceHandler) ListTopicConfigEntries(context.Context,
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries is not implemented"))
 }
 
-func (UnimplementedConfigServiceHandler) UpdateConfigEntry(context.Context, *connect.Request[v1beta1.UpdateConfigEntryRequest]) (*connect.Response[v1beta1.UpdateConfigEntryResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.UpdateConfigEntry is not implemented"))
+func (UnimplementedConfigServiceHandler) UpdateClusterConfigEntry(context.Context, *connect.Request[v1beta1.UpdateClusterConfigEntryRequest]) (*connect.Response[v1beta1.UpdateClusterConfigEntryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntry is not implemented"))
 }
 
-func (UnimplementedConfigServiceHandler) UpdateConfigEntries(context.Context, *connect.Request[v1beta1.UpdateConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateConfigEntriesResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.UpdateConfigEntries is not implemented"))
+func (UnimplementedConfigServiceHandler) UpdateClusterConfigEntries(context.Context, *connect.Request[v1beta1.UpdateClusterConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateClusterConfigEntriesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntries is not implemented"))
+}
+
+func (UnimplementedConfigServiceHandler) UpdateBrokerConfigEntry(context.Context, *connect.Request[v1beta1.UpdateBrokerConfigEntryRequest]) (*connect.Response[v1beta1.UpdateBrokerConfigEntryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntry is not implemented"))
+}
+
+func (UnimplementedConfigServiceHandler) UpdateBrokerConfigEntries(context.Context, *connect.Request[v1beta1.UpdateBrokerConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateBrokerConfigEntriesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntries is not implemented"))
+}
+
+func (UnimplementedConfigServiceHandler) UpdateTopicConfigEntry(context.Context, *connect.Request[v1beta1.UpdateTopicConfigEntryRequest]) (*connect.Response[v1beta1.UpdateTopicConfigEntryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntry is not implemented"))
+}
+
+func (UnimplementedConfigServiceHandler) UpdateTopicConfigEntries(context.Context, *connect.Request[v1beta1.UpdateTopicConfigEntriesRequest]) (*connect.Response[v1beta1.UpdateTopicConfigEntriesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntries is not implemented"))
 }
