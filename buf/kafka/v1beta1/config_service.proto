@@ -286,7 +286,7 @@ message GetClusterConfigEntriesRequest {
       (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
     ];
   }
-  // The Config entries to update.
+  // The Config entries to get.
   repeated Value values = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
