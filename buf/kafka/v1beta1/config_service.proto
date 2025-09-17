@@ -14,18 +14,6 @@ option go_package = "buf.build/gen/go/bufbuild/protokafka/protocolbuffers/go/buf
 
 // Operate on configuration.
 service ConfigService {
-  // List Config entries for a cluster.
-  rpc ListClusterConfigEntries(ListClusterConfigEntriesRequest) returns (ListClusterConfigEntriesResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
-  // List Config entries for a specified Broker.
-  rpc ListBrokerConfigEntries(ListBrokerConfigEntriesRequest) returns (ListBrokerConfigEntriesResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
-  // List Config entries for a specified Topic.
-  rpc ListTopicConfigEntries(ListTopicConfigEntriesRequest) returns (ListTopicConfigEntriesResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
   // Get Config entries for a cluster.
   rpc GetClusterConfigEntries(GetClusterConfigEntriesRequest) returns (GetClusterConfigEntriesResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
@@ -36,6 +24,18 @@ service ConfigService {
   }
   // Get Config entries for a specified Topic.
   rpc GetTopicConfigEntries(GetTopicConfigEntriesRequest) returns (GetTopicConfigEntriesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // List Config entries for a cluster.
+  rpc ListClusterConfigEntries(ListClusterConfigEntriesRequest) returns (ListClusterConfigEntriesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // List Config entries for a specified Broker.
+  rpc ListBrokerConfigEntries(ListBrokerConfigEntriesRequest) returns (ListBrokerConfigEntriesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // List Config entries for a specified Topic.
+  rpc ListTopicConfigEntries(ListTopicConfigEntriesRequest) returns (ListTopicConfigEntriesResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
   // Update a Config entry for a cluster.
@@ -62,6 +62,82 @@ service ConfigService {
   rpc UpdateTopicConfigEntries(UpdateTopicConfigEntriesRequest) returns (UpdateTopicConfigEntriesResponse) {
     option idempotency_level = IDEMPOTENT;
   }
+}
+
+message GetClusterConfigEntriesRequest {
+  // An individual request to get a Config.
+  message Value {
+    // The configuration name.
+    string name = 1 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
+    ];
+  }
+  // The Config entries to get.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message GetClusterConfigEntriesResponse {
+  // The Config entries in the same order as given on the request.
+  repeated ConfigEntry config_entries = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message GetBrokerConfigEntriesRequest {
+  // An individual request to get a Config.
+  message Value {
+    // The ID of the Broker.
+    int32 broker_id = 1 [(buf.validate.field).int32.gte = 0];
+    // The configuration name.
+    string name = 2 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
+    ];
+  }
+  // The Config entries to get.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message GetBrokerConfigEntriesResponse {
+  // The Config entries in the same order as given on the request.
+  repeated ConfigEntry config_entries = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message GetTopicConfigEntriesRequest {
+  // An individual request to get a Config.
+  message Value {
+    // The reference to the Topic, either an ID or a name.
+    string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
+    // The configuration name.
+    string name = 2 [
+      (buf.validate.field).required = true,
+      (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
+    ];
+  }
+  // The Config entries to get.
+  repeated Value values = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
+}
+
+message GetTopicConfigEntriesResponse {
+  // The Config entries in the same order as given on the request.
+  repeated ConfigEntry config_entries = 1 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 1000
+  ];
 }
 
 message ListClusterConfigEntriesRequest {
@@ -271,82 +347,6 @@ message UpdateTopicConfigEntriesRequest {
 
 message UpdateTopicConfigEntriesResponse {
   // The updated Config entries in the same order as given on the request.
-  repeated ConfigEntry config_entries = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
-  ];
-}
-
-message GetClusterConfigEntriesRequest {
-  // An individual request to get a Config.
-  message Value {
-    // The configuration name.
-    string name = 1 [
-      (buf.validate.field).required = true,
-      (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
-    ];
-  }
-  // The Config entries to get.
-  repeated Value values = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
-  ];
-}
-
-message GetClusterConfigEntriesResponse {
-  // The Config entries in the same order as given on the request.
-  repeated ConfigEntry config_entries = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
-  ];
-}
-
-message GetBrokerConfigEntriesRequest {
-  // An individual request to get a Config.
-  message Value {
-    // The ID of the Broker.
-    int32 broker_id = 1 [(buf.validate.field).int32.gte = 0];
-    // The configuration name.
-    string name = 2 [
-      (buf.validate.field).required = true,
-      (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
-    ];
-  }
-  // The Config entries to get.
-  repeated Value values = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
-  ];
-}
-
-message GetBrokerConfigEntriesResponse {
-  // The Config entries in the same order as given on the request.
-  repeated ConfigEntry config_entries = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
-  ];
-}
-
-message GetTopicConfigEntriesRequest {
-  // An individual request to get a Config.
-  message Value {
-    // The reference to the Topic, either an ID or a name.
-    string topic_ref = 1 [(buf.validate.field).string.(topic_id_or_name) = true];
-    // The configuration name.
-    string name = 2 [
-      (buf.validate.field).required = true,
-      (buf.validate.field).string.pattern = "^[a-z0-9][a-z0-9.]*[a-z0-9]$"
-    ];
-  }
-  // The Config entries to get.
-  repeated Value values = 1 [
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.max_items = 1000
-  ];
-}
-
-message GetTopicConfigEntriesResponse {
-  // The Config entries in the same order as given on the request.
   repeated ConfigEntry config_entries = 1 [
     (buf.validate.field).repeated.min_items = 1,
     (buf.validate.field).repeated.max_items = 1000
