@@ -980,6 +980,276 @@ func (x *UpdateTopicConfigEntriesResponse) GetConfigEntries() []*ConfigEntry {
 	return nil
 }
 
+type GetClusterConfigEntriesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Config entries to update.
+	Values        []*GetClusterConfigEntriesRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetClusterConfigEntriesRequest) Reset() {
+	*x = GetClusterConfigEntriesRequest{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetClusterConfigEntriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetClusterConfigEntriesRequest) ProtoMessage() {}
+
+func (x *GetClusterConfigEntriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetClusterConfigEntriesRequest.ProtoReflect.Descriptor instead.
+func (*GetClusterConfigEntriesRequest) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *GetClusterConfigEntriesRequest) GetValues() []*GetClusterConfigEntriesRequest_Value {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+type GetClusterConfigEntriesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Config entries in the same order as given on the request.
+	ConfigEntries []*ConfigEntry `protobuf:"bytes,1,rep,name=config_entries,json=configEntries,proto3" json:"config_entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetClusterConfigEntriesResponse) Reset() {
+	*x = GetClusterConfigEntriesResponse{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetClusterConfigEntriesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetClusterConfigEntriesResponse) ProtoMessage() {}
+
+func (x *GetClusterConfigEntriesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetClusterConfigEntriesResponse.ProtoReflect.Descriptor instead.
+func (*GetClusterConfigEntriesResponse) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetClusterConfigEntriesResponse) GetConfigEntries() []*ConfigEntry {
+	if x != nil {
+		return x.ConfigEntries
+	}
+	return nil
+}
+
+type GetBrokerConfigEntriesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Config entries to get.
+	Values        []*GetBrokerConfigEntriesRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBrokerConfigEntriesRequest) Reset() {
+	*x = GetBrokerConfigEntriesRequest{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBrokerConfigEntriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBrokerConfigEntriesRequest) ProtoMessage() {}
+
+func (x *GetBrokerConfigEntriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBrokerConfigEntriesRequest.ProtoReflect.Descriptor instead.
+func (*GetBrokerConfigEntriesRequest) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *GetBrokerConfigEntriesRequest) GetValues() []*GetBrokerConfigEntriesRequest_Value {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+type GetBrokerConfigEntriesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Config entries in the same order as given on the request.
+	ConfigEntries []*ConfigEntry `protobuf:"bytes,1,rep,name=config_entries,json=configEntries,proto3" json:"config_entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBrokerConfigEntriesResponse) Reset() {
+	*x = GetBrokerConfigEntriesResponse{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBrokerConfigEntriesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBrokerConfigEntriesResponse) ProtoMessage() {}
+
+func (x *GetBrokerConfigEntriesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBrokerConfigEntriesResponse.ProtoReflect.Descriptor instead.
+func (*GetBrokerConfigEntriesResponse) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *GetBrokerConfigEntriesResponse) GetConfigEntries() []*ConfigEntry {
+	if x != nil {
+		return x.ConfigEntries
+	}
+	return nil
+}
+
+type GetTopicConfigEntriesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Config entries to get.
+	Values        []*GetTopicConfigEntriesRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTopicConfigEntriesRequest) Reset() {
+	*x = GetTopicConfigEntriesRequest{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTopicConfigEntriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTopicConfigEntriesRequest) ProtoMessage() {}
+
+func (x *GetTopicConfigEntriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTopicConfigEntriesRequest.ProtoReflect.Descriptor instead.
+func (*GetTopicConfigEntriesRequest) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *GetTopicConfigEntriesRequest) GetValues() []*GetTopicConfigEntriesRequest_Value {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+type GetTopicConfigEntriesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The Config entries in the same order as given on the request.
+	ConfigEntries []*ConfigEntry `protobuf:"bytes,1,rep,name=config_entries,json=configEntries,proto3" json:"config_entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTopicConfigEntriesResponse) Reset() {
+	*x = GetTopicConfigEntriesResponse{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTopicConfigEntriesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTopicConfigEntriesResponse) ProtoMessage() {}
+
+func (x *GetTopicConfigEntriesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTopicConfigEntriesResponse.ProtoReflect.Descriptor instead.
+func (*GetTopicConfigEntriesResponse) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *GetTopicConfigEntriesResponse) GetConfigEntries() []*ConfigEntry {
+	if x != nil {
+		return x.ConfigEntries
+	}
+	return nil
+}
+
 // An individual request to update a Config.
 type UpdateClusterConfigEntriesRequest_Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -996,7 +1266,7 @@ type UpdateClusterConfigEntriesRequest_Value struct {
 
 func (x *UpdateClusterConfigEntriesRequest_Value) Reset() {
 	*x = UpdateClusterConfigEntriesRequest_Value{}
-	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[18]
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1008,7 +1278,7 @@ func (x *UpdateClusterConfigEntriesRequest_Value) String() string {
 func (*UpdateClusterConfigEntriesRequest_Value) ProtoMessage() {}
 
 func (x *UpdateClusterConfigEntriesRequest_Value) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[18]
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1056,7 +1326,7 @@ type UpdateBrokerConfigEntriesRequest_Value struct {
 
 func (x *UpdateBrokerConfigEntriesRequest_Value) Reset() {
 	*x = UpdateBrokerConfigEntriesRequest_Value{}
-	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[19]
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1068,7 +1338,7 @@ func (x *UpdateBrokerConfigEntriesRequest_Value) String() string {
 func (*UpdateBrokerConfigEntriesRequest_Value) ProtoMessage() {}
 
 func (x *UpdateBrokerConfigEntriesRequest_Value) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[19]
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1123,7 +1393,7 @@ type UpdateTopicConfigEntriesRequest_Value struct {
 
 func (x *UpdateTopicConfigEntriesRequest_Value) Reset() {
 	*x = UpdateTopicConfigEntriesRequest_Value{}
-	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[20]
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1135,7 +1405,7 @@ func (x *UpdateTopicConfigEntriesRequest_Value) String() string {
 func (*UpdateTopicConfigEntriesRequest_Value) ProtoMessage() {}
 
 func (x *UpdateTopicConfigEntriesRequest_Value) ProtoReflect() protoreflect.Message {
-	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[20]
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1168,6 +1438,162 @@ func (x *UpdateTopicConfigEntriesRequest_Value) GetName() string {
 func (x *UpdateTopicConfigEntriesRequest_Value) GetValue() string {
 	if x != nil && x.Value != nil {
 		return *x.Value
+	}
+	return ""
+}
+
+// An individual request to get a Config.
+type GetClusterConfigEntriesRequest_Value struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The configuration name.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetClusterConfigEntriesRequest_Value) Reset() {
+	*x = GetClusterConfigEntriesRequest_Value{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetClusterConfigEntriesRequest_Value) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetClusterConfigEntriesRequest_Value) ProtoMessage() {}
+
+func (x *GetClusterConfigEntriesRequest_Value) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetClusterConfigEntriesRequest_Value.ProtoReflect.Descriptor instead.
+func (*GetClusterConfigEntriesRequest_Value) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{18, 0}
+}
+
+func (x *GetClusterConfigEntriesRequest_Value) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// An individual request to get a Config.
+type GetBrokerConfigEntriesRequest_Value struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The ID of the Broker.
+	BrokerId int32 `protobuf:"varint,1,opt,name=broker_id,json=brokerId,proto3" json:"broker_id,omitempty"`
+	// The configuration name.
+	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBrokerConfigEntriesRequest_Value) Reset() {
+	*x = GetBrokerConfigEntriesRequest_Value{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBrokerConfigEntriesRequest_Value) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBrokerConfigEntriesRequest_Value) ProtoMessage() {}
+
+func (x *GetBrokerConfigEntriesRequest_Value) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBrokerConfigEntriesRequest_Value.ProtoReflect.Descriptor instead.
+func (*GetBrokerConfigEntriesRequest_Value) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{20, 0}
+}
+
+func (x *GetBrokerConfigEntriesRequest_Value) GetBrokerId() int32 {
+	if x != nil {
+		return x.BrokerId
+	}
+	return 0
+}
+
+func (x *GetBrokerConfigEntriesRequest_Value) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// An individual request to get a Config.
+type GetTopicConfigEntriesRequest_Value struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The reference to the Topic, either an ID or a name.
+	TopicRef string `protobuf:"bytes,1,opt,name=topic_ref,json=topicRef,proto3" json:"topic_ref,omitempty"`
+	// The configuration name.
+	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTopicConfigEntriesRequest_Value) Reset() {
+	*x = GetTopicConfigEntriesRequest_Value{}
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTopicConfigEntriesRequest_Value) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTopicConfigEntriesRequest_Value) ProtoMessage() {}
+
+func (x *GetTopicConfigEntriesRequest_Value) ProtoReflect() protoreflect.Message {
+	mi := &file_buf_kafka_v1beta1_config_service_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTopicConfigEntriesRequest_Value.ProtoReflect.Descriptor instead.
+func (*GetTopicConfigEntriesRequest_Value) Descriptor() ([]byte, []int) {
+	return file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP(), []int{22, 0}
+}
+
+func (x *GetTopicConfigEntriesRequest_Value) GetTopicRef() string {
+	if x != nil {
+		return x.TopicRef
+	}
+	return ""
+}
+
+func (x *GetTopicConfigEntriesRequest_Value) GetName() string {
+	if x != nil {
+		return x.Name
 	}
 	return ""
 }
@@ -1245,11 +1671,34 @@ const file_buf_kafka_v1beta1_config_service_proto_rawDesc = "" +
 	"\x05value\x18\x03 \x01(\tH\x00R\x05value\x88\x01\x01B\b\n" +
 	"\x06_value\"v\n" +
 	" UpdateTopicConfigEntriesResponse\x12R\n" +
-	"\x0econfig_entries\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\rconfigEntries2\xe9\t\n" +
+	"\x0econfig_entries\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\rconfigEntries\"\xc3\x01\n" +
+	"\x1eGetClusterConfigEntriesRequest\x12\\\n" +
+	"\x06values\x18\x01 \x03(\v27.buf.kafka.v1beta1.GetClusterConfigEntriesRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1aC\n" +
+	"\x05Value\x12:\n" +
+	"\x04name\x18\x01 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e2\x1c^[a-z0-9][a-z0-9.]*[a-z0-9]$R\x04name\"u\n" +
+	"\x1fGetClusterConfigEntriesResponse\x12R\n" +
+	"\x0econfig_entries\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\rconfigEntries\"\xe7\x01\n" +
+	"\x1dGetBrokerConfigEntriesRequest\x12[\n" +
+	"\x06values\x18\x01 \x03(\v26.buf.kafka.v1beta1.GetBrokerConfigEntriesRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1ai\n" +
+	"\x05Value\x12$\n" +
+	"\tbroker_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\bbrokerId\x12:\n" +
+	"\x04name\x18\x02 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e2\x1c^[a-z0-9][a-z0-9.]*[a-z0-9]$R\x04name\"t\n" +
+	"\x1eGetBrokerConfigEntriesResponse\x12R\n" +
+	"\x0econfig_entries\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\rconfigEntries\"\xe6\x01\n" +
+	"\x1cGetTopicConfigEntriesRequest\x12Z\n" +
+	"\x06values\x18\x01 \x03(\v25.buf.kafka.v1beta1.GetTopicConfigEntriesRequest.ValueB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06values\x1aj\n" +
+	"\x05Value\x12%\n" +
+	"\ttopic_ref\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xe0H\x01R\btopicRef\x12:\n" +
+	"\x04name\x18\x02 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e2\x1c^[a-z0-9][a-z0-9.]*[a-z0-9]$R\x04name\"s\n" +
+	"\x1dGetTopicConfigEntriesResponse\x12R\n" +
+	"\x0econfig_entries\x18\x01 \x03(\v2\x1e.buf.kafka.v1beta1.ConfigEntryB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\rconfigEntries2\xf7\f\n" +
 	"\rConfigService\x12\x88\x01\n" +
 	"\x18ListClusterConfigEntries\x122.buf.kafka.v1beta1.ListClusterConfigEntriesRequest\x1a3.buf.kafka.v1beta1.ListClusterConfigEntriesResponse\"\x03\x90\x02\x01\x12\x85\x01\n" +
 	"\x17ListBrokerConfigEntries\x121.buf.kafka.v1beta1.ListBrokerConfigEntriesRequest\x1a2.buf.kafka.v1beta1.ListBrokerConfigEntriesResponse\"\x03\x90\x02\x01\x12\x82\x01\n" +
-	"\x16ListTopicConfigEntries\x120.buf.kafka.v1beta1.ListTopicConfigEntriesRequest\x1a1.buf.kafka.v1beta1.ListTopicConfigEntriesResponse\"\x03\x90\x02\x01\x12\x88\x01\n" +
+	"\x16ListTopicConfigEntries\x120.buf.kafka.v1beta1.ListTopicConfigEntriesRequest\x1a1.buf.kafka.v1beta1.ListTopicConfigEntriesResponse\"\x03\x90\x02\x01\x12\x85\x01\n" +
+	"\x17GetClusterConfigEntries\x121.buf.kafka.v1beta1.GetClusterConfigEntriesRequest\x1a2.buf.kafka.v1beta1.GetClusterConfigEntriesResponse\"\x03\x90\x02\x01\x12\x82\x01\n" +
+	"\x16GetBrokerConfigEntries\x120.buf.kafka.v1beta1.GetBrokerConfigEntriesRequest\x1a1.buf.kafka.v1beta1.GetBrokerConfigEntriesResponse\"\x03\x90\x02\x01\x12\x7f\n" +
+	"\x15GetTopicConfigEntries\x12/.buf.kafka.v1beta1.GetTopicConfigEntriesRequest\x1a0.buf.kafka.v1beta1.GetTopicConfigEntriesResponse\"\x03\x90\x02\x01\x12\x88\x01\n" +
 	"\x18UpdateClusterConfigEntry\x122.buf.kafka.v1beta1.UpdateClusterConfigEntryRequest\x1a3.buf.kafka.v1beta1.UpdateClusterConfigEntryResponse\"\x03\x90\x02\x02\x12\x8e\x01\n" +
 	"\x1aUpdateClusterConfigEntries\x124.buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest\x1a5.buf.kafka.v1beta1.UpdateClusterConfigEntriesResponse\"\x03\x90\x02\x02\x12\x85\x01\n" +
 	"\x17UpdateBrokerConfigEntry\x121.buf.kafka.v1beta1.UpdateBrokerConfigEntryRequest\x1a2.buf.kafka.v1beta1.UpdateBrokerConfigEntryResponse\"\x03\x90\x02\x02\x12\x8b\x01\n" +
@@ -1270,7 +1719,7 @@ func file_buf_kafka_v1beta1_config_service_proto_rawDescGZIP() []byte {
 	return file_buf_kafka_v1beta1_config_service_proto_rawDescData
 }
 
-var file_buf_kafka_v1beta1_config_service_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_buf_kafka_v1beta1_config_service_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_buf_kafka_v1beta1_config_service_proto_goTypes = []any{
 	(*ListClusterConfigEntriesRequest)(nil),         // 0: buf.kafka.v1beta1.ListClusterConfigEntriesRequest
 	(*ListClusterConfigEntriesResponse)(nil),        // 1: buf.kafka.v1beta1.ListClusterConfigEntriesResponse
@@ -1290,47 +1739,68 @@ var file_buf_kafka_v1beta1_config_service_proto_goTypes = []any{
 	(*UpdateTopicConfigEntryResponse)(nil),          // 15: buf.kafka.v1beta1.UpdateTopicConfigEntryResponse
 	(*UpdateTopicConfigEntriesRequest)(nil),         // 16: buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest
 	(*UpdateTopicConfigEntriesResponse)(nil),        // 17: buf.kafka.v1beta1.UpdateTopicConfigEntriesResponse
-	(*UpdateClusterConfigEntriesRequest_Value)(nil), // 18: buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest.Value
-	(*UpdateBrokerConfigEntriesRequest_Value)(nil),  // 19: buf.kafka.v1beta1.UpdateBrokerConfigEntriesRequest.Value
-	(*UpdateTopicConfigEntriesRequest_Value)(nil),   // 20: buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest.Value
-	(*ConfigEntry)(nil),                             // 21: buf.kafka.v1beta1.ConfigEntry
+	(*GetClusterConfigEntriesRequest)(nil),          // 18: buf.kafka.v1beta1.GetClusterConfigEntriesRequest
+	(*GetClusterConfigEntriesResponse)(nil),         // 19: buf.kafka.v1beta1.GetClusterConfigEntriesResponse
+	(*GetBrokerConfigEntriesRequest)(nil),           // 20: buf.kafka.v1beta1.GetBrokerConfigEntriesRequest
+	(*GetBrokerConfigEntriesResponse)(nil),          // 21: buf.kafka.v1beta1.GetBrokerConfigEntriesResponse
+	(*GetTopicConfigEntriesRequest)(nil),            // 22: buf.kafka.v1beta1.GetTopicConfigEntriesRequest
+	(*GetTopicConfigEntriesResponse)(nil),           // 23: buf.kafka.v1beta1.GetTopicConfigEntriesResponse
+	(*UpdateClusterConfigEntriesRequest_Value)(nil), // 24: buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest.Value
+	(*UpdateBrokerConfigEntriesRequest_Value)(nil),  // 25: buf.kafka.v1beta1.UpdateBrokerConfigEntriesRequest.Value
+	(*UpdateTopicConfigEntriesRequest_Value)(nil),   // 26: buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest.Value
+	(*GetClusterConfigEntriesRequest_Value)(nil),    // 27: buf.kafka.v1beta1.GetClusterConfigEntriesRequest.Value
+	(*GetBrokerConfigEntriesRequest_Value)(nil),     // 28: buf.kafka.v1beta1.GetBrokerConfigEntriesRequest.Value
+	(*GetTopicConfigEntriesRequest_Value)(nil),      // 29: buf.kafka.v1beta1.GetTopicConfigEntriesRequest.Value
+	(*ConfigEntry)(nil),                             // 30: buf.kafka.v1beta1.ConfigEntry
 }
 var file_buf_kafka_v1beta1_config_service_proto_depIdxs = []int32{
-	21, // 0: buf.kafka.v1beta1.ListClusterConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	21, // 1: buf.kafka.v1beta1.ListBrokerConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	21, // 2: buf.kafka.v1beta1.ListTopicConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	21, // 3: buf.kafka.v1beta1.UpdateClusterConfigEntryResponse.config_entry:type_name -> buf.kafka.v1beta1.ConfigEntry
-	18, // 4: buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest.Value
-	21, // 5: buf.kafka.v1beta1.UpdateClusterConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	21, // 6: buf.kafka.v1beta1.UpdateBrokerConfigEntryResponse.config_entry:type_name -> buf.kafka.v1beta1.ConfigEntry
-	19, // 7: buf.kafka.v1beta1.UpdateBrokerConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.UpdateBrokerConfigEntriesRequest.Value
-	21, // 8: buf.kafka.v1beta1.UpdateBrokerConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	21, // 9: buf.kafka.v1beta1.UpdateTopicConfigEntryResponse.config_entry:type_name -> buf.kafka.v1beta1.ConfigEntry
-	20, // 10: buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest.Value
-	21, // 11: buf.kafka.v1beta1.UpdateTopicConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
-	0,  // 12: buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries:input_type -> buf.kafka.v1beta1.ListClusterConfigEntriesRequest
-	2,  // 13: buf.kafka.v1beta1.ConfigService.ListBrokerConfigEntries:input_type -> buf.kafka.v1beta1.ListBrokerConfigEntriesRequest
-	4,  // 14: buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries:input_type -> buf.kafka.v1beta1.ListTopicConfigEntriesRequest
-	6,  // 15: buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntry:input_type -> buf.kafka.v1beta1.UpdateClusterConfigEntryRequest
-	8,  // 16: buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntries:input_type -> buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest
-	10, // 17: buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntry:input_type -> buf.kafka.v1beta1.UpdateBrokerConfigEntryRequest
-	12, // 18: buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntries:input_type -> buf.kafka.v1beta1.UpdateBrokerConfigEntriesRequest
-	14, // 19: buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntry:input_type -> buf.kafka.v1beta1.UpdateTopicConfigEntryRequest
-	16, // 20: buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntries:input_type -> buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest
-	1,  // 21: buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries:output_type -> buf.kafka.v1beta1.ListClusterConfigEntriesResponse
-	3,  // 22: buf.kafka.v1beta1.ConfigService.ListBrokerConfigEntries:output_type -> buf.kafka.v1beta1.ListBrokerConfigEntriesResponse
-	5,  // 23: buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries:output_type -> buf.kafka.v1beta1.ListTopicConfigEntriesResponse
-	7,  // 24: buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntry:output_type -> buf.kafka.v1beta1.UpdateClusterConfigEntryResponse
-	9,  // 25: buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntries:output_type -> buf.kafka.v1beta1.UpdateClusterConfigEntriesResponse
-	11, // 26: buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntry:output_type -> buf.kafka.v1beta1.UpdateBrokerConfigEntryResponse
-	13, // 27: buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntries:output_type -> buf.kafka.v1beta1.UpdateBrokerConfigEntriesResponse
-	15, // 28: buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntry:output_type -> buf.kafka.v1beta1.UpdateTopicConfigEntryResponse
-	17, // 29: buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntries:output_type -> buf.kafka.v1beta1.UpdateTopicConfigEntriesResponse
-	21, // [21:30] is the sub-list for method output_type
-	12, // [12:21] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	30, // 0: buf.kafka.v1beta1.ListClusterConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	30, // 1: buf.kafka.v1beta1.ListBrokerConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	30, // 2: buf.kafka.v1beta1.ListTopicConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	30, // 3: buf.kafka.v1beta1.UpdateClusterConfigEntryResponse.config_entry:type_name -> buf.kafka.v1beta1.ConfigEntry
+	24, // 4: buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest.Value
+	30, // 5: buf.kafka.v1beta1.UpdateClusterConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	30, // 6: buf.kafka.v1beta1.UpdateBrokerConfigEntryResponse.config_entry:type_name -> buf.kafka.v1beta1.ConfigEntry
+	25, // 7: buf.kafka.v1beta1.UpdateBrokerConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.UpdateBrokerConfigEntriesRequest.Value
+	30, // 8: buf.kafka.v1beta1.UpdateBrokerConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	30, // 9: buf.kafka.v1beta1.UpdateTopicConfigEntryResponse.config_entry:type_name -> buf.kafka.v1beta1.ConfigEntry
+	26, // 10: buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest.Value
+	30, // 11: buf.kafka.v1beta1.UpdateTopicConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	27, // 12: buf.kafka.v1beta1.GetClusterConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.GetClusterConfigEntriesRequest.Value
+	30, // 13: buf.kafka.v1beta1.GetClusterConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	28, // 14: buf.kafka.v1beta1.GetBrokerConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.GetBrokerConfigEntriesRequest.Value
+	30, // 15: buf.kafka.v1beta1.GetBrokerConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	29, // 16: buf.kafka.v1beta1.GetTopicConfigEntriesRequest.values:type_name -> buf.kafka.v1beta1.GetTopicConfigEntriesRequest.Value
+	30, // 17: buf.kafka.v1beta1.GetTopicConfigEntriesResponse.config_entries:type_name -> buf.kafka.v1beta1.ConfigEntry
+	0,  // 18: buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries:input_type -> buf.kafka.v1beta1.ListClusterConfigEntriesRequest
+	2,  // 19: buf.kafka.v1beta1.ConfigService.ListBrokerConfigEntries:input_type -> buf.kafka.v1beta1.ListBrokerConfigEntriesRequest
+	4,  // 20: buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries:input_type -> buf.kafka.v1beta1.ListTopicConfigEntriesRequest
+	18, // 21: buf.kafka.v1beta1.ConfigService.GetClusterConfigEntries:input_type -> buf.kafka.v1beta1.GetClusterConfigEntriesRequest
+	20, // 22: buf.kafka.v1beta1.ConfigService.GetBrokerConfigEntries:input_type -> buf.kafka.v1beta1.GetBrokerConfigEntriesRequest
+	22, // 23: buf.kafka.v1beta1.ConfigService.GetTopicConfigEntries:input_type -> buf.kafka.v1beta1.GetTopicConfigEntriesRequest
+	6,  // 24: buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntry:input_type -> buf.kafka.v1beta1.UpdateClusterConfigEntryRequest
+	8,  // 25: buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntries:input_type -> buf.kafka.v1beta1.UpdateClusterConfigEntriesRequest
+	10, // 26: buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntry:input_type -> buf.kafka.v1beta1.UpdateBrokerConfigEntryRequest
+	12, // 27: buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntries:input_type -> buf.kafka.v1beta1.UpdateBrokerConfigEntriesRequest
+	14, // 28: buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntry:input_type -> buf.kafka.v1beta1.UpdateTopicConfigEntryRequest
+	16, // 29: buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntries:input_type -> buf.kafka.v1beta1.UpdateTopicConfigEntriesRequest
+	1,  // 30: buf.kafka.v1beta1.ConfigService.ListClusterConfigEntries:output_type -> buf.kafka.v1beta1.ListClusterConfigEntriesResponse
+	3,  // 31: buf.kafka.v1beta1.ConfigService.ListBrokerConfigEntries:output_type -> buf.kafka.v1beta1.ListBrokerConfigEntriesResponse
+	5,  // 32: buf.kafka.v1beta1.ConfigService.ListTopicConfigEntries:output_type -> buf.kafka.v1beta1.ListTopicConfigEntriesResponse
+	19, // 33: buf.kafka.v1beta1.ConfigService.GetClusterConfigEntries:output_type -> buf.kafka.v1beta1.GetClusterConfigEntriesResponse
+	21, // 34: buf.kafka.v1beta1.ConfigService.GetBrokerConfigEntries:output_type -> buf.kafka.v1beta1.GetBrokerConfigEntriesResponse
+	23, // 35: buf.kafka.v1beta1.ConfigService.GetTopicConfigEntries:output_type -> buf.kafka.v1beta1.GetTopicConfigEntriesResponse
+	7,  // 36: buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntry:output_type -> buf.kafka.v1beta1.UpdateClusterConfigEntryResponse
+	9,  // 37: buf.kafka.v1beta1.ConfigService.UpdateClusterConfigEntries:output_type -> buf.kafka.v1beta1.UpdateClusterConfigEntriesResponse
+	11, // 38: buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntry:output_type -> buf.kafka.v1beta1.UpdateBrokerConfigEntryResponse
+	13, // 39: buf.kafka.v1beta1.ConfigService.UpdateBrokerConfigEntries:output_type -> buf.kafka.v1beta1.UpdateBrokerConfigEntriesResponse
+	15, // 40: buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntry:output_type -> buf.kafka.v1beta1.UpdateTopicConfigEntryResponse
+	17, // 41: buf.kafka.v1beta1.ConfigService.UpdateTopicConfigEntries:output_type -> buf.kafka.v1beta1.UpdateTopicConfigEntriesResponse
+	30, // [30:42] is the sub-list for method output_type
+	18, // [18:30] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_buf_kafka_v1beta1_config_service_proto_init() }
@@ -1343,16 +1813,16 @@ func file_buf_kafka_v1beta1_config_service_proto_init() {
 	file_buf_kafka_v1beta1_config_service_proto_msgTypes[6].OneofWrappers = []any{}
 	file_buf_kafka_v1beta1_config_service_proto_msgTypes[10].OneofWrappers = []any{}
 	file_buf_kafka_v1beta1_config_service_proto_msgTypes[14].OneofWrappers = []any{}
-	file_buf_kafka_v1beta1_config_service_proto_msgTypes[18].OneofWrappers = []any{}
-	file_buf_kafka_v1beta1_config_service_proto_msgTypes[19].OneofWrappers = []any{}
-	file_buf_kafka_v1beta1_config_service_proto_msgTypes[20].OneofWrappers = []any{}
+	file_buf_kafka_v1beta1_config_service_proto_msgTypes[24].OneofWrappers = []any{}
+	file_buf_kafka_v1beta1_config_service_proto_msgTypes[25].OneofWrappers = []any{}
+	file_buf_kafka_v1beta1_config_service_proto_msgTypes[26].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_buf_kafka_v1beta1_config_service_proto_rawDesc), len(file_buf_kafka_v1beta1_config_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   21,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
