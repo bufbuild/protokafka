@@ -982,7 +982,7 @@ func (x *UpdateTopicConfigEntriesResponse) GetConfigEntries() []*ConfigEntry {
 
 type GetClusterConfigEntriesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The Config entries to update.
+	// The Config entries to get.
 	Values        []*GetClusterConfigEntriesRequest_Value `protobuf:"bytes,1,rep,name=values,proto3" json:"values,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
