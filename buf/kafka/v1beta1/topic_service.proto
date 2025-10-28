@@ -111,7 +111,8 @@ message CreateTopicRequest {
   // The replication factor.
   int32 replication_factor = 2 [(buf.validate.field).int32.gte = 1];
   // The number of partitions.
-  int32 partition_count = 3 [(buf.validate.field).int32.gte = 1];
+  // If less than or equal to 0, uses the default number of partitions from configuration.
+  int32 partition_count = 3;
 }
 
 message CreateTopicResponse {
