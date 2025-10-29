@@ -109,10 +109,11 @@ message CreateTopicRequest {
     (buf.validate.field).string.pattern = "^[a-zA-Z0-9._-]*$"
   ];
   // The replication factor.
-  int32 replication_factor = 2 [(buf.validate.field).int32.gte = 1];
+  // If equal to 0, uses the default replication factor from configuration.
+  int32 replication_factor = 2 [(buf.validate.field).int32.gte = 0];
   // The number of partitions.
-  // If less than or equal to 0, uses the default number of partitions from configuration.
-  int32 partition_count = 3;
+  // If equal to 0, uses the default partition count from configuration.
+  int32 partition_count = 3 [(buf.validate.field).int32.gte = 0];
 }
 
 message CreateTopicResponse {
