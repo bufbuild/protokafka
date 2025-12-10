@@ -1,4 +1,4 @@
-## HTTP vs Kafka Protocol
+## HTTP vs Kafka Protocol Notes
 
 The Kafka protocol is a disaster for both maintainers and consumers. And it's not the Kafka teams' fault. Like other design decisions in 2010 – such as `Brokers` exposing their physical `rack` – writing a custom binary protocol on top of TCP made some sense the time of Kafka's creation.
 
@@ -16,7 +16,7 @@ The real pain, however, lies in Kafka's custom wire protocol. Instead of using a
 - Serialization is defined in the [protocol package](https://github.com/apache/kafka/tree/trunk/clients/src/main/java/org/apache/kafka/common/protocol).
 - An attempt has been made to provide [English-language documentation](https://kafka.apache.org/protocol) for the protocol, but this documentation is incomplete.
 
-This leaves the ecosystem in a lurch. The only well-supported client library for the Kafka protocol is the library that Apache Kafka exposes itself, from its Java codebase. If you're trying to interact with Kafka using a well-maintained and tested library outside of Java, you'll need some luck. The system is fragmented, and is largely held up on the whims of volunteers. The best-in-class library for Go, for example, is maintained by a [Redpanda engineer](https://github.com/twmb/franz-go) from his own personal GitHub account. Because of the custom nature of its definition, and its direct use of TCP, maintaining a Kafka library (and keepin up with Kafka protocol changes) is too onerous to make quality Kafka libraries ubiquitous.
+This leaves the ecosystem in a lurch. The only well-supported client library for the Kafka protocol is the library that Apache Kafka exposes itself, from its Java codebase. If you're trying to interact with Kafka using a well-maintained and tested library outside of Java, you'll need some luck. The system is fragmented, and is largely held up on the whims of volunteers. The best-in-class library for Go, for example, is maintained by a [Redpanda engineer](https://github.com/twmb/franz-go) from his own personal GitHub account. Because of the custom nature of its definition, and its direct use of TCP, maintaining a Kafka library (and keeping up with Kafka protocol changes) is too onerous to make quality Kafka libraries ubiquitous.
 
 This inevitably leads to quality and performance issues across the ecosystem - performance issues that the Kafka protocol was intended to solve.
 
@@ -130,8 +130,6 @@ Technologies like HTTP/2 use fragmentation to solve head-of-line blocking and *m
 Kafka set out to implement a custom protocol on top of TCP because of performance problems with HTTP in 2010. However, Kafka's protocol has fallen victim the one of the oldest immutable laws in the world: economies of scale. Kafka is just one (very hard-working) group of engineers; the entire software world, in comparison, has invested orders of magnitude more in improving HTTP in the subsequent 15 years since Kafka's creation. The streaming and multiplexing capabilities of HTTP/2 now drastically outpace that of Kafka's protocol itself. Of course, Kafka could fix these problems in its own protocol, but in effect they'd just be re-implementing HTTP/2, which kind of proves the point.
 
 This protocol is all at the cost of not being compatible with HTTP/1.1, including in cases where we just want compatibility, and don't care about performance! You can't `curl` a Kafka broker, and need thick clients to do just about anything. No one should have to choose between performance and usability: Kafka should be able to handle both. HTTP provides the capability to both improve Kafka's performance and usability.
-
-No one has done this: all the HTTP energy for Kafka has gone into proxies. Proxies will always, by definition, be worse: we're adding a layer on *top* of the Kafka protocol, both reducing reliability (another hop) and adding latency. The only way forward is to implement HTTP support into the brokers themselves.
 
 ## Let's talk about overhead
 

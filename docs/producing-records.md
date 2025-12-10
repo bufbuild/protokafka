@@ -1,4 +1,4 @@
-## Producing records
+## Producing Records
 
 To produce records, use the `RecordService`. This provides the singular `ProduceRecord` for the simplest cases, and the plural `ProduceRecords` for efficient batch production. The base case is as simple as:
 

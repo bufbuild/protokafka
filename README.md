@@ -5,9 +5,6 @@
 ![License](https://img.shields.io/github/license/bufbuild/protokafka)
 [![Slack](https://img.shields.io/badge/Slack-Buf-%23e01563)](https://buf.build/links/slack)
 
-**CONFIDENTIAL**
-**DO NOT SHARE**
-
 ## Motivation
 
 The Kafka protocol is a disaster. No one wants to use raw TCP and poorly-maintained clients. We want HTTP and the entire ecosystem around it. We should be able to `curl` Kafka endpoints, and use a modern RPC framework with it. We should get consistent SDKs in every language we care about out of the box. And this should come with no performance penalty.
@@ -16,17 +13,20 @@ Enter Protokafka: the definitive Protobuf API for Kafka. Buf decided that this i
 
 Protokafka has **all** of the power of the Kafka API: all of the admin API, and full transaction and EOS support. No compromises, yet so much simpler. Protokafka works using [Connect](https://connectrpc.com), meaning Protokafka endpoints can be called either using gRPC or simple HTTP/1.1 with JSON.
 
-Buf has released [protokafka-proxy](TODO) alongside Protokafka to give users the power of this API with any Kafka implementation. However, proxies are brittle and have a performance cost. As such, Buf has built Protokafka directly into Bufstream, and it is just as performant as the Kafka protocol itself.
+More Information:
 
-## Getting started
+- [HTTP vs Kafka Protocol Notes](./docs/http-vs-kafka-protocol-notes.md)
+- [HTTP vs Kafka Protocol Claude Edition](./docs/http-vs-kafka-protocol-claude-edition.md)
+
+
+## Getting Started
 
 - [Read the docs](./docs) in this repository.
 - [Browse the module documentation](https://buf.build/bufbuild/protokafka) to learn how to use the API.
-- [Use a Generated SDK](https://buf.build/bufbuild/protokafka/sdks) for your language.
 
-## Status: Beta
+## Status: Alpha
 
-This API is in beta, and is subject to change.
+This API is in alpha, and is subject to change.
 
 ## Feedback
 

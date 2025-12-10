@@ -1,4 +1,4 @@
-# Why Kafka's Custom Protocol Is Holding Back Performance (And Why HTTP/2 Is the Answer)
+## HTTP vs Kafka Protocol Claude Edition
 
 For over a decade, the Kafka community has operated under a fundamental assumption: that Kafka's custom binary protocol is necessary for performance. This assumption made sense in 2010 when Kafka was created, but it's not just outdated—it's actively hurting both performance and usability. After years of working with Kafka's protocol limitations, it's time to acknowledge an uncomfortable truth: **the Kafka protocol has become a performance bottleneck, not an advantage**.
 
