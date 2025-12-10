@@ -334,8 +334,10 @@ type CreateTopicRequest struct {
 	// The Topic name.
 	TopicName string `protobuf:"bytes,1,opt,name=topic_name,json=topicName,proto3" json:"topic_name,omitempty"`
 	// The replication factor.
+	// If equal to 0, uses the default replication factor from configuration.
 	ReplicationFactor int32 `protobuf:"varint,2,opt,name=replication_factor,json=replicationFactor,proto3" json:"replication_factor,omitempty"`
 	// The number of partitions.
+	// If equal to 0, uses the default partition count from configuration.
 	PartitionCount int32 `protobuf:"varint,3,opt,name=partition_count,json=partitionCount,proto3" json:"partition_count,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -1040,8 +1042,8 @@ const file_buf_kafka_v1beta1_topic_service_proto_rawDesc = "" +
 	"\x12CreateTopicRequest\x12<\n" +
 	"\n" +
 	"topic_name\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x126\n" +
-	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x11replicationFactor\x120\n" +
-	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"M\n" +
+	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x11replicationFactor\x120\n" +
+	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0epartitionCount\"M\n" +
 	"\x13CreateTopicResponse\x126\n" +
 	"\x05topic\x18\x01 \x01(\v2\x18.buf.kafka.v1beta1.TopicB\x06\xbaH\x03\xc8\x01\x01R\x05topic\"\x9a\x02\n" +
 	"\x13CreateTopicsRequest\x12Q\n" +
@@ -1049,8 +1051,8 @@ const file_buf_kafka_v1beta1_topic_service_proto_rawDesc = "" +
 	"\x05Value\x12<\n" +
 	"\n" +
 	"topic_name\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x18\x10\x01\x18\xf9\x012\x11^[a-zA-Z0-9._-]*$R\ttopicName\x126\n" +
-	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x11replicationFactor\x120\n" +
-	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x0epartitionCount\"U\n" +
+	"\x12replication_factor\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x11replicationFactor\x120\n" +
+	"\x0fpartition_count\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x0epartitionCount\"U\n" +
 	"\x14CreateTopicsResponse\x12=\n" +
 	"\x06topics\x18\x01 \x03(\v2\x18.buf.kafka.v1beta1.TopicB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x06topics\"\xda\x01\n" +
 	"\x12UpdateTopicRequest\x12%\n" +
