@@ -21,8 +21,9 @@ More Information:
 
 ## Getting Started
 
-- [Read the docs](./docs) in this repository.
-- [Browse the module documentation](https://buf.build/bufbuild/protokafka) to learn how to use the API.
+- [buf](./buf) contains the actual Protobuf APIs, also available for perusal at [buf.build/bufbuild/protokafka](https://buf.build/bufbuild/protokafka).
+- [docs](./docs) contains additional documentation.
+- [internal/examples](./internal/examples) contains example usage.
 
 ## Status: Alpha
 
