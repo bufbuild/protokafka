@@ -48,7 +48,7 @@ upgrade: $(BIN)/buf ## Upgrade dependencies
 generate: $(BIN)/buf $(BIN)/license-header $(BIN)/protoc-gen-go $(BIN)/protoc-gen-connect-go ## Format and regenerate license headers
 	buf generate
 	license-header \
-		--license-type proprietary \
+		--license-type apache \
 		--copyright-holder "Buf Technologies, Inc." \
 		--year-range "$(COPYRIGHT_YEARS)"
 	buf format -w
