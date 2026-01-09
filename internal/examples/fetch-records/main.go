@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	kafkav1beta1 "github.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1"
-	kafkav1beta1connect "github.com/bufbuild/protokafka/gen/go/buf/kafka/v1beta1/kafkav1beta1connect"
 	"github.com/bufbuild/protokafka/internal/examples/internal"
+	kafkav1beta1 "github.com/bufbuild/protokafka/internal/gen/go/buf/kafka/v1beta1"
+	kafkav1beta1connect "github.com/bufbuild/protokafka/internal/gen/go/buf/kafka/v1beta1/kafkav1beta1connect"
 )
 
 func main() {

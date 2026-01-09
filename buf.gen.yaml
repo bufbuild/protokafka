@@ -6,15 +6,15 @@ managed:
   override:
     - file_option: go_package_prefix
       module: buf.build/bufbuild/protokafka
-      value: github.com/bufbuild/protokafka/gen/go
+      value: github.com/bufbuild/protokafka/internal/gen/go
   disable:
     - file_option: go_package_prefix
       module: buf.build/bufbuild/protovalidate
 plugins:
   - local: protoc-gen-go
-    out: gen/go
+    out: internal/gen/go
     opt: paths=source_relative
   - local: protoc-gen-connect-go
-    out: gen/go
+    out: internal/gen/go
     opt: paths=source_relative
 clean: true
