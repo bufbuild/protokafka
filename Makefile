@@ -10,7 +10,7 @@ BIN := .tmp/bin
 export PATH := $(abspath $(BIN)):$(PATH)
 export GOBIN := $(abspath $(BIN))
 
-COPYRIGHT_YEARS := 2025
+COPYRIGHT_YEARS := 2025-2026
 PROTOC_GEN_GO_VERSION := $(shell go list -m -f '{{.Version}}' google.golang.org/protobuf)
 
 .PHONY: help
