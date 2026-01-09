@@ -42,7 +42,7 @@ lint: $(BIN)/buf ## Lint all APIs
 upgrade: $(BIN)/buf ## Upgrade dependencies
 	go get -u -t ./...
 	go mod tidy -v
-	buf mod update
+	buf dep update
 
 .PHONY: generate
 generate: $(BIN)/buf $(BIN)/license-header $(BIN)/protoc-gen-go $(BIN)/protoc-gen-connect-go ## Format and regenerate license headers

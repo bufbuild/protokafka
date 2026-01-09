@@ -113,7 +113,7 @@ message ListGroupOffsetsRequest {
   // If empty, offsets for all topics are returned.
   string topic_ref = 4 [
     (buf.validate.field).string.(topic_id_or_name) = true,
-    (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
 }
 

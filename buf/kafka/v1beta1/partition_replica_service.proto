@@ -98,7 +98,7 @@ message ListPartitionReplicasRequest {
   // The reference to the Topic to list for, either an ID or a name.
   string topic_ref = 4 [
     (buf.validate.field).string.(topic_id_or_name) = true,
-    (buf.validate.field).ignore = IGNORE_IF_UNPOPULATED
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
   ];
   // The Partition number to list for.
   //
